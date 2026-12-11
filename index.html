@@ -1253,7 +1253,56 @@
         }, 2200);
       }
 
-      /* Кнопка «Поделиться» */
+      /* Кнопка «Поделиться» с надёжным запасным копированием */
+      function fallbackCopyText(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function copyShareUrl(url) {
+        function onCopied() {
+          showToast("Ссылка скопирована");
+          if (shareBtn) {
+            var oldText = shareBtn.textContent;
+            shareBtn.textContent = "✓ Ссылка скопирована";
+            setTimeout(function () {
+              shareBtn.textContent = oldText;
+            }, 2000);
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url)
+            .then(onCopied)
+            .catch(function () {
+              if (fallbackCopyText(url)) {
+                onCopied();
+              } else {
+                window.prompt("Скопируйте ссылку:", url);
+              }
+            });
+        } else if (fallbackCopyText(url)) {
+          onCopied();
+        } else {
+          window.prompt("Скопируйте ссылку:", url);
+        }
+      }
+
       if (shareBtn) {
         shareBtn.addEventListener("click", function () {
           var shareUrl = window.location.href && window.location.href.indexOf("http") === 0
@@ -1265,20 +1314,17 @@
               title: "DIDO VPN для Android",
               text: "Скачать актуальную версию DIDO VPN",
               url: shareUrl
-            }).catch(function () {});
-            return;
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl)
-              .then(function () { showToast("Ссылка скопирована"); })
-              .catch(function () { showToast("Скопируйте ссылку из адресной строки"); });
+            }).catch(function (err) {
+              // Если пользователь сам закрыл окно — ничего не делаем, иначе копируем ссылку
+              if (!err || err.name !== "AbortError") {
+                copyShareUrl(shareUrl);
+              }
+            });
           } else {
-            showToast("Скопируйте ссылку из адресной строки");
+            copyShareUrl(shareUrl);
           }
         });
       }
-
       /* Галерея скриншотов и полноэкранный просмотр */
       var shotCards = document.querySelectorAll(".shot-card");
       var hiddenShots = 0;
