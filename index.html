@@ -184,7 +184,6 @@
       display: block;
     }
 
-    /* Мягкая нижняя виньетка фокусирует взгляд на логотипе и тумблере */
     .splash-frame::after {
       content: "";
       position: absolute;
@@ -589,7 +588,7 @@
     }
 
     /* =========================
-       Реальные счётчики (Скачивания / Просмотры / Релизы)
+       Реальные счётчики (Скачивания / Просмотры / Онлайн)
        ========================= */
     .stats-bar {
       display: grid;
@@ -626,13 +625,28 @@
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .stat-label svg {
       width: 12px;
       height: 12px;
       color: var(--accent-hover);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      display: inline-block;
+      animation: liveBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     /* =========================
@@ -1045,7 +1059,8 @@
       .bg-orb,
       .btn-primary::after,
       .btn-telegram,
-      .splash-bar__fill {
+      .splash-bar__fill,
+      .live-dot {
         animation: none;
       }
     }
@@ -1159,7 +1174,7 @@
       <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64</div>
     </section>
 
-    <!-- Реальные счётчики -->
+    <!-- Реальные счётчики: Скачиваний / Просмотров / Онлайн -->
     <section class="stats-bar" aria-label="Статистика проекта">
       <div class="stat-tile">
         <span id="statDownloads" class="stat-value">—</span>
@@ -1185,13 +1200,10 @@
       </div>
 
       <div class="stat-tile">
-        <span id="statReleases" class="stat-value">—</span>
+        <span id="statOnline" class="stat-value">—</span>
         <span class="stat-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-            <line x1="7" y1="7" x2="7.01" y2="7"/>
-          </svg>
-          Релизов
+          <span class="live-dot" aria-hidden="true"></span>
+          Онлайн
         </span>
       </div>
     </section>
@@ -1287,7 +1299,7 @@
         </div>
         <div>
           <span class="about-eyebrow">О нас</span>
-          <h2 id="aboutHeading" class="about-title">Android Developer · Shamildidoisky</h2>
+          <h2 id="aboutHeading" class="about-title">Android Developer · DiDoiSky</h2>
         </div>
       </div>
 
@@ -1359,6 +1371,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Основная логика интерфейса и релизов GitHub -->
   <script>
     (function () {
       "use strict";
@@ -1368,8 +1381,6 @@
       var FALLBACK_APK_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest/download/DIDO-VPN.apk";
       var FALLBACK_RELEASE_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
       var API_RELEASES_URL = "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases?per_page=30";
-      var VIEWS_COUNTER_NAMESPACE = "dido-vpn-official";
-      var VIEWS_COUNTER_KEY = "site-views";
 
       var root = document.documentElement;
       var metaTheme = document.getElementById("meta-theme-color");
@@ -1387,10 +1398,7 @@
       var releaseMeta = document.getElementById("releaseMeta");
       var downloadApkBtn = document.getElementById("downloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
-
       var statDownloads = document.getElementById("statDownloads");
-      var statViews = document.getElementById("statViews");
-      var statReleases = document.getElementById("statReleases");
 
       var shotsSection = document.getElementById("shotsSection");
       var lightbox = document.getElementById("lightbox");
@@ -1420,9 +1428,7 @@
         return num.toLocaleString("ru-RU");
       }
 
-      /* =========================
-         1. GIF-заставка при открытии
-         ========================= */
+      /* 1. GIF-заставка при открытии */
       var splashClosed = false;
       var splashTimer = null;
 
@@ -1445,36 +1451,26 @@
         if (reducedMotion) {
           closeSplash();
         } else {
-          // Жёсткий защитный таймаут: сайт откроется даже при медленной сети
           splashTimer = setTimeout(closeSplash, 2600);
-
           if (splashGif) {
             splashGif.addEventListener("error", closeSplash);
             if (splashGif.complete && splashGif.naturalWidth === 0) {
               closeSplash();
             }
           }
-          if (splashSkipBtn) {
-            splashSkipBtn.addEventListener("click", closeSplash);
-          }
+          if (splashSkipBtn) splashSkipBtn.addEventListener("click", closeSplash);
           splashOverlay.addEventListener("click", function (e) {
             if (e.target === splashOverlay) closeSplash();
           });
         }
       }
 
-      /* =========================
-         2. Светлая / Тёмная тема
-         ========================= */
+      /* 2. Светлая / Тёмная тема */
       function applyTheme(theme) {
         var isLight = theme === "light";
         root.setAttribute("data-theme", isLight ? "light" : "dark");
-        if (themeSwitch) {
-          themeSwitch.setAttribute("aria-checked", String(isLight));
-        }
-        if (metaTheme) {
-          metaTheme.setAttribute("content", isLight ? "#eef3fb" : "#060a14");
-        }
+        if (themeSwitch) themeSwitch.setAttribute("aria-checked", String(isLight));
+        if (metaTheme) metaTheme.setAttribute("content", isLight ? "#eef3fb" : "#060a14");
       }
 
       var savedTheme = safeGetStorage(window.localStorage, "dido_site_theme");
@@ -1494,9 +1490,7 @@
         });
       }
 
-      /* =========================
-         3. Аккордеон «Как установить»
-         ========================= */
+      /* 3. Аккордеон «Как установить» */
       if (guideToggle && guideBody) {
         guideToggle.addEventListener("click", function () {
           var isOpen = guideBody.classList.toggle("open");
@@ -1504,9 +1498,7 @@
         });
       }
 
-      /* =========================
-         4. Уведомление и кнопка «Поделиться»
-         ========================= */
+      /* 4. Уведомление и кнопка «Поделиться» */
       var toastTimer = null;
       function showToast(text) {
         if (!toastEl) return;
@@ -1589,9 +1581,7 @@
         });
       }
 
-      /* =========================
-         5. Галерея скриншотов и лайтбокс
-         ========================= */
+      /* 5. Галерея скриншотов и полноэкранный просмотр */
       var shotCards = document.querySelectorAll(".shot-card");
       var hiddenShots = 0;
 
@@ -1608,12 +1598,8 @@
       shotCards.forEach(function (card) {
         var img = card.querySelector("img");
         if (img) {
-          img.addEventListener("error", function () {
-            hideShotCard(card);
-          });
-          if (img.complete && img.naturalWidth === 0) {
-            hideShotCard(card);
-          }
+          img.addEventListener("error", function () { hideShotCard(card); });
+          if (img.complete && img.naturalWidth === 0) hideShotCard(card);
         }
         card.addEventListener("click", function () {
           var src = card.getAttribute("data-shot");
@@ -1645,9 +1631,7 @@
         }
       });
 
-      /* =========================
-         6. Реальный счётчик скачиваний + последний релиз с GitHub
-         ========================= */
+      /* 6. Реальный счётчик скачиваний + последний релиз с GitHub */
       function isTrustedGitHubUrl(url) {
         try {
           var parsed = new URL(url);
@@ -1662,35 +1646,24 @@
         }
       }
 
-      function fetchWithTimeout(url, options, ms) {
-        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
-        var opts = options || {};
-        if (controller) opts.signal = controller.signal;
-        return fetch(url, opts).finally(function () {
-          if (timer) clearTimeout(timer);
-        });
-      }
-
-      function loadGitHubReleasesAndStats() {
+      function loadGitHubReleasesAndDownloads() {
         if (typeof window.fetch !== "function") return;
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
 
-        fetchWithTimeout(API_RELEASES_URL, {
-          headers: { Accept: "application/vnd.github+json" }
-        }, 5000)
+        fetch(API_RELEASES_URL, {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: controller ? controller.signal : undefined
+        })
           .then(function (res) {
             if (!res.ok) throw new Error("GitHub API " + res.status);
             return res.json();
           })
           .then(function (releases) {
             if (!Array.isArray(releases) || releases.length === 0) return;
-
-            var publicReleases = releases.filter(function (r) {
-              return r && !r.draft;
-            });
+            var publicReleases = releases.filter(function (r) { return r && !r.draft; });
             if (publicReleases.length === 0) return;
 
-            // Считаем реальную сумму скачиваний APK по всем релизам
             var totalDownloads = 0;
             for (var i = 0; i < publicReleases.length; i++) {
               var relAssets = publicReleases[i].assets;
@@ -1703,11 +1676,8 @@
                 }
               }
             }
-
             if (statDownloads) statDownloads.textContent = formatCount(totalDownloads);
-            if (statReleases) statReleases.textContent = formatCount(publicReleases.length);
 
-            // Последний стабильный релиз (или самый новый, если стабильных нет)
             var latest = publicReleases.find(function (r) { return !r.prerelease; }) || publicReleases[0];
             var tag = typeof latest.tag_name === "string" ? latest.tag_name.trim() : "";
             var htmlUrl = typeof latest.html_url === "string" && isTrustedGitHubUrl(latest.html_url)
@@ -1731,9 +1701,7 @@
               downloadApkBtn.href = FALLBACK_APK_URL;
             }
 
-            if (releasesPageBtn) {
-              releasesPageBtn.href = htmlUrl;
-            }
+            if (releasesPageBtn) releasesPageBtn.href = htmlUrl;
 
             if (tag && versionBadge) {
               var cleanTag = tag.charAt(0).toLowerCase() === "v" ? tag : "v" + tag;
@@ -1742,18 +1710,16 @@
 
             var metaParts = [];
             if (apkAsset && typeof apkAsset.size === "number" && apkAsset.size > 0) {
-              var mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
-              metaParts.push("APK · " + mb + " МБ");
+              metaParts.push("APK · " + (apkAsset.size / (1024 * 1024)).toFixed(1) + " МБ");
             }
             if (typeof latest.published_at === "string") {
               var dt = new Date(latest.published_at);
               if (!isNaN(dt.getTime())) {
-                var formatted = dt.toLocaleDateString("ru-RU", {
+                metaParts.push("Обновлено " + dt.toLocaleDateString("ru-RU", {
                   day: "2-digit",
                   month: "2-digit",
                   year: "numeric"
-                });
-                metaParts.push("Обновлено " + formatted);
+                }));
               }
             }
             if (metaParts.length > 0 && releaseMeta) {
@@ -1761,43 +1727,103 @@
             }
           })
           .catch(function () {
-            // При недоступности API остаются рабочие прямые ссылки GitHub Releases
+            // При недоступности API работают прямые ссылки GitHub Releases
+          })
+          .finally(function () {
+            if (timer) clearTimeout(timer);
           });
       }
 
-      /* =========================
-         7. Реальный счётчик просмотров (без накрутки за 1 сессию)
-         ========================= */
-      function loadPageViews() {
-        if (typeof window.fetch !== "function" || !statViews) return;
+      loadGitHubReleasesAndDownloads();
+    })();
+  </script>
 
-        var countedKey = "dido_view_counted";
-        var alreadyCounted = safeGetStorage(window.sessionStorage, countedKey) === "1";
-        var endpoint = alreadyCounted
-          ? "https://api.counterapi.dev/v1/" + VIEWS_COUNTER_NAMESPACE + "/" + VIEWS_COUNTER_KEY
-          : "https://api.counterapi.dev/v1/" + VIEWS_COUNTER_NAMESPACE + "/" + VIEWS_COUNTER_KEY + "/up";
+  <!-- Firebase Realtime Database: живой Онлайн + реальные Просмотры -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      onDisconnect,
+      onValue,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-        fetchWithTimeout(endpoint, {}, 4500)
-          .then(function (res) {
-            if (!res.ok) throw new Error("Counter API " + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            if (data && typeof data.count === "number") {
-              statViews.textContent = formatCount(data.count);
-              if (!alreadyCounted) {
-                safeSetStorage(window.sessionStorage, countedKey, "1");
-              }
+    const firebaseConfig = {
+      apiKey: "AIzaSyDR6gKkWoboOygWyIDRW_mbE00mA7T62e8",
+      authDomain: "dido-vpn-site.firebaseapp.com",
+      databaseURL: "https://dido-vpn-site-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "dido-vpn-site",
+      storageBucket: "dido-vpn-site.firebasestorage.app",
+      messagingSenderId: "802663038589",
+      appId: "1:802663038589:web:3a4de276aefffd4f98bb14"
+    };
+
+    function formatStat(num) {
+      if (typeof num !== "number" || Number.isNaN(num) || num < 0) return "—";
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (num >= 10000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+      return num.toLocaleString("ru-RU");
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      const statOnline = document.getElementById("statOnline");
+      const statViews = document.getElementById("statViews");
+
+      // 1. Живой онлайн (автоматически удаляется сервером Firebase при закрытии вкладки)
+      const sessionId =
+        "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+
+      const connectedRef = ref(db, ".info/connected");
+      const myPresenceRef = ref(db, "presence/" + sessionId);
+      const allPresenceRef = ref(db, "presence");
+
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === true) {
+          onDisconnect(myPresenceRef).remove().then(() => {
+            set(myPresenceRef, true);
+          });
+        }
+      });
+
+      onValue(allPresenceRef, (snap) => {
+        if (statOnline) {
+          statOnline.textContent = formatStat(snap.size);
+        }
+      });
+
+      // 2. Реальные просмотры (+1 один раз за сессию браузера)
+      const viewsRef = ref(db, "stats/views");
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = window.sessionStorage.getItem("dido_fb_viewed") === "1";
+      } catch (_) {}
+
+      if (!alreadyCounted) {
+        runTransaction(viewsRef, (current) => (typeof current === "number" ? current + 1 : 1))
+          .then((result) => {
+            if (result.committed) {
+              try {
+                window.sessionStorage.setItem("dido_fb_viewed", "1");
+              } catch (_) {}
             }
           })
-          .catch(function () {
-            // Если сервис счётчика заблокирован адблоком, остаётся аккуратное «—»
-          });
+          .catch(() => {});
       }
 
-      loadGitHubReleasesAndStats();
-      loadPageViews();
-    })();
+      onValue(viewsRef, (snap) => {
+        const val = snap.val();
+        if (statViews && typeof val === "number") {
+          statViews.textContent = formatStat(val);
+        }
+      });
+    } catch (_) {
+      // Если сеть/Firebase недоступны — остаётся аккуратное «—»
+    }
   </script>
 </body>
 </html>
