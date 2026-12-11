@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Скачать актуальный APK с GitHub." />
+  <title>DIDO VPN — Скачать для Android</title>
+
+  <style>
+    /* =========================
+       Темы и палитра (Dark / Light)
+       ========================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #070b14;
+      --bg-grad-1: rgba(56, 139, 253, 0.28);
+      --bg-grad-2: rgba(16, 185, 129, 0.18);
+      --bg-grad-3: rgba(99, 102, 241, 0.22);
+      --grid-dot: rgba(148, 163, 184, 0.14);
+
+      --card-bg: rgba(15, 23, 42, 0.72);
+      --card-bg-strong: rgba(20, 30, 52, 0.86);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --card-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.38);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+
+      --btn-text: #ffffff;
+      --btn-sec-bg: rgba(30, 41, 59, 0.75);
+      --btn-sec-hover: rgba(51, 65, 85, 0.85);
+
+      --switch-track: rgba(15, 23, 42, 0.82);
+      --switch-border: rgba(148, 163, 184, 0.28);
+      --switch-thumb: #3b82f6;
+      --switch-icon: #e2e8f0;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f1f5fb;
+      --bg-grad-1: rgba(59, 130, 246, 0.22);
+      --bg-grad-2: rgba(16, 185, 129, 0.16);
+      --bg-grad-3: rgba(139, 92, 246, 0.15);
+      --grid-dot: rgba(71, 85, 105, 0.16);
+
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-bg-strong: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --card-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --accent-border: rgba(37, 99, 235, 0.28);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+
+      --btn-text: #ffffff;
+      --btn-sec-bg: rgba(255, 255, 255, 0.88);
+      --btn-sec-hover: rgba(241, 245, 249, 1);
+
+      --switch-track: rgba(255, 255, 255, 0.9);
+      --switch-border: rgba(15, 23, 42, 0.14);
+      --switch-thumb: #f59e0b;
+      --switch-icon: #ffffff;
+    }
+
+    /* =========================
+       Базовый сброс и фон
+       ========================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
+    }
+
+    /* Современный слоистый градиентный фон + точечная сетка */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.9;
+      will-change: transform;
+      transition: background 0.4s ease;
+    }
+
+    .bg-orb--1 {
+      width: 340px;
+      height: 340px;
+      top: -110px;
+      left: -90px;
+      background: radial-gradient(circle, var(--bg-grad-1), transparent 70%);
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .bg-orb--2 {
+      width: 300px;
+      height: 300px;
+      top: 32%;
+      right: -120px;
+      background: radial-gradient(circle, var(--bg-grad-2), transparent 70%);
+      animation: floatOrb2 18s ease-in-out infinite alternate;
+    }
+
+    .bg-orb--3 {
+      width: 320px;
+      height: 320px;
+      bottom: -110px;
+      left: 10%;
+      background: radial-gradient(circle, var(--bg-grad-3), transparent 70%);
+      animation: floatOrb1 16s ease-in-out infinite alternate-reverse;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(circle at 50% 30%, black 25%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 25%, transparent 85%);
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 34px, 0) scale(1.12); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-32px, -24px, 0) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-orb { animation: none; }
+    }
+
+    /* =========================
+       Маленький ползунок темы (правый верхний угол)
+       ========================= */
+    .theme-switch {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: 14px;
+      z-index: 50;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--switch-border);
+      background: var(--switch-track);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+    }
+
+    .theme-switch:active {
+      transform: scale(0.94);
+    }
+
+    .theme-switch__thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--switch-thumb);
+      color: var(--switch-icon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.3s ease;
+    }
+
+    [data-theme="light"] .theme-switch__thumb {
+      transform: translateX(24px);
+    }
+
+    .theme-switch svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="light"] .icon-sun { display: block; }
+    [data-theme="light"] .icon-moon { display: none; }
+
+    /* =========================
+       Основной мобильный контейнер
+       ========================= */
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* =========================
+       Hero-карточка
+       ========================= */
+    .hero {
+      text-align: center;
+      padding: 26px 20px 22px;
+    }
+
+    .logo-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.26), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.22);
+    }
+
+    .logo-wrap svg {
+      width: 36px;
+      height: 36px;
+      color: var(--accent-hover);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 320px;
+      margin: 0 auto 20px;
+    }
+
+    /* Кнопки скачивания */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: var(--btn-text);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--text-primary);
+      border-color: var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-sec-hover);
+    }
+
+    .release-meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 18px;
+    }
+
+    /* =========================
+       Преимущества (сетка 2×2)
+       ========================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .feature-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .feature-item h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .feature-item p {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    /* =========================
+       Аккордеон «Как установить»
+       ========================= */
+    .guide-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .guide-toggle svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      transition: transform 0.25s ease;
+    }
+
+    .guide-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .guide-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .guide-body.open {
+      grid-template-rows: 1fr;
+    }
+
+    .guide-inner {
+      overflow: hidden;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* =========================
+       Футер и уведомление
+       ========================= */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-link {
+      background: none;
+      border: none;
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card-bg-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Современный анимированный фон -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Маленький ползунок Светлая / Тёмная тема в правом верхнем углу -->
+  <button
+    id="themeSwitch"
+    class="theme-switch"
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-label="Переключить светлую и тёмную тему"
+    title="Сменить тему"
+  >
+    <span class="theme-switch__thumb">
+      <!-- Луна (тёмная тема) -->
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <!-- Солнце (светлая тема) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Основной контент -->
+  <main class="page">
+    <!-- Главная карточка -->
+    <section class="card hero">
+      <div class="logo-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <rect x="9" y="11" width="6" height="5" rx="1.2"/>
+          <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
+        </svg>
+      </div>
+
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="versionBadge">Актуальная версия · Android 8.0+</span>
+      </div>
+
+      <h1>DIDO VPN</h1>
+      <p>Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика.</p>
+
+      <div class="actions">
+        <a
+          id="downloadApkBtn"
+          class="btn btn-primary"
+          href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Скачать APK (Android)</span>
+        </a>
+
+        <a
+          id="releasesPageBtn"
+          class="btn btn-secondary"
+          href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span>Релиз на GitHub</span>
+        </a>
+      </div>
+
+      <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64</div>
+    </section>
+
+    <!-- Карточки возможностей -->
+    <section class="features-grid" aria-label="Возможности приложения">
+      <article class="feature-item">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3>Ядро Xray-core</h3>
+        <p>VLESS Reality, VMess, Trojan, Shadowsocks и Hysteria2.</p>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3>Умный выбор</h3>
+        <p>Реальный пинг, автоподбор лучшего сервера и Wi-Fi ↔ 4G/5G.</p>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5"/>
+            <path d="M4 20L21 3"/>
+            <path d="M21 16v5h-5"/>
+            <path d="M15 15l6 6"/>
+            <path d="M4 4l5 5"/>
+          </svg>
+        </div>
+        <h3>Гибкие правила</h3>
+        <p>Раздельное туннелирование по приложениям, доменам и GeoIP.</p>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>Приватность</h3>
+        <p>Без рекламы и трекеров. Все настройки хранятся только на устройстве.</p>
+      </article>
+    </section>
+
+    <!-- Инструкция по установке -->
+    <section class="card">
+      <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
+        <span>Как установить на Android</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      <div id="guideBody" class="guide-body">
+        <div class="guide-inner">
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <span>Нажмите <strong>«Скачать APK (Android)»</strong> и дождитесь завершения загрузки файла.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span>Откройте скачанный файл и при запросе разрешите установку из браузера.</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <button id="shareBtn" class="share-link" type="button">Поделиться ссылкой на скачивание</button>
+      <div>DIDO VPN · Android 8.0+ · Xray-core</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var GITHUB_OWNER = "dido-vpn";
+      var GITHUB_REPO = "DIDO-VPN";
+      var FALLBACK_APK_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest/download/DIDO-VPN.apk";
+      var FALLBACK_RELEASE_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
+      var API_LATEST_URL = "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
+
+      var root = document.documentElement;
+      var metaTheme = document.getElementById("meta-theme-color");
+      var themeSwitch = document.getElementById("themeSwitch");
+      var guideToggle = document.getElementById("guideToggle");
+      var guideBody = document.getElementById("guideBody");
+      var shareBtn = document.getElementById("shareBtn");
+      var toastEl = document.getElementById("toast");
+
+      var versionBadge = document.getElementById("versionBadge");
+      var releaseMeta = document.getElementById("releaseMeta");
+      var downloadApkBtn = document.getElementById("downloadApkBtn");
+      var releasesPageBtn = document.getElementById("releasesPageBtn");
+
+      /* Безопасная работа с localStorage (не падает в приватном режиме и WebView) */
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Игнорируем ограничения хранилища
+        }
+      }
+
+      /* Применение темы */
+      function applyTheme(theme) {
+        var isLight = theme === "light";
+        root.setAttribute("data-theme", isLight ? "light" : "dark");
+        if (themeSwitch) {
+          themeSwitch.setAttribute("aria-checked", String(isLight));
+        }
+        if (metaTheme) {
+          metaTheme.setAttribute("content", isLight ? "#f1f5fb" : "#070b14");
+        }
+      }
+
+      var savedTheme = safeGetStorage("dido_site_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      } else {
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        applyTheme(prefersLight ? "light" : "dark");
+      }
+
+      if (themeSwitch) {
+        themeSwitch.addEventListener("click", function () {
+          var current = root.getAttribute("data-theme");
+          var next = current === "light" ? "dark" : "light";
+          applyTheme(next);
+          safeSetStorage("dido_site_theme", next);
+        });
+      }
+
+      /* Аккордеон инструкции */
+      if (guideToggle && guideBody) {
+        guideToggle.addEventListener("click", function () {
+          var isOpen = guideBody.classList.toggle("open");
+          guideToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      /* Всплывающее уведомление */
+      var toastTimer = null;
+      function showToast(text) {
+        if (!toastEl) return;
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      /* Кнопка «Поделиться» */
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var shareUrl = window.location.href && window.location.href.indexOf("http") === 0
+            ? window.location.href
+            : FALLBACK_RELEASE_URL;
+
+          if (navigator.share) {
+            navigator.share({
+              title: "DIDO VPN для Android",
+              text: "Скачать актуальную версию DIDO VPN",
+              url: shareUrl
+            }).catch(function () {});
+            return;
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl)
+              .then(function () { showToast("Ссылка скопирована"); })
+              .catch(function () { showToast("Скопируйте ссылку из адресной строки"); });
+          } else {
+            showToast("Скопируйте ссылку из адресной строки");
+          }
+        });
+      }
+
+      /* Проверка доверенного URL загрузки с GitHub */
+      function isTrustedGitHubUrl(url) {
+        try {
+          var parsed = new URL(url);
+          if (parsed.protocol !== "https:") return false;
+          var host = parsed.hostname.toLowerCase();
+          return host === "github.com" ||
+            host === "www.github.com" ||
+            host === "objects.githubusercontent.com" ||
+            host === "release-assets.githubusercontent.com";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /* Автоматическая подгрузка последнего релиза с GitHub Releases */
+      function loadLatestRelease() {
+        if (typeof window.fetch !== "function") return;
+
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 4500) : null;
+
+        fetch(API_LATEST_URL, {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("GitHub API status " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || typeof data !== "object") return;
+
+            var tag = typeof data.tag_name === "string" ? data.tag_name.trim() : "";
+            var htmlUrl = typeof data.html_url === "string" && isTrustedGitHubUrl(data.html_url)
+              ? data.html_url
+              : FALLBACK_RELEASE_URL;
+
+            var apkAsset = null;
+            if (Array.isArray(data.assets)) {
+              for (var i = 0; i < data.assets.length; i++) {
+                var asset = data.assets[i];
+                if (asset && typeof asset.name === "string" && /\.apk$/i.test(asset.name)) {
+                  apkAsset = asset;
+                  break;
+                }
+              }
+            }
+
+            if (apkAsset && isTrustedGitHubUrl(apkAsset.browser_download_url) && downloadApkBtn) {
+              downloadApkBtn.href = apkAsset.browser_download_url;
+            } else if (downloadApkBtn) {
+              downloadApkBtn.href = FALLBACK_APK_URL;
+            }
+
+            if (releasesPageBtn) {
+              releasesPageBtn.href = htmlUrl;
+            }
+
+            if (tag && versionBadge) {
+              var cleanTag = tag.charAt(0).toLowerCase() === "v" ? tag : "v" + tag;
+              versionBadge.textContent = "Версия " + cleanTag + " · Android 8.0+";
+            }
+
+            var metaParts = [];
+            if (apkAsset && typeof apkAsset.size === "number" && apkAsset.size > 0) {
+              var mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+              metaParts.push("APK · " + mb + " МБ");
+            }
+            if (typeof data.published_at === "string") {
+              var dt = new Date(data.published_at);
+              if (!isNaN(dt.getTime())) {
+                var formatted = dt.toLocaleDateString("ru-RU", {
+                  day: "2-digit",
+                  month: "2-digit",
+                  year: "numeric"
+                });
+                metaParts.push("Обновлено " + formatted);
+              }
+            }
+            if (metaParts.length > 0 && releaseMeta) {
+              releaseMeta.textContent = metaParts.join(" · ");
+            }
+          })
+          .catch(function () {
+            // При отсутствии ответа от API остаются рабочие прямые ссылки GitHub Releases
+          })
+          .finally(function () {
+            if (timeoutId) clearTimeout(timeoutId);
+          });
+      }
+
+      loadLatestRelease();
+    })();
+  </script>
+</body>
+</html>
