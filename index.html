@@ -126,6 +126,106 @@
     }
 
     /* =========================
+       GIF-заставка при открытии сайта
+       ========================= */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 35%, #0c1724 0%, #05080f 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      gap: 18px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-overlay.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-skip {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 16px);
+      right: 16px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .splash-frame {
+      position: relative;
+      width: min(290px, 82vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 0 48px rgba(16, 185, 129, 0.22), 0 24px 60px rgba(0, 0, 0, 0.7);
+      background: #070d16;
+    }
+
+    .splash-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    /* Мягкая нижняя виньетка фокусирует взгляд на логотипе и тумблере */
+    .splash-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 15, 0) 54%,
+        rgba(5, 8, 15, 0.72) 82%,
+        rgba(5, 8, 15, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+
+    .splash-bar {
+      width: min(190px, 56vw);
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .splash-bar__fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      animation: splashProgress 2.5s linear forwards;
+    }
+
+    @keyframes splashProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .splash-caption {
+      font-size: 12.5px;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================
        Современный анимированный фон
        ========================= */
     .bg-scene {
@@ -489,6 +589,53 @@
     }
 
     /* =========================
+       Реальные счётчики (Скачивания / Просмотры / Релизы)
+       ========================= */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 13px 10px;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 var(--card-highlight);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-label svg {
+      width: 12px;
+      height: 12px;
+      color: var(--accent-hover);
+    }
+
+    /* =========================
        Сетка преимуществ (2×2)
        ========================= */
     .features-grid {
@@ -609,11 +756,10 @@
       color: var(--text-secondary);
     }
 
-    /* Полноэкранный просмотр скриншота */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 150;
       background: rgba(2, 6, 23, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -853,6 +999,12 @@
       gap: 8px;
     }
 
+    .footer-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .share-link {
       background: none;
       border: none;
@@ -880,7 +1032,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 60;
+      z-index: 160;
       white-space: nowrap;
     }
 
@@ -892,13 +1044,26 @@
     @media (prefers-reduced-motion: reduce) {
       .bg-orb,
       .btn-primary::after,
-      .btn-telegram {
+      .btn-telegram,
+      .splash-bar__fill {
         animation: none;
       }
     }
   </style>
 </head>
 <body>
+  <!-- GIF-заставка при открытии сайта -->
+  <div id="splashOverlay" class="splash-overlay" role="presentation">
+    <button id="splashSkipBtn" class="splash-skip" type="button">Пропустить</button>
+    <div class="splash-frame">
+      <img id="splashGif" src="screenshots/intro.gif" alt="Анимация запуска DIDO VPN" />
+    </div>
+    <div class="splash-bar" aria-hidden="true">
+      <div class="splash-bar__fill"></div>
+    </div>
+    <div class="splash-caption">Загрузка DIDO VPN…</div>
+  </div>
+
   <!-- Анимированный градиентный фон -->
   <div class="bg-scene" aria-hidden="true">
     <div class="bg-orb bg-orb--1"></div>
@@ -992,6 +1157,43 @@
       </div>
 
       <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64</div>
+    </section>
+
+    <!-- Реальные счётчики -->
+    <section class="stats-bar" aria-label="Статистика проекта">
+      <div class="stat-tile">
+        <span id="statDownloads" class="stat-value">—</span>
+        <span class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Скачиваний
+        </span>
+      </div>
+
+      <div class="stat-tile">
+        <span id="statViews" class="stat-value">—</span>
+        <span class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          Просмотров
+        </span>
+      </div>
+
+      <div class="stat-tile">
+        <span id="statReleases" class="stat-value">—</span>
+        <span class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          Релизов
+        </span>
+      </div>
     </section>
 
     <!-- Карточки возможностей -->
@@ -1139,16 +1341,13 @@
     <!-- Подвал -->
     <footer class="footer">
       <button id="shareBtn" class="share-link" type="button">Поделиться ссылкой на скачивание</button>
-      <div>DIDO VPN · Android 8.0+ · Xray-core</div>
-      
-      <div style="display:inline-flex;align-items:center;gap:6px;">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg>
-  <span>&copy; DIDO VPN &middot; 2026</span>
-</div>
-      
+      <div class="footer-copy">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>&copy; DIDO VPN &middot; 2026</span>
+      </div>
     </footer>
   </main>
 
@@ -1168,7 +1367,9 @@
       var GITHUB_REPO = "DIDO-VPN";
       var FALLBACK_APK_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest/download/DIDO-VPN.apk";
       var FALLBACK_RELEASE_URL = "https://github.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
-      var API_LATEST_URL = "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
+      var API_RELEASES_URL = "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases?per_page=30";
+      var VIEWS_COUNTER_NAMESPACE = "dido-vpn-official";
+      var VIEWS_COUNTER_KEY = "site-views";
 
       var root = document.documentElement;
       var metaTheme = document.getElementById("meta-theme-color");
@@ -1178,33 +1379,93 @@
       var shareBtn = document.getElementById("shareBtn");
       var toastEl = document.getElementById("toast");
 
+      var splashOverlay = document.getElementById("splashOverlay");
+      var splashSkipBtn = document.getElementById("splashSkipBtn");
+      var splashGif = document.getElementById("splashGif");
+
       var versionBadge = document.getElementById("versionBadge");
       var releaseMeta = document.getElementById("releaseMeta");
       var downloadApkBtn = document.getElementById("downloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
+
+      var statDownloads = document.getElementById("statDownloads");
+      var statViews = document.getElementById("statViews");
+      var statReleases = document.getElementById("statReleases");
 
       var shotsSection = document.getElementById("shotsSection");
       var lightbox = document.getElementById("lightbox");
       var lightboxImg = document.getElementById("lightboxImg");
       var lightboxClose = document.getElementById("lightboxClose");
 
-      function safeGetStorage(key) {
+      function safeGetStorage(storage, key) {
         try {
-          return window.localStorage.getItem(key);
+          return storage.getItem(key);
         } catch (e) {
           return null;
         }
       }
 
-      function safeSetStorage(key, value) {
+      function safeSetStorage(storage, key, value) {
         try {
-          window.localStorage.setItem(key, value);
+          storage.setItem(key, value);
         } catch (e) {
           // Игнорируем ограничения хранилища
         }
       }
 
-      /* Переключение светлой и тёмной темы */
+      function formatCount(num) {
+        if (typeof num !== "number" || isNaN(num) || num < 0) return "—";
+        if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+        if (num >= 10000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+        return num.toLocaleString("ru-RU");
+      }
+
+      /* =========================
+         1. GIF-заставка при открытии
+         ========================= */
+      var splashClosed = false;
+      var splashTimer = null;
+
+      function closeSplash() {
+        if (splashClosed) return;
+        splashClosed = true;
+        if (splashTimer) clearTimeout(splashTimer);
+        if (splashOverlay) {
+          splashOverlay.classList.add("hide");
+          setTimeout(function () {
+            if (splashOverlay && splashOverlay.parentNode) {
+              splashOverlay.style.display = "none";
+            }
+          }, 500);
+        }
+      }
+
+      if (splashOverlay) {
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion) {
+          closeSplash();
+        } else {
+          // Жёсткий защитный таймаут: сайт откроется даже при медленной сети
+          splashTimer = setTimeout(closeSplash, 2600);
+
+          if (splashGif) {
+            splashGif.addEventListener("error", closeSplash);
+            if (splashGif.complete && splashGif.naturalWidth === 0) {
+              closeSplash();
+            }
+          }
+          if (splashSkipBtn) {
+            splashSkipBtn.addEventListener("click", closeSplash);
+          }
+          splashOverlay.addEventListener("click", function (e) {
+            if (e.target === splashOverlay) closeSplash();
+          });
+        }
+      }
+
+      /* =========================
+         2. Светлая / Тёмная тема
+         ========================= */
       function applyTheme(theme) {
         var isLight = theme === "light";
         root.setAttribute("data-theme", isLight ? "light" : "dark");
@@ -1216,7 +1477,7 @@
         }
       }
 
-      var savedTheme = safeGetStorage("dido_site_theme");
+      var savedTheme = safeGetStorage(window.localStorage, "dido_site_theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         applyTheme(savedTheme);
       } else {
@@ -1229,11 +1490,13 @@
           var current = root.getAttribute("data-theme");
           var next = current === "light" ? "dark" : "light";
           applyTheme(next);
-          safeSetStorage("dido_site_theme", next);
+          safeSetStorage(window.localStorage, "dido_site_theme", next);
         });
       }
 
-      /* Аккордеон «Как установить» */
+      /* =========================
+         3. Аккордеон «Как установить»
+         ========================= */
       if (guideToggle && guideBody) {
         guideToggle.addEventListener("click", function () {
           var isOpen = guideBody.classList.toggle("open");
@@ -1241,7 +1504,9 @@
         });
       }
 
-      /* Всплывающее уведомление */
+      /* =========================
+         4. Уведомление и кнопка «Поделиться»
+         ========================= */
       var toastTimer = null;
       function showToast(text) {
         if (!toastEl) return;
@@ -1253,7 +1518,6 @@
         }, 2200);
       }
 
-      /* Кнопка «Поделиться» с надёжным запасным копированием */
       function fallbackCopyText(text) {
         try {
           var ta = document.createElement("textarea");
@@ -1315,7 +1579,6 @@
               text: "Скачать актуальную версию DIDO VPN",
               url: shareUrl
             }).catch(function (err) {
-              // Если пользователь сам закрыл окно — ничего не делаем, иначе копируем ссылку
               if (!err || err.name !== "AbortError") {
                 copyShareUrl(shareUrl);
               }
@@ -1325,7 +1588,10 @@
           }
         });
       }
-      /* Галерея скриншотов и полноэкранный просмотр */
+
+      /* =========================
+         5. Галерея скриншотов и лайтбокс
+         ========================= */
       var shotCards = document.querySelectorAll(".shot-card");
       var hiddenShots = 0;
 
@@ -1373,10 +1639,15 @@
         });
       }
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeLightbox();
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeSplash();
+        }
       });
 
-      /* Проверка доверенного адреса GitHub */
+      /* =========================
+         6. Реальный счётчик скачиваний + последний релиз с GitHub
+         ========================= */
       function isTrustedGitHubUrl(url) {
         try {
           var parsed = new URL(url);
@@ -1391,35 +1662,64 @@
         }
       }
 
-      /* Автоматическая подгрузка последнего релиза с GitHub */
-      function loadLatestRelease() {
+      function fetchWithTimeout(url, options, ms) {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+        var opts = options || {};
+        if (controller) opts.signal = controller.signal;
+        return fetch(url, opts).finally(function () {
+          if (timer) clearTimeout(timer);
+        });
+      }
+
+      function loadGitHubReleasesAndStats() {
         if (typeof window.fetch !== "function") return;
 
-        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 4500) : null;
-
-        fetch(API_LATEST_URL, {
-          headers: { Accept: "application/vnd.github+json" },
-          signal: controller ? controller.signal : undefined
-        })
+        fetchWithTimeout(API_RELEASES_URL, {
+          headers: { Accept: "application/vnd.github+json" }
+        }, 5000)
           .then(function (res) {
-            if (!res.ok) throw new Error("GitHub API status " + res.status);
+            if (!res.ok) throw new Error("GitHub API " + res.status);
             return res.json();
           })
-          .then(function (data) {
-            if (!data || typeof data !== "object") return;
+          .then(function (releases) {
+            if (!Array.isArray(releases) || releases.length === 0) return;
 
-            var tag = typeof data.tag_name === "string" ? data.tag_name.trim() : "";
-            var htmlUrl = typeof data.html_url === "string" && isTrustedGitHubUrl(data.html_url)
-              ? data.html_url
+            var publicReleases = releases.filter(function (r) {
+              return r && !r.draft;
+            });
+            if (publicReleases.length === 0) return;
+
+            // Считаем реальную сумму скачиваний APK по всем релизам
+            var totalDownloads = 0;
+            for (var i = 0; i < publicReleases.length; i++) {
+              var relAssets = publicReleases[i].assets;
+              if (Array.isArray(relAssets)) {
+                for (var j = 0; j < relAssets.length; j++) {
+                  var a = relAssets[j];
+                  if (a && typeof a.name === "string" && /\.apk$/i.test(a.name) && typeof a.download_count === "number") {
+                    totalDownloads += a.download_count;
+                  }
+                }
+              }
+            }
+
+            if (statDownloads) statDownloads.textContent = formatCount(totalDownloads);
+            if (statReleases) statReleases.textContent = formatCount(publicReleases.length);
+
+            // Последний стабильный релиз (или самый новый, если стабильных нет)
+            var latest = publicReleases.find(function (r) { return !r.prerelease; }) || publicReleases[0];
+            var tag = typeof latest.tag_name === "string" ? latest.tag_name.trim() : "";
+            var htmlUrl = typeof latest.html_url === "string" && isTrustedGitHubUrl(latest.html_url)
+              ? latest.html_url
               : FALLBACK_RELEASE_URL;
 
             var apkAsset = null;
-            if (Array.isArray(data.assets)) {
-              for (var i = 0; i < data.assets.length; i++) {
-                var asset = data.assets[i];
-                if (asset && typeof asset.name === "string" && /\.apk$/i.test(asset.name)) {
-                  apkAsset = asset;
+            if (Array.isArray(latest.assets)) {
+              for (var k = 0; k < latest.assets.length; k++) {
+                var item = latest.assets[k];
+                if (item && typeof item.name === "string" && /\.apk$/i.test(item.name)) {
+                  apkAsset = item;
                   break;
                 }
               }
@@ -1445,8 +1745,8 @@
               var mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
               metaParts.push("APK · " + mb + " МБ");
             }
-            if (typeof data.published_at === "string") {
-              var dt = new Date(data.published_at);
+            if (typeof latest.published_at === "string") {
+              var dt = new Date(latest.published_at);
               if (!isNaN(dt.getTime())) {
                 var formatted = dt.toLocaleDateString("ru-RU", {
                   day: "2-digit",
@@ -1461,14 +1761,42 @@
             }
           })
           .catch(function () {
-            // При недоступности API работают прямые ссылки на GitHub Releases
-          })
-          .finally(function () {
-            if (timeoutId) clearTimeout(timeoutId);
+            // При недоступности API остаются рабочие прямые ссылки GitHub Releases
           });
       }
 
-      loadLatestRelease();
+      /* =========================
+         7. Реальный счётчик просмотров (без накрутки за 1 сессию)
+         ========================= */
+      function loadPageViews() {
+        if (typeof window.fetch !== "function" || !statViews) return;
+
+        var countedKey = "dido_view_counted";
+        var alreadyCounted = safeGetStorage(window.sessionStorage, countedKey) === "1";
+        var endpoint = alreadyCounted
+          ? "https://api.counterapi.dev/v1/" + VIEWS_COUNTER_NAMESPACE + "/" + VIEWS_COUNTER_KEY
+          : "https://api.counterapi.dev/v1/" + VIEWS_COUNTER_NAMESPACE + "/" + VIEWS_COUNTER_KEY + "/up";
+
+        fetchWithTimeout(endpoint, {}, 4500)
+          .then(function (res) {
+            if (!res.ok) throw new Error("Counter API " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && typeof data.count === "number") {
+              statViews.textContent = formatCount(data.count);
+              if (!alreadyCounted) {
+                safeSetStorage(window.sessionStorage, countedKey, "1");
+              }
+            }
+          })
+          .catch(function () {
+            // Если сервис счётчика заблокирован адблоком, остаётся аккуратное «—»
+          });
+      }
+
+      loadGitHubReleasesAndStats();
+      loadPageViews();
     })();
   </script>
 </body>
