@@ -204,7 +204,6 @@
       gap: 14px;
     }
 
-    /* Шапка остаётся наверху страницы и НЕ перекрывает контент при прокрутке */
     .top-bar {
       display: flex;
       align-items: center;
@@ -232,7 +231,7 @@
     }
 
     /* =========================
-       Маленький ползунок темы (исправлен без наложения иконок)
+       Маленький ползунок темы
        ========================= */
     .theme-switch {
       width: 54px;
@@ -542,7 +541,120 @@
     }
 
     /* =========================
-       Отдельная карточка «О нас» + пульсирующий Telegram
+       Галерея скриншотов приложения
+       ========================= */
+    .shots-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+    }
+
+    .shots-title {
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .shots-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .shots-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .shots-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .shot-card {
+      flex: 0 0 162px;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg-strong);
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.22);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:active {
+      transform: scale(0.97);
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .shot-caption {
+      display: block;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Полноэкранный просмотр скриншота */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86dvh;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================
+       Карточка «О нас» + пульсирующий Telegram
        ========================= */
     .about-card {
       position: relative;
@@ -599,7 +711,6 @@
       margin-bottom: 16px;
     }
 
-    /* Кнопка Telegram с мягкой пульсацией */
     .btn-telegram {
       position: relative;
       width: 100%;
@@ -798,7 +909,7 @@
 
   <!-- Основной контент -->
   <main class="page">
-    <!-- Верхняя шапка с переключателем темы (не перекрывает контент при прокрутке) -->
+    <!-- Верхняя шапка с переключателем темы -->
     <header class="top-bar">
       <div class="brand-mini">
         <span class="brand-mini__dot" aria-hidden="true"></span>
@@ -933,6 +1044,36 @@
       </article>
     </section>
 
+    <!-- Галерея скриншотов (.jpg из папки screenshots/) -->
+    <section class="card" id="shotsSection" aria-label="Скриншоты приложения">
+      <div class="shots-header">
+        <h2 class="shots-title">Интерфейс приложения</h2>
+        <span class="shots-hint">Свайпайте →</span>
+      </div>
+
+      <div class="shots-track">
+        <button class="shot-card" type="button" data-shot="screenshots/screen1.jpg">
+          <img src="screenshots/screen1.jpg" alt="Главный экран DIDO VPN" loading="lazy" />
+          <span class="shot-caption">Главный экран</span>
+        </button>
+
+        <button class="shot-card" type="button" data-shot="screenshots/screen2.jpg">
+          <img src="screenshots/screen2.jpg" alt="Серверы и подписки DIDO VPN" loading="lazy" />
+          <span class="shot-caption">Серверы</span>
+        </button>
+
+        <button class="shot-card" type="button" data-shot="screenshots/screen3.jpg">
+          <img src="screenshots/screen3.jpg" alt="Статистика DIDO VPN" loading="lazy" />
+          <span class="shot-caption">Статистика</span>
+        </button>
+
+        <button class="shot-card" type="button" data-shot="screenshots/screen4.jpg">
+          <img src="screenshots/screen4.jpg" alt="Настройки DIDO VPN" loading="lazy" />
+          <span class="shot-caption">Настройки</span>
+        </button>
+      </div>
+    </section>
+
     <!-- Отдельная карточка «О нас» -->
     <section class="card about-card" aria-labelledby="aboutHeading">
       <div class="about-header">
@@ -962,7 +1103,7 @@
           <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
         </svg>
         <span>Telegram автора</span>
-        
+        <span class="tg-handle">@razrabotchikdido</span>
       </a>
     </section>
 
@@ -1002,6 +1143,12 @@
     </footer>
   </main>
 
+  <!-- Полноэкранный просмотр скриншота -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
+    <img id="lightboxImg" src="" alt="Скриншот DIDO VPN" />
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1027,6 +1174,11 @@
       var downloadApkBtn = document.getElementById("downloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
 
+      var shotsSection = document.getElementById("shotsSection");
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxClose = document.getElementById("lightboxClose");
+
       function safeGetStorage(key) {
         try {
           return window.localStorage.getItem(key);
@@ -1043,6 +1195,7 @@
         }
       }
 
+      /* Переключение светлой и тёмной темы */
       function applyTheme(theme) {
         var isLight = theme === "light";
         root.setAttribute("data-theme", isLight ? "light" : "dark");
@@ -1071,6 +1224,7 @@
         });
       }
 
+      /* Аккордеон «Как установить» */
       if (guideToggle && guideBody) {
         guideToggle.addEventListener("click", function () {
           var isOpen = guideBody.classList.toggle("open");
@@ -1078,6 +1232,7 @@
         });
       }
 
+      /* Всплывающее уведомление */
       var toastTimer = null;
       function showToast(text) {
         if (!toastEl) return;
@@ -1089,6 +1244,7 @@
         }, 2200);
       }
 
+      /* Кнопка «Поделиться» */
       if (shareBtn) {
         shareBtn.addEventListener("click", function () {
           var shareUrl = window.location.href && window.location.href.indexOf("http") === 0
@@ -1114,6 +1270,58 @@
         });
       }
 
+      /* Галерея скриншотов и полноэкранный просмотр */
+      var shotCards = document.querySelectorAll(".shot-card");
+      var hiddenShots = 0;
+
+      function hideShotCard(card) {
+        if (card.getAttribute("data-hidden") === "1") return;
+        card.setAttribute("data-hidden", "1");
+        card.style.display = "none";
+        hiddenShots += 1;
+        if (shotsSection && hiddenShots >= shotCards.length) {
+          shotsSection.style.display = "none";
+        }
+      }
+
+      shotCards.forEach(function (card) {
+        var img = card.querySelector("img");
+        if (img) {
+          img.addEventListener("error", function () {
+            hideShotCard(card);
+          });
+          if (img.complete && img.naturalWidth === 0) {
+            hideShotCard(card);
+          }
+        }
+        card.addEventListener("click", function () {
+          var src = card.getAttribute("data-shot");
+          if (src && lightbox && lightboxImg) {
+            lightboxImg.src = src;
+            lightbox.classList.add("open");
+            document.body.style.overflow = "hidden";
+          }
+        });
+      });
+
+      function closeLightbox() {
+        if (lightbox) {
+          lightbox.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      /* Проверка доверенного адреса GitHub */
       function isTrustedGitHubUrl(url) {
         try {
           var parsed = new URL(url);
@@ -1128,6 +1336,7 @@
         }
       }
 
+      /* Автоматическая подгрузка последнего релиза с GitHub */
       function loadLatestRelease() {
         if (typeof window.fetch !== "function") return;
 
