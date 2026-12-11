@@ -3,59 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="theme-color" content="#060a14" id="meta-theme-color" />
   <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Скачать актуальный APK с GitHub." />
   <title>DIDO VPN — Скачать для Android</title>
 
   <style>
     /* =========================
-       Темы и палитра (Dark / Light)
+       Темы оформления (Dark / Light)
        ========================= */
     :root,
     [data-theme="dark"] {
-      --bg-base: #070b14;
-      --bg-grad-1: rgba(56, 139, 253, 0.28);
-      --bg-grad-2: rgba(16, 185, 129, 0.18);
-      --bg-grad-3: rgba(99, 102, 241, 0.22);
+      --bg-base: #060a14;
+      --bg-grad-1: rgba(59, 130, 246, 0.30);
+      --bg-grad-2: rgba(16, 185, 129, 0.20);
+      --bg-grad-3: rgba(124, 58, 237, 0.22);
       --grid-dot: rgba(148, 163, 184, 0.14);
 
       --card-bg: rgba(15, 23, 42, 0.72);
-      --card-bg-strong: rgba(20, 30, 52, 0.86);
-      --card-border: rgba(148, 163, 184, 0.18);
-      --card-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+      --card-bg-strong: rgba(18, 27, 48, 0.90);
+      --card-border: rgba(148, 163, 184, 0.17);
+      --card-highlight: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 20px 44px rgba(2, 6, 23, 0.58);
 
-      --text-primary: #f1f5f9;
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
 
       --accent: #3b82f6;
       --accent-hover: #60a5fa;
       --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-border: rgba(96, 165, 250, 0.38);
+      --accent-border: rgba(96, 165, 250, 0.36);
+
       --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.32);
 
-      --btn-text: #ffffff;
-      --btn-sec-bg: rgba(30, 41, 59, 0.75);
-      --btn-sec-hover: rgba(51, 65, 85, 0.85);
+      --tg-bg: linear-gradient(135deg, #229ed9, #2aabee);
+      --tg-pulse: rgba(42, 171, 238, 0.48);
+      --tg-shadow: 0 10px 26px rgba(34, 158, 217, 0.34);
 
-      --switch-track: rgba(15, 23, 42, 0.82);
-      --switch-border: rgba(148, 163, 184, 0.28);
-      --switch-thumb: #3b82f6;
-      --switch-icon: #e2e8f0;
+      --chip-bg: rgba(30, 41, 59, 0.72);
+      --chip-border: rgba(148, 163, 184, 0.18);
+
+      --btn-sec-bg: rgba(30, 41, 59, 0.76);
+      --btn-sec-hover: rgba(51, 65, 85, 0.88);
+
+      --switch-track: rgba(15, 23, 42, 0.85);
+      --switch-border: rgba(148, 163, 184, 0.26);
+      --switch-thumb: linear-gradient(135deg, #3b82f6, #6366f1);
+      --switch-icon: #ffffff;
     }
 
     [data-theme="light"] {
-      --bg-base: #f1f5fb;
+      --bg-base: #eef3fb;
       --bg-grad-1: rgba(59, 130, 246, 0.22);
-      --bg-grad-2: rgba(16, 185, 129, 0.16);
-      --bg-grad-3: rgba(139, 92, 246, 0.15);
+      --bg-grad-2: rgba(16, 185, 129, 0.17);
+      --bg-grad-3: rgba(139, 92, 246, 0.16);
       --grid-dot: rgba(71, 85, 105, 0.16);
 
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-bg-strong: rgba(255, 255, 255, 0.92);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-bg-strong: rgba(255, 255, 255, 0.96);
       --card-border: rgba(15, 23, 42, 0.09);
-      --card-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --card-highlight: rgba(255, 255, 255, 0.9);
+      --card-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
 
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -63,23 +73,31 @@
 
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.11);
-      --accent-border: rgba(37, 99, 235, 0.28);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-border: rgba(37, 99, 235, 0.26);
 
-      --btn-text: #ffffff;
-      --btn-sec-bg: rgba(255, 255, 255, 0.88);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --emerald-border: rgba(5, 150, 105, 0.26);
+
+      --tg-bg: linear-gradient(135deg, #1b92cc, #2aabee);
+      --tg-pulse: rgba(34, 158, 217, 0.42);
+      --tg-shadow: 0 10px 24px rgba(34, 158, 217, 0.28);
+
+      --chip-bg: rgba(241, 245, 249, 0.92);
+      --chip-border: rgba(15, 23, 42, 0.08);
+
+      --btn-sec-bg: rgba(255, 255, 255, 0.92);
       --btn-sec-hover: rgba(241, 245, 249, 1);
 
-      --switch-track: rgba(255, 255, 255, 0.9);
+      --switch-track: rgba(255, 255, 255, 0.92);
       --switch-border: rgba(15, 23, 42, 0.14);
-      --switch-thumb: #f59e0b;
+      --switch-thumb: linear-gradient(135deg, #f59e0b, #f97316);
       --switch-icon: #ffffff;
     }
 
     /* =========================
-       Базовый сброс и фон
+       Сброс и базовые стили
        ========================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -104,10 +122,12 @@
       position: relative;
       display: flex;
       justify-content: center;
-      padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
     }
 
-    /* Современный слоистый градиентный фон + точечная сетка */
+    /* =========================
+       Современный анимированный фон
+       ========================= */
     .bg-scene {
       position: fixed;
       inset: 0;
@@ -119,8 +139,8 @@
     .bg-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.9;
+      filter: blur(76px);
+      opacity: 0.92;
       will-change: transform;
       transition: background 0.4s ease;
     }
@@ -128,28 +148,28 @@
     .bg-orb--1 {
       width: 340px;
       height: 340px;
-      top: -110px;
+      top: -120px;
       left: -90px;
       background: radial-gradient(circle, var(--bg-grad-1), transparent 70%);
-      animation: floatOrb1 14s ease-in-out infinite alternate;
+      animation: floatOrb1 15s ease-in-out infinite alternate;
     }
 
     .bg-orb--2 {
-      width: 300px;
-      height: 300px;
-      top: 32%;
+      width: 310px;
+      height: 310px;
+      top: 34%;
       right: -120px;
       background: radial-gradient(circle, var(--bg-grad-2), transparent 70%);
-      animation: floatOrb2 18s ease-in-out infinite alternate;
+      animation: floatOrb2 19s ease-in-out infinite alternate;
     }
 
     .bg-orb--3 {
-      width: 320px;
-      height: 320px;
+      width: 330px;
+      height: 330px;
       bottom: -110px;
-      left: 10%;
+      left: 6%;
       background: radial-gradient(circle, var(--bg-grad-3), transparent 70%);
-      animation: floatOrb1 16s ease-in-out infinite alternate-reverse;
+      animation: floatOrb1 17s ease-in-out infinite alternate-reverse;
     }
 
     .bg-grid {
@@ -157,82 +177,22 @@
       inset: 0;
       background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
       background-size: 22px 22px;
-      mask-image: radial-gradient(circle at 50% 30%, black 25%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 25%, transparent 85%);
+      mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 86%);
+      -webkit-mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 86%);
     }
 
     @keyframes floatOrb1 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(28px, 34px, 0) scale(1.12); }
+      100% { transform: translate3d(26px, 32px, 0) scale(1.1); }
     }
 
     @keyframes floatOrb2 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-32px, -24px, 0) scale(1.08); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-orb { animation: none; }
+      100% { transform: translate3d(-28px, -22px, 0) scale(1.08); }
     }
 
     /* =========================
-       Маленький ползунок темы (правый верхний угол)
-       ========================= */
-    .theme-switch {
-      position: fixed;
-      top: calc(env(safe-area-inset-top, 0px) + 14px);
-      right: 14px;
-      z-index: 50;
-      width: 52px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid var(--switch-border);
-      background: var(--switch-track);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      padding: 3px;
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
-    }
-
-    .theme-switch:active {
-      transform: scale(0.94);
-    }
-
-    .theme-switch__thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--switch-thumb);
-      color: var(--switch-icon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transform: translateX(0);
-      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.3s ease;
-    }
-
-    [data-theme="light"] .theme-switch__thumb {
-      transform: translateX(24px);
-    }
-
-    .theme-switch svg {
-      width: 12px;
-      height: 12px;
-      display: block;
-    }
-
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
-    [data-theme="light"] .icon-sun { display: block; }
-    [data-theme="light"] .icon-moon { display: none; }
-
-    /* =========================
-       Основной мобильный контейнер
+       Контейнер и верхняя шапка
        ========================= */
     .page {
       position: relative;
@@ -244,36 +204,149 @@
       gap: 14px;
     }
 
+    /* Шапка остаётся наверху страницы и НЕ перекрывает контент при прокрутке */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 4px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .brand-mini__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* =========================
+       Маленький ползунок темы (исправлен без наложения иконок)
+       ========================= */
+    .theme-switch {
+      width: 54px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--switch-border);
+      background: var(--switch-track);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      flex-shrink: 0;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+    }
+
+    .theme-switch:active {
+      transform: scale(0.94);
+    }
+
+    .theme-switch__thumb {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--switch-thumb);
+      color: var(--switch-icon);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.3s ease;
+    }
+
+    [data-theme="light"] .theme-switch__thumb {
+      transform: translateX(26px);
+    }
+
+    .theme-switch__icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      transition: opacity 0.22s ease, transform 0.28s ease;
+    }
+
+    .theme-switch__icon--moon {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+
+    .theme-switch__icon--sun {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-70deg) scale(0.5);
+    }
+
+    [data-theme="light"] .theme-switch__icon--moon {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(70deg) scale(0.5);
+    }
+
+    [data-theme="light"] .theme-switch__icon--sun {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+
+    /* =========================
+       Стеклянные карточки
+       ========================= */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 20px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
       transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     /* =========================
-       Hero-карточка
+       Hero-блок
        ========================= */
     .hero {
       text-align: center;
       padding: 26px 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-hover), var(--emerald), transparent);
+      opacity: 0.7;
+      pointer-events: none;
     }
 
     .logo-wrap {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       margin: 0 auto 14px;
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.26), rgba(16, 185, 129, 0.16));
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.18));
       border: 1px solid var(--accent-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.22);
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .logo-wrap svg {
@@ -285,14 +358,14 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      border: 1px solid var(--emerald-border);
       color: var(--emerald);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       font-variant-numeric: tabular-nums;
       margin-bottom: 12px;
     }
@@ -306,21 +379,40 @@
     }
 
     .hero h1 {
-      font-size: 28px;
+      font-size: 29px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 14.5px;
-      line-height: 1.5;
+      line-height: 1.52;
       color: var(--text-secondary);
-      max-width: 320px;
-      margin: 0 auto 20px;
+      max-width: 325px;
+      margin: 0 auto 16px;
     }
 
-    /* Кнопки скачивания */
+    .protocol-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .protocol-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+    }
+
+    /* Кнопки */
     .actions {
       display: flex;
       flex-direction: column;
@@ -328,10 +420,12 @@
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 12px 18px;
-      border-radius: 15px;
+      border-radius: 16px;
       font-size: 15px;
       font-weight: 650;
       text-decoration: none;
@@ -355,13 +449,26 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: var(--btn-text);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+      background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      animation: btnSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnSheen {
+      0%, 62% { left: -120%; }
+      100% { left: 150%; }
     }
 
     .btn-secondary {
@@ -375,7 +482,7 @@
     }
 
     .release-meta {
-      margin-top: 12px;
+      margin-top: 13px;
       font-size: 12px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
@@ -383,7 +490,7 @@
     }
 
     /* =========================
-       Преимущества (сетка 2×2)
+       Сетка преимуществ (2×2)
        ========================= */
     .features-grid {
       display: grid;
@@ -394,10 +501,11 @@
     .feature-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 15px 14px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 var(--card-highlight);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -405,9 +513,9 @@
     }
 
     .feature-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent-hover);
@@ -429,8 +537,118 @@
 
     .feature-item p {
       font-size: 12px;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--text-secondary);
+    }
+
+    /* =========================
+       Отдельная карточка «О нас» + пульсирующий Telegram
+       ========================= */
+    .about-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(124, 58, 237, 0.24));
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.18);
+    }
+
+    .author-avatar svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .about-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 2px;
+    }
+
+    .about-title {
+      font-size: 16.5px;
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .about-text {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Кнопка Telegram с мягкой пульсацией */
+    .btn-telegram {
+      position: relative;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--tg-bg);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      animation: tgPulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-telegram:active {
+      transform: scale(0.98);
+    }
+
+    .btn-telegram svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .tg-handle {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    @keyframes tgPulseRing {
+      0% {
+        box-shadow: 0 0 0 0 var(--tg-pulse), var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      65% {
+        box-shadow: 0 0 0 12px rgba(42, 171, 238, 0), var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(42, 171, 238, 0), var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
     }
 
     /* =========================
@@ -529,9 +747,9 @@
       border: none;
       color: var(--accent-hover);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 10px;
     }
 
@@ -559,10 +777,18 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-orb,
+      .btn-primary::after,
+      .btn-telegram {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Современный анимированный фон -->
+  <!-- Анимированный градиентный фон -->
   <div class="bg-scene" aria-hidden="true">
     <div class="bg-orb bg-orb--1"></div>
     <div class="bg-orb bg-orb--2"></div>
@@ -570,31 +796,36 @@
     <div class="bg-grid"></div>
   </div>
 
-  <!-- Маленький ползунок Светлая / Тёмная тема в правом верхнем углу -->
-  <button
-    id="themeSwitch"
-    class="theme-switch"
-    type="button"
-    role="switch"
-    aria-checked="false"
-    aria-label="Переключить светлую и тёмную тему"
-    title="Сменить тему"
-  >
-    <span class="theme-switch__thumb">
-      <!-- Луна (тёмная тема) -->
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <!-- Солнце (светлая тема) -->
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-      </svg>
-    </span>
-  </button>
-
   <!-- Основной контент -->
   <main class="page">
+    <!-- Верхняя шапка с переключателем темы (не перекрывает контент при прокрутке) -->
+    <header class="top-bar">
+      <div class="brand-mini">
+        <span class="brand-mini__dot" aria-hidden="true"></span>
+        <span>DIDO VPN</span>
+      </div>
+
+      <button
+        id="themeSwitch"
+        class="theme-switch"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        aria-label="Переключить светлую и тёмную тему"
+        title="Сменить тему"
+      >
+        <span class="theme-switch__thumb">
+          <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
     <!-- Главная карточка -->
     <section class="card hero">
       <div class="logo-wrap" aria-hidden="true">
@@ -613,6 +844,13 @@
       <h1>DIDO VPN</h1>
       <p>Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика.</p>
 
+      <div class="protocol-chips" aria-label="Поддерживаемые протоколы">
+        <span class="protocol-chip">VLESS Reality</span>
+        <span class="protocol-chip">VMess</span>
+        <span class="protocol-chip">Trojan</span>
+        <span class="protocol-chip">Hysteria2</span>
+      </div>
+
       <div class="actions">
         <a
           id="downloadApkBtn"
@@ -620,7 +858,7 @@
           href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
           rel="noopener noreferrer"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
@@ -635,7 +873,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
           </svg>
           <span>Релиз на GitHub</span>
@@ -654,7 +892,7 @@
           </svg>
         </div>
         <h3>Ядро Xray-core</h3>
-        <p>VLESS Reality, VMess, Trojan, Shadowsocks и Hysteria2.</p>
+        <p>Высокая скорость и устойчивость соединений на современных протоколах.</p>
       </article>
 
       <article class="feature-item">
@@ -695,11 +933,44 @@
       </article>
     </section>
 
+    <!-- Отдельная карточка «О нас» -->
+    <section class="card about-card" aria-labelledby="aboutHeading">
+      <div class="about-header">
+        <div class="author-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <span class="about-eyebrow">О нас</span>
+          <h2 id="aboutHeading" class="about-title">Android Developer · DIDO</h2>
+        </div>
+      </div>
+
+      <p class="about-text">
+        DIDO VPN создаётся независимым Android-разработчиком с фокусом на скорость, чистый современный интерфейс и уважение к приватности. Каждое обновление собирается с вниманием к деталям — без рекламы, навязчивой аналитики и лишнего веса. Есть идея, вопрос или отзыв? Напишите напрямую в Telegram!
+      </p>
+
+      <a
+        class="btn-telegram"
+        href="https://t.me/razrabotchikdido"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
+        </svg>
+        <span>Telegram автора</span>
+        
+      </a>
+    </section>
+
     <!-- Инструкция по установке -->
     <section class="card">
       <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
         <span>Как установить на Android</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"/>
         </svg>
       </button>
@@ -756,7 +1027,6 @@
       var downloadApkBtn = document.getElementById("downloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
 
-      /* Безопасная работа с localStorage (не падает в приватном режиме и WebView) */
       function safeGetStorage(key) {
         try {
           return window.localStorage.getItem(key);
@@ -773,7 +1043,6 @@
         }
       }
 
-      /* Применение темы */
       function applyTheme(theme) {
         var isLight = theme === "light";
         root.setAttribute("data-theme", isLight ? "light" : "dark");
@@ -781,7 +1050,7 @@
           themeSwitch.setAttribute("aria-checked", String(isLight));
         }
         if (metaTheme) {
-          metaTheme.setAttribute("content", isLight ? "#f1f5fb" : "#070b14");
+          metaTheme.setAttribute("content", isLight ? "#eef3fb" : "#060a14");
         }
       }
 
@@ -802,7 +1071,6 @@
         });
       }
 
-      /* Аккордеон инструкции */
       if (guideToggle && guideBody) {
         guideToggle.addEventListener("click", function () {
           var isOpen = guideBody.classList.toggle("open");
@@ -810,7 +1078,6 @@
         });
       }
 
-      /* Всплывающее уведомление */
       var toastTimer = null;
       function showToast(text) {
         if (!toastEl) return;
@@ -822,7 +1089,6 @@
         }, 2200);
       }
 
-      /* Кнопка «Поделиться» */
       if (shareBtn) {
         shareBtn.addEventListener("click", function () {
           var shareUrl = window.location.href && window.location.href.indexOf("http") === 0
@@ -848,7 +1114,6 @@
         });
       }
 
-      /* Проверка доверенного URL загрузки с GitHub */
       function isTrustedGitHubUrl(url) {
         try {
           var parsed = new URL(url);
@@ -863,7 +1128,6 @@
         }
       }
 
-      /* Автоматическая подгрузка последнего релиза с GitHub Releases */
       function loadLatestRelease() {
         if (typeof window.fetch !== "function") return;
 
@@ -933,7 +1197,7 @@
             }
           })
           .catch(function () {
-            // При отсутствии ответа от API остаются рабочие прямые ссылки GitHub Releases
+            // При недоступности API работают прямые ссылки на GitHub Releases
           })
           .finally(function () {
             if (timeoutId) clearTimeout(timeoutId);
