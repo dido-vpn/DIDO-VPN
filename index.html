@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060a14" id="meta-theme-color" />
+  <meta name="theme-color" content="#050814" id="meta-theme-color" />
   <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Скачать актуальный APK с GitHub." />
   <title>DIDO VPN — Скачать для Android</title>
 
@@ -13,17 +13,25 @@
        ========================= */
     :root,
     [data-theme="dark"] {
-      --bg-base: #060a14;
-      --bg-grad-1: rgba(59, 130, 246, 0.30);
-      --bg-grad-2: rgba(16, 185, 129, 0.20);
-      --bg-grad-3: rgba(124, 58, 237, 0.22);
+      --bg-base: #050814;
+      --bg-elevated: #0b1122;
+      --bg-grad-1: rgba(59, 130, 246, 0.34);
+      --bg-grad-2: rgba(16, 185, 129, 0.24);
+      --bg-grad-3: rgba(139, 92, 246, 0.26);
       --grid-dot: rgba(148, 163, 184, 0.14);
 
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-bg-strong: rgba(18, 27, 48, 0.90);
-      --card-border: rgba(148, 163, 184, 0.17);
+      --nav-bg: rgba(10, 16, 32, 0.78);
+      --nav-panel-bg: rgba(13, 21, 40, 0.94);
+      --nav-border: rgba(148, 163, 184, 0.20);
+      --nav-item-bg: rgba(30, 41, 59, 0.56);
+      --nav-item-hover: rgba(59, 130, 246, 0.18);
+
+      --card-bg: rgba(13, 20, 38, 0.72);
+      --card-bg-strong: rgba(16, 25, 46, 0.92);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --card-border-hover: rgba(96, 165, 250, 0.40);
       --card-highlight: rgba(255, 255, 255, 0.08);
-      --card-shadow: 0 20px 44px rgba(2, 6, 23, 0.58);
+      --card-shadow: 0 22px 50px rgba(2, 6, 23, 0.56);
 
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
@@ -35,37 +43,49 @@
       --accent-border: rgba(96, 165, 250, 0.36);
 
       --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.32);
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --violet-border: rgba(167, 139, 250, 0.32);
 
       --tg-bg: linear-gradient(135deg, #229ed9, #2aabee);
       --tg-pulse: rgba(42, 171, 238, 0.48);
-      --tg-shadow: 0 10px 26px rgba(34, 158, 217, 0.34);
+      --tg-shadow: 0 12px 28px rgba(34, 158, 217, 0.36);
 
       --chip-bg: rgba(30, 41, 59, 0.72);
-      --chip-border: rgba(148, 163, 184, 0.18);
+      --chip-border: rgba(148, 163, 184, 0.20);
 
       --btn-sec-bg: rgba(30, 41, 59, 0.76);
-      --btn-sec-hover: rgba(51, 65, 85, 0.88);
+      --btn-sec-hover: rgba(51, 65, 85, 0.90);
 
-      --switch-track: rgba(15, 23, 42, 0.85);
-      --switch-border: rgba(148, 163, 184, 0.26);
+      --switch-track: rgba(15, 23, 42, 0.88);
+      --switch-border: rgba(148, 163, 184, 0.28);
       --switch-thumb: linear-gradient(135deg, #3b82f6, #6366f1);
       --switch-icon: #ffffff;
     }
 
     [data-theme="light"] {
-      --bg-base: #eef3fb;
-      --bg-grad-1: rgba(59, 130, 246, 0.22);
-      --bg-grad-2: rgba(16, 185, 129, 0.17);
-      --bg-grad-3: rgba(139, 92, 246, 0.16);
-      --grid-dot: rgba(71, 85, 105, 0.16);
+      --bg-base: #eef4fc;
+      --bg-elevated: #f8fbff;
+      --bg-grad-1: rgba(59, 130, 246, 0.24);
+      --bg-grad-2: rgba(16, 185, 129, 0.18);
+      --bg-grad-3: rgba(139, 92, 246, 0.18);
+      --grid-dot: rgba(71, 85, 105, 0.15);
+
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --nav-panel-bg: rgba(255, 255, 255, 0.95);
+      --nav-border: rgba(15, 23, 42, 0.10);
+      --nav-item-bg: rgba(241, 245, 249, 0.85);
+      --nav-item-hover: rgba(37, 99, 235, 0.10);
 
       --card-bg: rgba(255, 255, 255, 0.82);
       --card-bg-strong: rgba(255, 255, 255, 0.96);
       --card-border: rgba(15, 23, 42, 0.09);
-      --card-highlight: rgba(255, 255, 255, 0.9);
-      --card-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+      --card-border-hover: rgba(37, 99, 235, 0.34);
+      --card-highlight: rgba(255, 255, 255, 0.95);
+      --card-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
 
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -74,23 +94,27 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --accent-soft: rgba(37, 99, 235, 0.10);
-      --accent-border: rgba(37, 99, 235, 0.26);
+      --accent-border: rgba(37, 99, 235, 0.24);
 
       --emerald: #059669;
       --emerald-soft: rgba(5, 150, 105, 0.11);
       --emerald-border: rgba(5, 150, 105, 0.26);
 
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.10);
+      --violet-border: rgba(124, 58, 237, 0.24);
+
       --tg-bg: linear-gradient(135deg, #1b92cc, #2aabee);
       --tg-pulse: rgba(34, 158, 217, 0.42);
-      --tg-shadow: 0 10px 24px rgba(34, 158, 217, 0.28);
+      --tg-shadow: 0 12px 26px rgba(34, 158, 217, 0.28);
 
-      --chip-bg: rgba(241, 245, 249, 0.92);
-      --chip-border: rgba(15, 23, 42, 0.08);
+      --chip-bg: rgba(241, 245, 249, 0.94);
+      --chip-border: rgba(15, 23, 42, 0.09);
 
-      --btn-sec-bg: rgba(255, 255, 255, 0.92);
+      --btn-sec-bg: rgba(255, 255, 255, 0.94);
       --btn-sec-hover: rgba(241, 245, 249, 1);
 
-      --switch-track: rgba(255, 255, 255, 0.92);
+      --switch-track: rgba(255, 255, 255, 0.94);
       --switch-border: rgba(15, 23, 42, 0.14);
       --switch-thumb: linear-gradient(135deg, #f59e0b, #f97316);
       --switch-icon: #ffffff;
@@ -122,7 +146,11 @@
       position: relative;
       display: flex;
       justify-content: center;
-      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
+    }
+
+    section[id] {
+      scroll-margin-top: 20px;
     }
 
     /* =========================
@@ -131,7 +159,7 @@
     .splash-overlay {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
       background: radial-gradient(circle at 50% 35%, #0c1724 0%, #05080f 78%);
       display: flex;
       flex-direction: column;
@@ -155,7 +183,7 @@
       position: absolute;
       top: calc(env(safe-area-inset-top, 0px) + 16px);
       right: 16px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.25);
       background: rgba(15, 23, 42, 0.72);
@@ -163,6 +191,11 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .splash-skip:hover {
+      background: rgba(30, 41, 59, 0.9);
     }
 
     .splash-frame {
@@ -225,7 +258,7 @@
     }
 
     /* =========================
-       Современный анимированный фон
+       Современный анимированный фон (Aurora Mesh)
        ========================= */
     .bg-scene {
       position: fixed;
@@ -238,109 +271,379 @@
     .bg-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(76px);
+      filter: blur(88px);
       opacity: 0.92;
       will-change: transform;
       transition: background 0.4s ease;
     }
 
     .bg-orb--1 {
-      width: 340px;
-      height: 340px;
-      top: -120px;
-      left: -90px;
+      width: min(560px, 85vw);
+      height: min(560px, 85vw);
+      top: -180px;
+      left: -130px;
       background: radial-gradient(circle, var(--bg-grad-1), transparent 70%);
-      animation: floatOrb1 15s ease-in-out infinite alternate;
+      animation: floatOrb1 16s ease-in-out infinite alternate;
     }
 
     .bg-orb--2 {
-      width: 310px;
-      height: 310px;
-      top: 34%;
-      right: -120px;
+      width: min(500px, 78vw);
+      height: min(500px, 78vw);
+      top: 26%;
+      right: -150px;
       background: radial-gradient(circle, var(--bg-grad-2), transparent 70%);
-      animation: floatOrb2 19s ease-in-out infinite alternate;
+      animation: floatOrb2 20s ease-in-out infinite alternate;
     }
 
     .bg-orb--3 {
-      width: 330px;
-      height: 330px;
-      bottom: -110px;
-      left: 6%;
+      width: min(520px, 80vw);
+      height: min(520px, 80vw);
+      bottom: -170px;
+      left: 18%;
       background: radial-gradient(circle, var(--bg-grad-3), transparent 70%);
-      animation: floatOrb1 17s ease-in-out infinite alternate-reverse;
+      animation: floatOrb1 18s ease-in-out infinite alternate-reverse;
     }
 
     .bg-grid {
       position: absolute;
       inset: 0;
       background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 22px 22px;
-      mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 86%);
-      -webkit-mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 86%);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at 50% 24%, black 26%, transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at 50% 24%, black 26%, transparent 88%);
     }
 
     @keyframes floatOrb1 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(26px, 32px, 0) scale(1.1); }
+      100% { transform: translate3d(38px, 34px, 0) scale(1.1); }
     }
 
     @keyframes floatOrb2 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-28px, -22px, 0) scale(1.08); }
+      100% { transform: translate3d(-40px, -28px, 0) scale(1.08); }
     }
 
     /* =========================
-       Контейнер и верхняя шапка
+       Главный адаптивный контейнер
        ========================= */
     .page {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
+      max-width: 1120px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
-    .top-bar {
+    /* =========================
+       Плавно разворачивающаяся верхняя панель (остаётся вверху страницы)
+       ========================= */
+    .top-nav-wrap {
+      position: relative;
+      z-index: 120;
+      width: 100%;
+    }
+
+    .top-nav {
+      background: var(--nav-bg);
+      border: 1px solid var(--nav-border);
+      border-radius: 22px;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 12px 34px rgba(2, 6, 23, 0.24), inset 0 1px 0 var(--card-highlight);
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .top-nav.is-open {
+      background: var(--nav-panel-bg);
+      border-color: var(--accent-border);
+      box-shadow: 0 24px 56px rgba(2, 6, 23, 0.42), inset 0 1px 0 var(--card-highlight);
+    }
+
+    .top-nav__bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 2px 4px;
+      gap: 10px;
+      padding: 10px 14px;
     }
 
     .brand-mini {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--text-secondary);
       text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .brand-mini__badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.22));
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mini__badge svg {
+      width: 16px;
+      height: 16px;
     }
 
     .brand-mini__dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
+      animation: liveBlink 2s ease-in-out infinite;
+    }
+
+    .top-nav__controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Кнопка раскрытия верхней панели с плавной анимацией */
+    .nav-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.24s ease, border-color 0.24s ease, transform 0.16s ease, box-shadow 0.24s ease;
+    }
+
+    .nav-expand-btn:hover {
+      background: rgba(59, 130, 246, 0.24);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.22);
+    }
+
+    .nav-expand-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-burger {
+      position: relative;
+      width: 14px;
+      height: 11px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent-hover);
+      transform-origin: center;
+      transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.2s ease, width 0.25s ease;
+    }
+
+    .nav-burger span:nth-child(2) {
+      width: 75%;
+    }
+
+    .top-nav.is-open .nav-burger span:nth-child(1) {
+      transform: translateY(4.5px) rotate(45deg);
+    }
+
+    .top-nav.is-open .nav-burger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .top-nav.is-open .nav-burger span:nth-child(3) {
+      transform: translateY(-4.5px) rotate(-45deg);
+    }
+
+    .nav-expand-chevron {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-hover);
+      transition: transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .top-nav.is-open .nav-expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Быстрая кнопка Скачать в шапке (на планшетах/ПК) */
+    .nav-quick-dl {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #4f46e5);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .nav-quick-dl:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-quick-dl svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Раскрывающаяся панель навигации (плавный аккордеон + каскад кнопок) */
+    .top-nav__drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+    }
+
+    .top-nav.is-open .top-nav__drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .top-nav__drawer-inner {
+      overflow: hidden;
+    }
+
+    .top-nav__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nav-action {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: var(--nav-item-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .top-nav.is-open .nav-action {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .top-nav.is-open .nav-action:nth-child(1) { transition-delay: 0.04s, 0.04s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(2) { transition-delay: 0.08s, 0.08s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(3) { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(4) { transition-delay: 0.16s, 0.16s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(5) { transition-delay: 0.20s, 0.20s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(6) { transition-delay: 0.24s, 0.24s, 0s, 0s, 0s; }
+
+    .nav-action:hover {
+      background: var(--nav-item-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px) scale(1);
+    }
+
+    .nav-action__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-action__icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-action--tg .nav-action__icon {
+      background: rgba(34, 158, 217, 0.18);
+      border-color: rgba(42, 171, 238, 0.42);
+      color: #38bdf8;
+    }
+
+    .nav-action__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-action__title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-action__sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* =========================
        Маленький ползунок темы
        ========================= */
     .theme-switch {
-      width: 54px;
-      height: 28px;
+      width: 56px;
+      height: 30px;
       border-radius: 999px;
       border: 1px solid var(--switch-border);
       background: var(--switch-track);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -355,14 +658,14 @@
 
     .theme-switch__thumb {
       position: relative;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--switch-thumb);
       color: var(--switch-icon);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
       transform: translateX(0);
-      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.3s ease;
     }
 
     [data-theme="light"] .theme-switch__thumb {
@@ -373,8 +676,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       transition: opacity 0.22s ease, transform 0.28s ease;
     }
 
@@ -399,73 +702,108 @@
     }
 
     /* =========================
-       Стеклянные карточки
+       Стеклянные карточки + плавное появление при скролле
        ========================= */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 20px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      border-radius: 26px;
+      padding: 22px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
-      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition:
+        background 0.35s ease,
+        border-color 0.28s ease,
+        box-shadow 0.35s ease,
+        transform 0.28s ease;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================
-       Hero-блок
+       Hero-блок (Адаптивный: 1 колонка на телефоне → 2 колонки на ПК)
        ========================= */
     .hero {
-      text-align: center;
-      padding: 26px 20px 22px;
       position: relative;
       overflow: hidden;
+      padding: 28px 22px 24px;
     }
 
     .hero::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 20%;
-      right: 20%;
+      left: 14%;
+      right: 14%;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent-hover), var(--emerald), transparent);
-      opacity: 0.7;
+      opacity: 0.8;
       pointer-events: none;
     }
 
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-main {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .logo-wrap {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.18));
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin-bottom: 16px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.30), rgba(16, 185, 129, 0.20));
       border: 1px solid var(--accent-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 34px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      animation: logoFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
     .logo-wrap svg {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       color: var(--accent-hover);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--emerald-soft);
       border: 1px solid var(--emerald-border);
       color: var(--emerald);
-      font-size: 12px;
-      font-weight: 650;
+      font-size: 12.5px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .status-dot {
@@ -473,67 +811,86 @@
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: liveBlink 2s ease-in-out infinite;
     }
 
     .hero h1 {
-      font-size: 29px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--text-primary) 28%, var(--accent-hover) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .hero p {
-      font-size: 14.5px;
-      line-height: 1.52;
+    .hero-desc {
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      line-height: 1.58;
       color: var(--text-secondary);
-      max-width: 325px;
-      margin: 0 auto 16px;
+      max-width: 470px;
+      margin-bottom: 18px;
     }
 
     .protocol-chips {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-bottom: 22px;
     }
 
     .protocol-chip {
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 650;
       letter-spacing: 0.02em;
       color: var(--text-secondary);
       background: var(--chip-bg);
       border: 1px solid var(--chip-border);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    /* Кнопки */
+    .protocol-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Кнопки Hero */
     .actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      width: 100%;
+      max-width: 420px;
     }
 
     .btn {
       position: relative;
       overflow: hidden;
       width: 100%;
-      min-height: 52px;
-      padding: 12px 18px;
+      min-height: 54px;
+      padding: 13px 20px;
       border-radius: 16px;
       font-size: 15px;
-      font-weight: 650;
+      font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s ease, background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
     }
 
     .btn:active {
@@ -547,9 +904,13 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #4f46e5);
+      background: linear-gradient(135deg, #2563eb, #3b82f6 52%, #4f46e5);
       color: #ffffff;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
     .btn-primary::after {
@@ -559,8 +920,8 @@
       left: -120%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-      animation: btnSheen 4.5s ease-in-out infinite;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: btnSheen 4.4s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -577,14 +938,135 @@
 
     .btn-secondary:hover {
       background: var(--btn-sec-hover);
+      border-color: var(--card-border-hover);
     }
 
     .release-meta {
-      margin-top: 13px;
-      font-size: 12px;
+      margin-top: 14px;
+      font-size: 12.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       min-height: 18px;
+    }
+
+    /* Витринная карточка справа в Hero */
+    .hero-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .core-widget {
+      position: relative;
+      border-radius: 22px;
+      padding: 20px;
+      background: linear-gradient(155deg, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.08) 55%, rgba(139, 92, 246, 0.12));
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .core-widget__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .core-widget__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .core-widget__arch {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .core-radar {
+      position: relative;
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      animation: radarPulse 3.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+    }
+
+    .radar-ring--1 { width: 72px; height: 72px; animation-delay: 0s; }
+    .radar-ring--2 { width: 104px; height: 104px; animation-delay: 1.1s; }
+    .radar-ring--3 { width: 136px; height: 136px; animation-delay: 2.2s; }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.75); opacity: 0.72; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .radar-core {
+      position: relative;
+      z-index: 2;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .radar-core svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .core-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .core-metric {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .core-metric__k {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .core-metric__v {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--text-primary);
     }
 
     /* =========================
@@ -599,38 +1081,44 @@
     .stat-tile {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 13px 10px;
+      border-radius: 20px;
+      padding: 16px 12px;
       text-align: center;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 var(--card-highlight);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .stat-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-border-hover);
     }
 
     .stat-value {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 850;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
 
     .stat-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 650;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .stat-label svg {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       color: var(--accent-hover);
     }
 
@@ -646,36 +1134,63 @@
 
     @keyframes liveBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.84); }
     }
 
     /* =========================
-       Сетка преимуществ (2×2)
+       Сетка преимуществ (2×2 на телефоне → 4 в ряд на ПК)
        ========================= */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-heading span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .feature-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 15px 14px;
+      border-radius: 22px;
+      padding: 18px 16px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 var(--card-highlight);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: background 0.35s ease, border-color 0.35s ease;
+      gap: 10px;
+      transition: transform 0.26s ease, border-color 0.26s ease, background 0.35s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border-hover);
     }
 
     .feature-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent-hover);
@@ -684,20 +1199,32 @@
       justify-content: center;
     }
 
+    .feature-item:nth-child(2) .feature-icon {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .feature-item:nth-child(3) .feature-icon {
+      background: var(--violet-soft);
+      border-color: var(--violet-border);
+      color: var(--violet);
+    }
+
     .feature-icon svg {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
     }
 
     .feature-item h3 {
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 750;
       line-height: 1.25;
     }
 
     .feature-item p {
-      font-size: 12px;
-      line-height: 1.42;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--text-secondary);
     }
 
@@ -708,27 +1235,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 13px;
+      margin-bottom: 16px;
     }
 
     .shots-title {
-      font-size: 15.5px;
-      font-weight: 750;
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .shots-hint {
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .shots-track {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
+      padding: 4px 2px 8px;
       scrollbar-width: none;
     }
 
@@ -737,21 +1265,27 @@
     }
 
     .shot-card {
-      flex: 0 0 162px;
+      flex: 0 0 176px;
       scroll-snap-align: start;
-      border-radius: 18px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--card-border);
       background: var(--card-bg-strong);
       cursor: pointer;
-      padding: 0;
+      padding: 6px 6px 0;
       text-align: center;
-      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.22);
-      transition: transform 0.18s ease, border-color 0.2s ease;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.24);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.20);
     }
 
     .shot-card:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .shot-card img {
@@ -759,50 +1293,64 @@
       width: 100%;
       aspect-ratio: 9 / 19.5;
       object-fit: cover;
+      border-radius: 16px;
       background: rgba(15, 23, 42, 0.35);
     }
 
     .shot-caption {
       display: block;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 10px 8px 11px;
+      font-size: 12.5px;
+      font-weight: 650;
       color: var(--text-secondary);
     }
 
+    /* Полноэкранный просмотр */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 150;
+      z-index: 250;
       background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
     }
 
     .lightbox.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .lightbox img {
       max-width: 100%;
       max-height: 86dvh;
-      border-radius: 20px;
+      border-radius: 22px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: scale(0.94);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.open img {
+      transform: scale(1);
     }
 
     .lightbox-close {
       position: absolute;
-      top: calc(env(safe-area-inset-top, 0px) + 14px);
-      right: 14px;
-      width: 42px;
-      height: 42px;
+      top: calc(env(safe-area-inset-top, 0px) + 16px);
+      right: 16px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
       font-size: 24px;
@@ -811,11 +1359,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(30, 41, 59, 0.96);
+      transform: rotate(90deg);
     }
 
     /* =========================
-       Карточка «О нас» + пульсирующий Telegram
+       Нижняя 2-колоночная пара: «О нас» + «Как установить»
        ========================= */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
     .about-card {
       position: relative;
       overflow: hidden;
@@ -824,22 +1385,22 @@
     .about-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 13px;
+      gap: 13px;
+      margin-bottom: 14px;
     }
 
     .author-avatar {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(124, 58, 237, 0.24));
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(124, 58, 237, 0.26));
       border: 1px solid var(--accent-border);
       color: var(--accent-hover);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.18);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.18);
     }
 
     .author-avatar svg {
@@ -850,45 +1411,50 @@
     .about-eyebrow {
       display: inline-block;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 750;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--accent-hover);
       margin-bottom: 2px;
     }
 
     .about-title {
-      font-size: 16.5px;
-      font-weight: 750;
+      font-size: 17px;
+      font-weight: 800;
       line-height: 1.25;
       color: var(--text-primary);
     }
 
     .about-text {
-      font-size: 13.5px;
-      line-height: 1.58;
+      font-size: 14px;
+      line-height: 1.62;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .btn-telegram {
       position: relative;
       width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 12px 18px;
       border-radius: 16px;
       background: var(--tg-bg);
       color: #ffffff;
       text-decoration: none;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       box-shadow: var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      animation: tgPulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-      transition: transform 0.16s ease, filter 0.2s ease;
+      animation: tgPulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-telegram:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
     }
 
     .btn-telegram:active {
@@ -899,15 +1465,6 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
-    }
-
-    .tg-handle {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
     }
 
     @keyframes tgPulseRing {
@@ -930,30 +1487,57 @@
       background: transparent;
       border: none;
       color: var(--text-primary);
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 750;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       padding: 2px 0;
+      text-align: left;
     }
 
-    .guide-toggle svg {
-      width: 18px;
-      height: 18px;
+    .guide-toggle__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-toggle__badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guide-toggle__badge svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .guide-toggle__arrow {
+      width: 19px;
+      height: 19px;
       color: var(--text-secondary);
-      transition: transform 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      flex-shrink: 0;
     }
 
-    .guide-toggle[aria-expanded="true"] svg {
+    .guide-toggle[aria-expanded="true"] .guide-toggle__arrow {
       transform: rotate(180deg);
     }
 
     .guide-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .guide-body.open {
@@ -968,30 +1552,30 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--card-border);
     }
 
     .steps li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: var(--text-secondary);
     }
 
     .step-num {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent-hover);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1004,13 +1588,13 @@
        ========================= */
     .footer {
       text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      padding-top: 4px;
+      padding-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .footer-copy {
@@ -1020,33 +1604,41 @@
     }
 
     .share-link {
-      background: none;
-      border: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       color: var(--accent-hover);
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .share-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
       transform: translateX(-50%) translateY(20px);
       background: var(--card-bg-strong);
       color: var(--text-primary);
-      border: 1px solid var(--card-border);
-      padding: 10px 16px;
+      border: 1px solid var(--accent-border);
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      font-weight: 650;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 160;
+      z-index: 260;
       white-space: nowrap;
     }
 
@@ -1055,13 +1647,106 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* =========================
+       Автоадаптация: Планшеты и ПК
+       ========================= */
+    @media (min-width: 640px) {
+      body {
+        padding: 18px 24px 48px;
+      }
+
+      .nav-quick-dl {
+        display: inline-flex;
+      }
+
+      .top-nav__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .actions {
+        flex-direction: row;
+        max-width: 500px;
+      }
+
+      .shot-card {
+        flex: 0 0 206px;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .page {
+        gap: 24px;
+      }
+
+      .top-nav__bar {
+        padding: 11px 18px;
+      }
+
+      .top-nav__grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding: 14px 18px 18px;
+      }
+
+      .hero {
+        padding: 40px 38px 36px;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1.2fr 0.85fr;
+        gap: 36px;
+      }
+
+      .hero-main {
+        text-align: left;
+        align-items: flex-start;
+      }
+
+      .protocol-chips {
+        justify-content: flex-start;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .shots-hint {
+        display: none;
+      }
+
+      .shots-track {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        overflow-x: visible;
+        gap: 16px;
+      }
+
+      .shot-card {
+        flex: initial;
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+      }
+
+      .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 6px 0;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .bg-orb,
-      .btn-primary::after,
-      .btn-telegram,
-      .splash-bar__fill,
-      .live-dot {
-        animation: none;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1089,93 +1774,270 @@
 
   <!-- Основной контент -->
   <main class="page">
-    <!-- Верхняя шапка с переключателем темы -->
-    <header class="top-bar">
-      <div class="brand-mini">
-        <span class="brand-mini__dot" aria-hidden="true"></span>
-        <span>DIDO VPN</span>
+    <!-- Плавно разворачивающаяся верхняя стеклянная панель -->
+    <div class="top-nav-wrap">
+      <header id="topNav" class="top-nav">
+        <div class="top-nav__bar">
+          <a href="#hero" class="brand-mini">
+            <span class="brand-mini__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span>DIDO VPN</span>
+            <span class="brand-mini__dot" aria-hidden="true"></span>
+          </a>
+
+          <div class="top-nav__controls">
+            <button
+              id="topNavToggle"
+              class="nav-expand-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="topNavDrawer"
+            >
+              <span class="nav-burger" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+              <span>Меню</span>
+              <svg class="nav-expand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+
+            <a
+              id="navQuickDownloadBtn"
+              class="nav-quick-dl"
+              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Скачать</span>
+            </a>
+
+            <button
+              id="themeSwitch"
+              class="theme-switch"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Переключить светлую и тёмную тему"
+              title="Сменить тему"
+            >
+              <span class="theme-switch__thumb">
+                <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Плавно разворачиваемая панель кнопок -->
+        <nav id="topNavDrawer" class="top-nav__drawer" aria-label="Навигация по сайту">
+          <div class="top-nav__drawer-inner">
+            <div class="top-nav__grid">
+              <a class="nav-action" href="#hero" data-nav-close>
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Скачать APK</span>
+                  <span class="nav-action__sub">Свежий релиз</span>
+                </span>
+              </a>
+
+              <a class="nav-action" href="#features" data-nav-close>
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Возможности</span>
+                  <span class="nav-action__sub">Ядро Xray-core</span>
+                </span>
+              </a>
+
+              <a class="nav-action" href="#shotsSection" id="navShotsLink" data-nav-close>
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Интерфейс</span>
+                  <span class="nav-action__sub">Скриншоты</span>
+                </span>
+              </a>
+
+              <a class="nav-action" href="#about" data-nav-close>
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">О нас</span>
+                  <span class="nav-action__sub">DiDoiSky</span>
+                </span>
+              </a>
+
+              <a class="nav-action" href="#guide" data-nav-close data-open-guide="1">
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Установка</span>
+                  <span class="nav-action__sub">3 простых шага</span>
+                </span>
+              </a>
+
+              <a class="nav-action nav-action--tg" href="https://t.me/razrabotchikdido" target="_blank" rel="noopener noreferrer" data-nav-close>
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Telegram</span>
+                  <span class="nav-action__sub">Связь с автором</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </header>
+    </div>
+
+    <!-- Главная карточка (Hero) -->
+    <section id="hero" class="card hero reveal is-visible">
+      <div class="hero-layout">
+        <div class="hero-main">
+          <div class="logo-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <rect x="9" y="11" width="6" height="5" rx="1.2"/>
+              <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
+            </svg>
+          </div>
+
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="versionBadge">Актуальная версия · Android 8.0+</span>
+          </div>
+
+          <h1>DIDO VPN</h1>
+          <p class="hero-desc">Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика без рекламы.</p>
+
+          <div class="protocol-chips" aria-label="Поддерживаемые протоколы">
+            <span class="protocol-chip">VLESS Reality</span>
+            <span class="protocol-chip">VMess</span>
+            <span class="protocol-chip">Trojan</span>
+            <span class="protocol-chip">Hysteria2</span>
+          </div>
+
+          <div class="actions">
+            <a
+              id="downloadApkBtn"
+              class="btn btn-primary"
+              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Скачать APK (Android)</span>
+            </a>
+
+            <a
+              id="releasesPageBtn"
+              class="btn btn-secondary"
+              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+              <span>Релиз на GitHub</span>
+            </a>
+          </div>
+
+          <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64 · ARMv7</div>
+        </div>
+
+        <!-- Интерактивный виджет ядра Xray-core -->
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="core-widget">
+            <div class="core-widget__top">
+              <span class="core-widget__badge">
+                <span class="live-dot"></span>
+                Xray-core Engine
+              </span>
+              <span class="core-widget__arch">ARM64 · ARMv7</span>
+            </div>
+
+            <div class="core-radar">
+              <span class="radar-ring radar-ring--1"></span>
+              <span class="radar-ring radar-ring--2"></span>
+              <span class="radar-ring radar-ring--3"></span>
+              <div class="radar-core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="core-metrics">
+              <div class="core-metric">
+                <span class="core-metric__k">Шифрование</span>
+                <span class="core-metric__v">XTLS Reality</span>
+              </div>
+              <div class="core-metric">
+                <span class="core-metric__k">Маршрутизация</span>
+                <span class="core-metric__v">GeoIP &amp; Split</span>
+              </div>
+              <div class="core-metric">
+                <span class="core-metric__k">Приватность</span>
+                <span class="core-metric__v">0 трекеров</span>
+              </div>
+              <div class="core-metric">
+                <span class="core-metric__k">Подписки</span>
+                <span class="core-metric__v">URL · QR · JSON</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <button
-        id="themeSwitch"
-        class="theme-switch"
-        type="button"
-        role="switch"
-        aria-checked="false"
-        aria-label="Переключить светлую и тёмную тему"
-        title="Сменить тему"
-      >
-        <span class="theme-switch__thumb">
-          <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-        </span>
-      </button>
-    </header>
-
-    <!-- Главная карточка -->
-    <section class="card hero">
-      <div class="logo-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <rect x="9" y="11" width="6" height="5" rx="1.2"/>
-          <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
-        </svg>
-      </div>
-
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="versionBadge">Актуальная версия · Android 8.0+</span>
-      </div>
-
-      <h1>DIDO VPN</h1>
-      <p>Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика.</p>
-
-      <div class="protocol-chips" aria-label="Поддерживаемые протоколы">
-        <span class="protocol-chip">VLESS Reality</span>
-        <span class="protocol-chip">VMess</span>
-        <span class="protocol-chip">Trojan</span>
-        <span class="protocol-chip">Hysteria2</span>
-      </div>
-
-      <div class="actions">
-        <a
-          id="downloadApkBtn"
-          class="btn btn-primary"
-          href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Скачать APK (Android)</span>
-        </a>
-
-        <a
-          id="releasesPageBtn"
-          class="btn btn-secondary"
-          href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
-          <span>Релиз на GitHub</span>
-        </a>
-      </div>
-
-      <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64</div>
     </section>
 
     <!-- Реальные счётчики: Скачиваний / Просмотров / Онлайн -->
-    <section class="stats-bar" aria-label="Статистика проекта">
+    <section class="stats-bar reveal" aria-label="Статистика проекта">
       <div class="stat-tile">
         <span id="statDownloads" class="stat-value">—</span>
         <span class="stat-label">
@@ -1209,57 +2071,64 @@
     </section>
 
     <!-- Карточки возможностей -->
-    <section class="features-grid" aria-label="Возможности приложения">
-      <article class="feature-item">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg>
-        </div>
-        <h3>Ядро Xray-core</h3>
-        <p>Высокая скорость и устойчивость соединений на современных протоколах.</p>
-      </article>
+    <section id="features" class="reveal" aria-label="Возможности приложения">
+      <div class="section-heading">
+        <h2>Почему DIDO VPN</h2>
+        <span>Создано для Android</span>
+      </div>
 
-      <article class="feature-item">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-        </div>
-        <h3>Умный выбор</h3>
-        <p>Реальный пинг, автоподбор лучшего сервера и Wi-Fi ↔ 4G/5G.</p>
-      </article>
+      <div class="features-grid">
+        <article class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3>Ядро Xray-core</h3>
+          <p>Высокая скорость и устойчивость соединений на современных протоколах.</p>
+        </article>
 
-      <article class="feature-item">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 3h5v5"/>
-            <path d="M4 20L21 3"/>
-            <path d="M21 16v5h-5"/>
-            <path d="M15 15l6 6"/>
-            <path d="M4 4l5 5"/>
-          </svg>
-        </div>
-        <h3>Гибкие правила</h3>
-        <p>Раздельное туннелирование по приложениям, доменам и GeoIP.</p>
-      </article>
+        <article class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3>Умный выбор</h3>
+          <p>Реальный пинг, автоподбор лучшего сервера и Wi-Fi ↔ 4G/5G.</p>
+        </article>
 
-      <article class="feature-item">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-        </div>
-        <h3>Приватность</h3>
-        <p>Без рекламы и трекеров. Все настройки хранятся только на устройстве.</p>
-      </article>
+        <article class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3h5v5"/>
+              <path d="M4 20L21 3"/>
+              <path d="M21 16v5h-5"/>
+              <path d="M15 15l6 6"/>
+              <path d="M4 4l5 5"/>
+            </svg>
+          </div>
+          <h3>Гибкие правила</h3>
+          <p>Раздельное туннелирование по приложениям, доменам и GeoIP.</p>
+        </article>
+
+        <article class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Приватность</h3>
+          <p>Без рекламы и трекеров. Все настройки хранятся только на устройстве.</p>
+        </article>
+      </div>
     </section>
 
     <!-- Галерея скриншотов (.jpg из папки screenshots/) -->
-    <section class="card" id="shotsSection" aria-label="Скриншоты приложения">
+    <section class="card reveal" id="shotsSection" aria-label="Скриншоты приложения">
       <div class="shots-header">
         <h2 class="shots-title">Интерфейс приложения</h2>
         <span class="shots-hint">Свайпайте →</span>
@@ -1288,70 +2157,81 @@
       </div>
     </section>
 
-    <!-- Отдельная карточка «О нас» -->
-    <section class="card about-card" aria-labelledby="aboutHeading">
-      <div class="about-header">
-        <div class="author-avatar" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"/>
-            <polyline points="8 6 2 12 8 18"/>
+    <!-- Нижняя пара: «О нас» + «Как установить» -->
+    <div class="bottom-grid">
+      <!-- Отдельная карточка «О нас» -->
+      <section id="about" class="card about-card reveal" aria-labelledby="aboutHeading">
+        <div class="about-header">
+          <div class="author-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div>
+            <span class="about-eyebrow">О нас</span>
+            <h2 id="aboutHeading" class="about-title">Android Developer · DiDoiSky</h2>
+          </div>
+        </div>
+
+        <p class="about-text">
+          DIDO VPN создаётся независимым Android-разработчиком с фокусом на скорость, чистый современный интерфейс и уважение к приватности. Каждое обновление собирается с вниманием к деталям — без рекламы, навязчивой аналитики и лишнего веса. Есть идея, вопрос или отзыв? Напишите напрямую в Telegram!
+        </p>
+
+        <a
+          class="btn-telegram"
+          href="https://t.me/razrabotchikdido"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
           </svg>
+          <span>Telegram автора</span>
+        </a>
+      </section>
+
+      <!-- Инструкция по установке -->
+      <section id="guide" class="card reveal">
+        <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
+          <span class="guide-toggle__left">
+            <span class="guide-toggle__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 20h14"/>
+              </svg>
+            </span>
+            <span>Как установить на Android</span>
+          </span>
+          <svg class="guide-toggle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div id="guideBody" class="guide-body">
+          <div class="guide-inner">
+            <ol class="steps">
+              <li>
+                <span class="step-num">1</span>
+                <span>Нажмите <strong>«Скачать APK (Android)»</strong> и дождитесь завершения загрузки файла.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>Откройте скачанный файл и при запросе разрешите установку из браузера.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
+              </li>
+            </ol>
+          </div>
         </div>
-        <div>
-          <span class="about-eyebrow">О нас</span>
-          <h2 id="aboutHeading" class="about-title">Android Developer · DiDoiSky</h2>
-        </div>
-      </div>
-
-      <p class="about-text">
-        DIDO VPN создаётся независимым Android-разработчиком с фокусом на скорость, чистый современный интерфейс и уважение к приватности. Каждое обновление собирается с вниманием к деталям — без рекламы, навязчивой аналитики и лишнего веса. Есть идея, вопрос или отзыв? Напишите напрямую в Telegram!
-      </p>
-
-      <a
-        class="btn-telegram"
-        href="https://t.me/razrabotchikdido"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
-        </svg>
-        <span>Telegram автора</span>
-        
-      </a>
-    </section>
-
-    <!-- Инструкция по установке -->
-    <section class="card">
-      <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
-        <span>Как установить на Android</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
-      </button>
-
-      <div id="guideBody" class="guide-body">
-        <div class="guide-inner">
-          <ol class="steps">
-            <li>
-              <span class="step-num">1</span>
-              <span>Нажмите <strong>«Скачать APK (Android)»</strong> и дождитесь завершения загрузки файла.</span>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <span>Откройте скачанный файл и при запросе разрешите установку из браузера.</span>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Подвал -->
-    <footer class="footer">
+    <footer class="footer reveal">
       <button id="shareBtn" class="share-link" type="button">Поделиться ссылкой на скачивание</button>
       <div class="footer-copy">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1385,6 +2265,10 @@
       var root = document.documentElement;
       var metaTheme = document.getElementById("meta-theme-color");
       var themeSwitch = document.getElementById("themeSwitch");
+      var topNav = document.getElementById("topNav");
+      var topNavToggle = document.getElementById("topNavToggle");
+      var navQuickDownloadBtn = document.getElementById("navQuickDownloadBtn");
+      var navShotsLink = document.getElementById("navShotsLink");
       var guideToggle = document.getElementById("guideToggle");
       var guideBody = document.getElementById("guideBody");
       var shareBtn = document.getElementById("shareBtn");
@@ -1426,6 +2310,59 @@
         if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
         if (num >= 10000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
         return num.toLocaleString("ru-RU");
+      }
+
+      /* 0. Плавно разворачивающаяся верхняя панель */
+      function setTopNavOpen(open) {
+        if (!topNav || !topNavToggle) return;
+        topNav.classList.toggle("is-open", open);
+        topNavToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      if (topNav && topNavToggle) {
+        topNavToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var willOpen = !topNav.classList.contains("is-open");
+          setTopNavOpen(willOpen);
+        });
+
+        document.addEventListener("click", function (e) {
+          if (topNav.classList.contains("is-open") && !topNav.contains(e.target)) {
+            setTopNavOpen(false);
+          }
+        });
+
+        var navLinks = topNav.querySelectorAll("[data-nav-close]");
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            setTopNavOpen(false);
+            if (link.getAttribute("data-open-guide") === "1" && guideBody && guideToggle) {
+              guideBody.classList.add("open");
+              guideToggle.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+      }
+
+      /* 0.5. Плавное появление секций при прокрутке */
+      var revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
+
+        revealEls.forEach(function (el) {
+          if (!el.classList.contains("is-visible")) io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
       }
 
       /* 1. GIF-заставка при открытии */
@@ -1470,7 +2407,7 @@
         var isLight = theme === "light";
         root.setAttribute("data-theme", isLight ? "light" : "dark");
         if (themeSwitch) themeSwitch.setAttribute("aria-checked", String(isLight));
-        if (metaTheme) metaTheme.setAttribute("content", isLight ? "#eef3fb" : "#060a14");
+        if (metaTheme) metaTheme.setAttribute("content", isLight ? "#eef4fc" : "#050814");
       }
 
       var savedTheme = safeGetStorage(window.localStorage, "dido_site_theme");
@@ -1592,6 +2529,7 @@
         hiddenShots += 1;
         if (shotsSection && hiddenShots >= shotCards.length) {
           shotsSection.style.display = "none";
+          if (navShotsLink) navShotsLink.style.display = "none";
         }
       }
 
@@ -1626,6 +2564,7 @@
       }
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          setTopNavOpen(false);
           closeLightbox();
           closeSplash();
         }
@@ -1695,12 +2634,12 @@
               }
             }
 
-            if (apkAsset && isTrustedGitHubUrl(apkAsset.browser_download_url) && downloadApkBtn) {
-              downloadApkBtn.href = apkAsset.browser_download_url;
-            } else if (downloadApkBtn) {
-              downloadApkBtn.href = FALLBACK_APK_URL;
-            }
+            var resolvedApkUrl = apkAsset && isTrustedGitHubUrl(apkAsset.browser_download_url)
+              ? apkAsset.browser_download_url
+              : FALLBACK_APK_URL;
 
+            if (downloadApkBtn) downloadApkBtn.href = resolvedApkUrl;
+            if (navQuickDownloadBtn) navQuickDownloadBtn.href = resolvedApkUrl;
             if (releasesPageBtn) releasesPageBtn.href = htmlUrl;
 
             if (tag && versionBadge) {
