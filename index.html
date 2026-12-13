@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#050814" id="meta-theme-color" />
   <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Скачать актуальный APK с GitHub." />
   <title>DIDO VPN — Скачать для Android</title>
+  <link rel="preload" as="image" href="screenshots/intro.gif" />
 
   <style>
     /* =========================
@@ -149,112 +150,189 @@
       padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
     }
 
+    body.splash-open {
+      overflow: hidden;
+    }
+
     section[id] {
       scroll-margin-top: 20px;
     }
 
     /* =========================
-       GIF-заставка при открытии сайта
+       GIF-заставка при открытии сайта (16:9, без обрезки)
        ========================= */
     .splash-overlay {
       position: fixed;
       inset: 0;
       z-index: 300;
-      background: radial-gradient(circle at 50% 35%, #0c1724 0%, #05080f 78%);
+      background: radial-gradient(ellipse at 50% 48%, #0c1f1d 0%, #050c0d 56%, #020506 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px;
-      gap: 18px;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 64px)
+        16px
+        calc(env(safe-area-inset-bottom, 0px) + 28px);
+      gap: 16px;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
     }
 
     .splash-overlay.hide {
       opacity: 0;
-      transform: scale(1.03);
+      transform: scale(1.025);
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .splash-glow {
+      position: absolute;
+      width: min(720px, 95vw);
+      height: min(420px, 55dvh);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 224, 180, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%);
+      filter: blur(42px);
+      pointer-events: none;
+      animation: splashAura 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes splashAura {
+      0% { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.04); }
     }
 
     .splash-skip {
       position: absolute;
       top: calc(env(safe-area-inset-top, 0px) + 16px);
       right: 16px;
-      padding: 8px 14px;
+      min-height: 40px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: rgba(8, 18, 20, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #cbd5e1;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 650;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
     .splash-skip:hover {
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(15, 34, 36, 0.92);
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #f8fafc;
+    }
+
+    .splash-skip:active {
+      transform: scale(0.96);
+    }
+
+    .splash-brand {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .splash-brand__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 10px #2dd4bf;
+      animation: liveBlink 1.8s ease-in-out infinite;
     }
 
     .splash-frame {
       position: relative;
-      width: min(290px, 82vw);
-      aspect-ratio: 3 / 4;
-      border-radius: 28px;
+      z-index: 1;
+      width: min(760px, 92vw, calc(58dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      border-radius: clamp(16px, 2.8vw, 26px);
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: 0 0 48px rgba(16, 185, 129, 0.22), 0 24px 60px rgba(0, 0, 0, 0.7);
-      background: #070d16;
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      box-shadow:
+        0 0 60px rgba(16, 185, 129, 0.18),
+        0 26px 68px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      background: #060d0e;
     }
 
-    .splash-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 12%;
-      display: block;
+    /* Тонкий перелив пока GIF подгружается */
+    .splash-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(16, 185, 129, 0.03) 25%, rgba(45, 212, 191, 0.10) 50%, rgba(16, 185, 129, 0.03) 75%);
+      background-size: 200% 100%;
+      animation: splashShimmer 1.4s ease-in-out infinite;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
+    .splash-frame.is-ready::before {
+      opacity: 0;
+    }
+
+    @keyframes splashShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Мягкая краевая виньетка без перекрытия текста "Загрузка... X%" */
     .splash-frame::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 8, 15, 0) 54%,
-        rgba(5, 8, 15, 0.72) 82%,
-        rgba(5, 8, 15, 0.96) 100%
-      );
+      border-radius: inherit;
+      box-shadow: inset 0 0 28px 6px rgba(4, 9, 10, 0.72);
       pointer-events: none;
     }
 
-    .splash-bar {
-      width: min(190px, 56vw);
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
-
-    .splash-bar__fill {
+    .splash-frame img {
+      position: relative;
+      z-index: 0;
+      width: 100%;
       height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
-      animation: splashProgress 2.5s linear forwards;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.26s ease;
     }
 
-    @keyframes splashProgress {
-      from { width: 0%; }
-      to { width: 100%; }
+    .splash-frame img.is-ready {
+      opacity: 1;
     }
 
     .splash-caption {
+      position: relative;
+      z-index: 1;
       font-size: 12.5px;
-      color: #94a3b8;
-      letter-spacing: 0.04em;
+      font-weight: 500;
+      color: rgba(148, 163, 184, 0.85);
+      letter-spacing: 0.03em;
+      text-align: center;
     }
 
     /* =========================
@@ -1753,15 +1831,20 @@
 </head>
 <body>
   <!-- GIF-заставка при открытии сайта -->
-  <div id="splashOverlay" class="splash-overlay" role="presentation">
-    <button id="splashSkipBtn" class="splash-skip" type="button">Пропустить</button>
-    <div class="splash-frame">
-      <img id="splashGif" src="screenshots/intro.gif" alt="Анимация запуска DIDO VPN" />
+  <div id="splashOverlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Заставка DIDO VPN">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <button id="splashSkipBtn" class="splash-skip" type="button" aria-label="Пропустить заставку">Пропустить</button>
+
+    <div class="splash-brand" aria-hidden="true">
+      <span class="splash-brand__dot"></span>
+      <span>DIDO VPN · Xray-core</span>
     </div>
-    <div class="splash-bar" aria-hidden="true">
-      <div class="splash-bar__fill"></div>
+
+    <div id="splashFrame" class="splash-frame">
+      <img id="splashGif" src="screenshots/intro.gif" alt="Анимация запуска DIDO VPN" decoding="async" fetchpriority="high" />
     </div>
-    <div class="splash-caption">Загрузка DIDO VPN…</div>
+
+    <div class="splash-caption">Нажмите в любом месте, чтобы пропустить</div>
   </div>
 
   <!-- Анимированный градиентный фон -->
@@ -2275,6 +2358,7 @@
       var toastEl = document.getElementById("toast");
 
       var splashOverlay = document.getElementById("splashOverlay");
+      var splashFrame = document.getElementById("splashFrame");
       var splashSkipBtn = document.getElementById("splashSkipBtn");
       var splashGif = document.getElementById("splashGif");
 
@@ -2365,40 +2449,80 @@
         });
       }
 
-      /* 1. GIF-заставка при открытии */
+      /* 1. GIF-заставка при открытии (полный цикл 3.0s после загрузки кадра) */
+      var SPLASH_PLAY_MS = 3100;
+      var SPLASH_MAX_WAIT_MS = 6500;
       var splashClosed = false;
+      var splashPlayStarted = false;
       var splashTimer = null;
+      var splashMaxTimer = null;
 
       function closeSplash() {
         if (splashClosed) return;
         splashClosed = true;
-        if (splashTimer) clearTimeout(splashTimer);
+        if (splashTimer) {
+          clearTimeout(splashTimer);
+          splashTimer = null;
+        }
+        if (splashMaxTimer) {
+          clearTimeout(splashMaxTimer);
+          splashMaxTimer = null;
+        }
+        document.body.classList.remove("splash-open");
         if (splashOverlay) {
+          splashOverlay.setAttribute("aria-hidden", "true");
           splashOverlay.classList.add("hide");
           setTimeout(function () {
             if (splashOverlay && splashOverlay.parentNode) {
               splashOverlay.style.display = "none";
             }
-          }, 500);
+          }, 480);
         }
+      }
+
+      function onSplashGifReady() {
+        if (splashClosed || splashPlayStarted) return;
+        splashPlayStarted = true;
+        if (splashFrame) splashFrame.classList.add("is-ready");
+        if (splashGif) splashGif.classList.add("is-ready");
+        if (splashMaxTimer) {
+          clearTimeout(splashMaxTimer);
+          splashMaxTimer = null;
+        }
+        splashTimer = setTimeout(closeSplash, SPLASH_PLAY_MS);
       }
 
       if (splashOverlay) {
         var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reducedMotion) {
-          closeSplash();
+          splashClosed = true;
+          splashOverlay.style.display = "none";
+          splashOverlay.setAttribute("aria-hidden", "true");
         } else {
-          splashTimer = setTimeout(closeSplash, 2600);
+          document.body.classList.add("splash-open");
+          splashMaxTimer = setTimeout(closeSplash, SPLASH_MAX_WAIT_MS);
+
           if (splashGif) {
-            splashGif.addEventListener("error", closeSplash);
-            if (splashGif.complete && splashGif.naturalWidth === 0) {
-              closeSplash();
+            splashGif.addEventListener("load", onSplashGifReady, { once: true });
+            splashGif.addEventListener("error", closeSplash, { once: true });
+            if (splashGif.complete) {
+              if (splashGif.naturalWidth > 0) {
+                onSplashGifReady();
+              } else {
+                closeSplash();
+              }
             }
+          } else {
+            splashTimer = setTimeout(closeSplash, SPLASH_PLAY_MS);
           }
-          if (splashSkipBtn) splashSkipBtn.addEventListener("click", closeSplash);
-          splashOverlay.addEventListener("click", function (e) {
-            if (e.target === splashOverlay) closeSplash();
-          });
+
+          if (splashSkipBtn) {
+            splashSkipBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              closeSplash();
+            });
+          }
+          splashOverlay.addEventListener("click", closeSplash);
         }
       }
 
