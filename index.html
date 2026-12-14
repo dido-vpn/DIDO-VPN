@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050814" id="meta-theme-color" />
-  <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Скачать актуальный APK с GitHub." />
+  <meta name="description" content="DIDO VPN — современный клиент для Android на базе Xray-core. Что такое DIDO VPN, как оно работает и как скачать актуальный APK с GitHub." />
   <title>DIDO VPN — Скачать для Android</title>
   <link rel="preload" as="image" href="screenshots/intro.gif" />
 
@@ -51,6 +51,10 @@
       --violet-soft: rgba(139, 92, 246, 0.16);
       --violet-border: rgba(167, 139, 250, 0.32);
 
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.34);
+
       --tg-bg: linear-gradient(135deg, #229ed9, #2aabee);
       --tg-pulse: rgba(42, 171, 238, 0.48);
       --tg-shadow: 0 12px 28px rgba(34, 158, 217, 0.36);
@@ -65,6 +69,10 @@
       --switch-border: rgba(148, 163, 184, 0.28);
       --switch-thumb: linear-gradient(135deg, #3b82f6, #6366f1);
       --switch-icon: #ffffff;
+
+      --tabs-track: rgba(10, 16, 32, 0.78);
+      --tab-active-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.30), rgba(16, 185, 129, 0.20));
+      --tab-active-shadow: 0 8px 22px rgba(37, 99, 235, 0.26);
     }
 
     [data-theme="light"] {
@@ -105,6 +113,10 @@
       --violet-soft: rgba(124, 58, 237, 0.10);
       --violet-border: rgba(124, 58, 237, 0.24);
 
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --amber-border: rgba(217, 119, 6, 0.26);
+
       --tg-bg: linear-gradient(135deg, #1b92cc, #2aabee);
       --tg-pulse: rgba(34, 158, 217, 0.42);
       --tg-shadow: 0 12px 26px rgba(34, 158, 217, 0.28);
@@ -119,6 +131,10 @@
       --switch-border: rgba(15, 23, 42, 0.14);
       --switch-thumb: linear-gradient(135deg, #f59e0b, #f97316);
       --switch-icon: #ffffff;
+
+      --tabs-track: rgba(255, 255, 255, 0.84);
+      --tab-active-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(5, 150, 105, 0.12));
+      --tab-active-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
     }
 
     /* =========================
@@ -278,7 +294,6 @@
       background: #060d0e;
     }
 
-    /* Тонкий перелив пока GIF подгружается */
     .splash-frame::before {
       content: "";
       position: absolute;
@@ -299,7 +314,6 @@
       100% { background-position: -200% 0; }
     }
 
-    /* Мягкая краевая виньетка без перекрытия текста "Загрузка... X%" */
     .splash-frame::after {
       content: "";
       position: absolute;
@@ -336,7 +350,7 @@
     }
 
     /* =========================
-       Современный анимированный фон (Aurora Mesh)
+       Анимированный фон (Aurora Mesh)
        ========================= */
     .bg-scene {
       position: fixed;
@@ -415,7 +429,7 @@
     }
 
     /* =========================
-       Плавно разворачивающаяся верхняя панель (остаётся вверху страницы)
+       Верхняя стеклянная панель
        ========================= */
     .top-nav-wrap {
       position: relative;
@@ -493,7 +507,6 @@
       gap: 8px;
     }
 
-    /* Кнопка раскрытия верхней панели с плавной анимацией */
     .nav-expand-btn {
       display: inline-flex;
       align-items: center;
@@ -566,7 +579,6 @@
       transform: rotate(180deg);
     }
 
-    /* Быстрая кнопка Скачать в шапке (на планшетах/ПК) */
     .nav-quick-dl {
       display: none;
       align-items: center;
@@ -593,7 +605,6 @@
       height: 15px;
     }
 
-    /* Раскрывающаяся панель навигации (плавный аккордеон + каскад кнопок) */
     .top-nav__drawer {
       display: grid;
       grid-template-rows: 0fr;
@@ -648,12 +659,13 @@
       transform: translateY(0) scale(1);
     }
 
-    .top-nav.is-open .nav-action:nth-child(1) { transition-delay: 0.04s, 0.04s, 0s, 0s, 0s; }
-    .top-nav.is-open .nav-action:nth-child(2) { transition-delay: 0.08s, 0.08s, 0s, 0s, 0s; }
-    .top-nav.is-open .nav-action:nth-child(3) { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
-    .top-nav.is-open .nav-action:nth-child(4) { transition-delay: 0.16s, 0.16s, 0s, 0s, 0s; }
-    .top-nav.is-open .nav-action:nth-child(5) { transition-delay: 0.20s, 0.20s, 0s, 0s, 0s; }
-    .top-nav.is-open .nav-action:nth-child(6) { transition-delay: 0.24s, 0.24s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(1) { transition-delay: 0.03s, 0.03s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(2) { transition-delay: 0.06s, 0.06s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(3) { transition-delay: 0.09s, 0.09s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(4) { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(5) { transition-delay: 0.15s, 0.15s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(6) { transition-delay: 0.18s, 0.18s, 0s, 0s, 0s; }
+    .top-nav.is-open .nav-action:nth-child(7) { transition-delay: 0.21s, 0.21s, 0s, 0s, 0s; }
 
     .nav-action:hover {
       background: var(--nav-item-hover);
@@ -677,6 +689,12 @@
     .nav-action__icon svg {
       width: 16px;
       height: 16px;
+    }
+
+    .nav-action--how .nav-action__icon {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
     }
 
     .nav-action--tg .nav-action__icon {
@@ -711,7 +729,97 @@
     }
 
     /* =========================
-       Маленький ползунок темы
+       Переключатель вкладок (Главная / Как это работает)
+       ========================= */
+    .page-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .page-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 480px;
+      padding: 5px;
+      border-radius: 18px;
+      background: var(--tabs-track);
+      border: 1px solid var(--nav-border);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.18), inset 0 1px 0 var(--card-highlight);
+    }
+
+    .page-tab {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, color 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+
+    .page-tab svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .page-tab:hover:not(.is-active) {
+      color: var(--text-primary);
+      background: var(--nav-item-bg);
+    }
+
+    .page-tab:active {
+      transform: scale(0.98);
+    }
+
+    .page-tab.is-active {
+      background: var(--tab-active-bg);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      box-shadow: var(--tab-active-shadow), inset 0 1px 0 var(--card-highlight);
+    }
+
+    .page-tab.is-active svg {
+      color: var(--emerald);
+    }
+
+    /* Контейнеры вкладок */
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: tabFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel[hidden] {
+      display: none !important;
+    }
+
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       Ползунок темы
        ========================= */
     .theme-switch {
       width: 56px;
@@ -780,7 +888,7 @@
     }
 
     /* =========================
-       Стеклянные карточки + плавное появление при скролле
+       Стеклянные карточки + плавное появление
        ========================= */
     .card {
       background: var(--card-bg);
@@ -809,7 +917,7 @@
     }
 
     /* =========================
-       Hero-блок (Адаптивный: 1 колонка на телефоне → 2 колонки на ПК)
+       Hero-блок
        ========================= */
     .hero {
       position: relative;
@@ -939,7 +1047,6 @@
       transform: translateY(-1px);
     }
 
-    /* Кнопки Hero */
     .actions {
       display: flex;
       flex-direction: column;
@@ -1148,7 +1255,7 @@
     }
 
     /* =========================
-       Реальные счётчики (Скачивания / Просмотры / Онлайн)
+       Реальные счётчики
        ========================= */
     .stats-bar {
       display: grid;
@@ -1216,7 +1323,7 @@
     }
 
     /* =========================
-       Сетка преимуществ (2×2 на телефоне → 4 в ряд на ПК)
+       Заголовки секций и сетка преимуществ
        ========================= */
     .section-heading {
       display: flex;
@@ -1289,6 +1396,12 @@
       color: var(--violet);
     }
 
+    .feature-item:nth-child(4) .feature-icon {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
     .feature-icon svg {
       width: 20px;
       height: 20px;
@@ -1307,7 +1420,7 @@
     }
 
     /* =========================
-       Галерея скриншотов приложения
+       Галерея скриншотов
        ========================= */
     .shots-header {
       display: flex;
@@ -1383,7 +1496,6 @@
       color: var(--text-secondary);
     }
 
-    /* Полноэкранный просмотр */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -1446,7 +1558,7 @@
     }
 
     /* =========================
-       Нижняя 2-колоночная пара: «О нас» + «Как установить»
+       Нижняя пара: «О нас» + «Как установить»
        ========================= */
     .bottom-grid {
       display: grid;
@@ -1558,7 +1670,7 @@
     }
 
     /* =========================
-       Аккордеон «Как установить»
+       Аккордеоны (Установка и FAQ)
        ========================= */
     .guide-toggle {
       width: 100%;
@@ -1662,6 +1774,342 @@
     }
 
     /* =========================
+       Вкладка «Что такое DIDO VPN и как оно работает»
+       ========================= */
+    .how-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 22px;
+    }
+
+    .how-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--emerald), var(--accent-hover), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .how-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+
+    .how-hero h2 {
+      font-size: clamp(24px, 3.8vw, 38px);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .how-lead {
+      font-size: clamp(14.5px, 1.7vw, 16px);
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+
+    .how-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .how-note__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .how-note__icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .how-note strong {
+      color: var(--text-primary);
+    }
+
+    /* Пошаговые карточки «Как начать пользоваться» */
+    .how-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .how-step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-highlight);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .how-step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-border-hover);
+    }
+
+    .how-step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(16, 185, 129, 0.22));
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 850;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .how-step-card h3 {
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      line-height: 1.28;
+    }
+
+    .how-step-card p {
+      font-size: 13.5px;
+      line-height: 1.54;
+      color: var(--text-secondary);
+    }
+
+    /* Схема туннеля (3 узла) */
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 16px;
+    }
+
+    .flow-node {
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--nav-item-bg);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flow-node--tunnel {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.12));
+      border-color: var(--emerald-border);
+    }
+
+    .flow-node__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flow-node__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-node--tunnel .flow-node__icon {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .flow-node__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .flow-node__title {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .flow-node__text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Удобные детали в повседневной работе */
+    .perks-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .perk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--nav-item-bg);
+      border: 1px solid var(--card-border);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .perk-row strong {
+      color: var(--text-primary);
+    }
+
+    .perk-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* FAQ аккордеон */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 18px;
+      background: var(--nav-item-bg);
+      border: 1px solid var(--card-border);
+      padding: 14px 16px;
+      transition: border-color 0.22s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: var(--accent-border);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 14.5px;
+      font-weight: 750;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .faq-item.is-open .faq-q svg {
+      transform: rotate(180deg);
+      color: var(--accent-hover);
+    }
+
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-open .faq-a {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-a-inner {
+      overflow: hidden;
+    }
+
+    .faq-a-inner p {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--text-secondary);
+    }
+
+    /* Нижний CTA на вкладке «Как это работает» */
+    .how-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.10));
+    }
+
+    .how-cta h3 {
+      font-size: clamp(19px, 2.6vw, 24px);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .how-cta p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    /* =========================
        Футер и уведомление
        ========================= */
     .footer {
@@ -1738,7 +2186,7 @@
       }
 
       .top-nav__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 10px;
       }
 
@@ -1750,10 +2198,19 @@
       .shot-card {
         flex: 0 0 206px;
       }
+
+      .how-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .perks-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (min-width: 920px) {
-      .page {
+      .page,
+      .tab-panel {
         gap: 24px;
       }
 
@@ -1762,12 +2219,16 @@
       }
 
       .top-nav__grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
         padding: 14px 18px 18px;
       }
 
       .hero {
         padding: 40px 38px 36px;
+      }
+
+      .how-hero {
+        padding: 36px 34px;
       }
 
       .hero-layout {
@@ -1786,6 +2247,11 @@
 
       .features-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .flow-diagram {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
       }
 
@@ -1861,7 +2327,7 @@
     <div class="top-nav-wrap">
       <header id="topNav" class="top-nav">
         <div class="top-nav__bar">
-          <a href="#hero" class="brand-mini">
+          <a href="#hero" class="brand-mini" data-switch-tab="main">
             <span class="brand-mini__badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -1931,7 +2397,7 @@
         <nav id="topNavDrawer" class="top-nav__drawer" aria-label="Навигация по сайту">
           <div class="top-nav__drawer-inner">
             <div class="top-nav__grid">
-              <a class="nav-action" href="#hero" data-nav-close>
+              <a class="nav-action" href="#hero" data-nav-close data-switch-tab="main">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1945,7 +2411,21 @@
                 </span>
               </a>
 
-              <a class="nav-action" href="#features" data-nav-close>
+              <a class="nav-action nav-action--how" href="#how-it-works" data-nav-close data-switch-tab="how">
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Как работает</span>
+                  <span class="nav-action__sub">Что это и зачем</span>
+                </span>
+              </a>
+
+              <a class="nav-action" href="#features" data-nav-close data-switch-tab="main">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -1957,7 +2437,7 @@
                 </span>
               </a>
 
-              <a class="nav-action" href="#shotsSection" id="navShotsLink" data-nav-close>
+              <a class="nav-action" href="#shotsSection" id="navShotsLink" data-nav-close data-switch-tab="main">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="5" y="2" width="14" height="20" rx="2.5"/>
@@ -1970,7 +2450,7 @@
                 </span>
               </a>
 
-              <a class="nav-action" href="#about" data-nav-close>
+              <a class="nav-action" href="#about" data-nav-close data-switch-tab="main">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="16 18 22 12 16 6"/>
@@ -1983,7 +2463,7 @@
                 </span>
               </a>
 
-              <a class="nav-action" href="#guide" data-nav-close data-open-guide="1">
+              <a class="nav-action" href="#guide" data-nav-close data-switch-tab="main" data-open-guide="1">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -2014,301 +2494,638 @@
       </header>
     </div>
 
-    <!-- Главная карточка (Hero) -->
-    <section id="hero" class="card hero reveal is-visible">
-      <div class="hero-layout">
-        <div class="hero-main">
-          <div class="logo-wrap" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <rect x="9" y="11" width="6" height="5" rx="1.2"/>
-              <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
-            </svg>
-          </div>
+    <!-- Переключатель вкладок: «Главная» и «Как это работает» -->
+    <div class="page-tabs-wrap">
+      <div class="page-tabs" role="tablist" aria-label="Разделы сайта">
+        <button
+          id="tabBtnMain"
+          class="page-tab is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tabPanelMain"
+          data-tab="main"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Главная</span>
+        </button>
 
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span id="versionBadge">Актуальная версия · Android 8.0+</span>
-          </div>
+        <button
+          id="tabBtnHow"
+          class="page-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPanelHow"
+          data-tab="how"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Как это работает</span>
+        </button>
+      </div>
+    </div>
 
-          <h1>DIDO VPN</h1>
-          <p class="hero-desc">Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика без рекламы.</p>
-
-          <div class="protocol-chips" aria-label="Поддерживаемые протоколы">
-            <span class="protocol-chip">VLESS Reality</span>
-            <span class="protocol-chip">VMess</span>
-            <span class="protocol-chip">Trojan</span>
-            <span class="protocol-chip">Hysteria2</span>
-          </div>
-
-          <div class="actions">
-            <a
-              id="downloadApkBtn"
-              class="btn btn-primary"
-              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
+    <!-- =================================================
+         ВКЛАДКА 1: ГЛАВНАЯ
+         ================================================= -->
+    <div id="tabPanelMain" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMain">
+      <!-- Главная карточка (Hero) -->
+      <section id="hero" class="card hero reveal is-visible">
+        <div class="hero-layout">
+          <div class="hero-main">
+            <div class="logo-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <rect x="9" y="11" width="6" height="5" rx="1.2"/>
+                <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
               </svg>
-              <span>Скачать APK (Android)</span>
-            </a>
-
-            <a
-              id="releasesPageBtn"
-              class="btn btn-secondary"
-              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-              </svg>
-              <span>Релиз на GitHub</span>
-            </a>
-          </div>
-
-          <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64 · ARMv7</div>
-        </div>
-
-        <!-- Интерактивный виджет ядра Xray-core -->
-        <div class="hero-showcase" aria-hidden="true">
-          <div class="core-widget">
-            <div class="core-widget__top">
-              <span class="core-widget__badge">
-                <span class="live-dot"></span>
-                Xray-core Engine
-              </span>
-              <span class="core-widget__arch">ARM64 · ARMv7</span>
             </div>
 
-            <div class="core-radar">
-              <span class="radar-ring radar-ring--1"></span>
-              <span class="radar-ring radar-ring--2"></span>
-              <span class="radar-ring radar-ring--3"></span>
-              <div class="radar-core">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="versionBadge">Актуальная версия · Android 8.0+</span>
+            </div>
+
+            <h1>DIDO VPN</h1>
+            <p class="hero-desc">Быстрый и современный VPN-клиент для Android на базе Xray-core. Подписки, умный выбор серверов и детальная статистика без рекламы.</p>
+
+            <div class="protocol-chips" aria-label="Поддерживаемые протоколы">
+              <span class="protocol-chip">VLESS Reality</span>
+              <span class="protocol-chip">VMess</span>
+              <span class="protocol-chip">Trojan</span>
+              <span class="protocol-chip">Hysteria2</span>
+            </div>
+
+            <div class="actions">
+              <a
+                id="downloadApkBtn"
+                class="btn btn-primary"
+                href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Скачать APK (Android)</span>
+              </a>
+
+              <a
+                id="releasesPageBtn"
+                class="btn btn-secondary"
+                href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                <span>Релиз на GitHub</span>
+              </a>
+            </div>
+
+            <div id="releaseMeta" class="release-meta">Прямая загрузка с GitHub Releases · ARM64 · ARMv7</div>
+          </div>
+
+          <!-- Интерактивный виджет ядра Xray-core -->
+          <div class="hero-showcase" aria-hidden="true">
+            <div class="core-widget">
+              <div class="core-widget__top">
+                <span class="core-widget__badge">
+                  <span class="live-dot"></span>
+                  Xray-core Engine
+                </span>
+                <span class="core-widget__arch">ARM64 · ARMv7</span>
+              </div>
+
+              <div class="core-radar">
+                <span class="radar-ring radar-ring--1"></span>
+                <span class="radar-ring radar-ring--2"></span>
+                <span class="radar-ring radar-ring--3"></span>
+                <div class="radar-core">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="core-metrics">
+                <div class="core-metric">
+                  <span class="core-metric__k">Шифрование</span>
+                  <span class="core-metric__v">XTLS Reality</span>
+                </div>
+                <div class="core-metric">
+                  <span class="core-metric__k">Маршрутизация</span>
+                  <span class="core-metric__v">GeoIP &amp; Split</span>
+                </div>
+                <div class="core-metric">
+                  <span class="core-metric__k">Приватность</span>
+                  <span class="core-metric__v">0 трекеров</span>
+                </div>
+                <div class="core-metric">
+                  <span class="core-metric__k">Подписки</span>
+                  <span class="core-metric__v">URL · QR · JSON</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Реальные счётчики: Скачиваний / Просмотров / Онлайн -->
+      <section class="stats-bar reveal" aria-label="Статистика проекта">
+        <div class="stat-tile">
+          <span id="statDownloads" class="stat-value">—</span>
+          <span class="stat-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Скачиваний
+          </span>
+        </div>
+
+        <div class="stat-tile">
+          <span id="statViews" class="stat-value">—</span>
+          <span class="stat-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Просмотров
+          </span>
+        </div>
+
+        <div class="stat-tile">
+          <span id="statOnline" class="stat-value">—</span>
+          <span class="stat-label">
+            <span class="live-dot" aria-hidden="true"></span>
+            Онлайн
+          </span>
+        </div>
+      </section>
+
+      <!-- Карточки возможностей -->
+      <section id="features" class="reveal" aria-label="Возможности приложения">
+        <div class="section-heading">
+          <h2>Почему DIDO VPN</h2>
+          <span>Создано для Android</span>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3>Ядро Xray-core</h3>
+            <p>Высокая скорость и устойчивость соединений на современных протоколах.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3>Умный выбор</h3>
+            <p>Реальный пинг, автоподбор лучшего сервера и Wi-Fi ↔ 4G/5G.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5"/>
+                <path d="M4 20L21 3"/>
+                <path d="M21 16v5h-5"/>
+                <path d="M15 15l6 6"/>
+                <path d="M4 4l5 5"/>
+              </svg>
+            </div>
+            <h3>Гибкие правила</h3>
+            <p>Раздельное туннелирование по приложениям, доменам и GeoIP.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Приватность</h3>
+            <p>Без рекламы и трекеров. Все настройки хранятся только на устройстве.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Галерея скриншотов (.jpg из папки screenshots/) -->
+      <section class="card reveal" id="shotsSection" aria-label="Скриншоты приложения">
+        <div class="shots-header">
+          <h2 class="shots-title">Интерфейс приложения</h2>
+          <span class="shots-hint">Свайпайте →</span>
+        </div>
+
+        <div class="shots-track">
+          <button class="shot-card" type="button" data-shot="screenshots/screen1.jpg">
+            <img src="screenshots/screen1.jpg" alt="Главный экран DIDO VPN" loading="lazy" />
+            <span class="shot-caption">Главный экран</span>
+          </button>
+
+          <button class="shot-card" type="button" data-shot="screenshots/screen2.jpg">
+            <img src="screenshots/screen2.jpg" alt="Серверы и подписки DIDO VPN" loading="lazy" />
+            <span class="shot-caption">Серверы</span>
+          </button>
+
+          <button class="shot-card" type="button" data-shot="screenshots/screen3.jpg">
+            <img src="screenshots/screen3.jpg" alt="Статистика DIDO VPN" loading="lazy" />
+            <span class="shot-caption">Статистика</span>
+          </button>
+
+          <button class="shot-card" type="button" data-shot="screenshots/screen4.jpg">
+            <img src="screenshots/screen4.jpg" alt="Настройки DIDO VPN" loading="lazy" />
+            <span class="shot-caption">Настройки</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Нижняя пара: «О нас» + «Как установить» -->
+      <div class="bottom-grid">
+        <section id="about" class="card about-card reveal" aria-labelledby="aboutHeading">
+          <div class="about-header">
+            <div class="author-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div>
+              <span class="about-eyebrow">О нас</span>
+              <h2 id="aboutHeading" class="about-title">Android Developer · DiDoiSky</h2>
+            </div>
+          </div>
+
+          <p class="about-text">
+            DIDO VPN создаётся независимым Android-разработчиком с фокусом на скорость, чистый современный интерфейс и уважение к приватности. Каждое обновление собирается с вниманием к деталям — без рекламы, навязчивой аналитики и лишнего веса. Есть идея, вопрос или отзыв? Напишите напрямую в Telegram!
+          </p>
+
+          <a
+            class="btn-telegram"
+            href="https://t.me/razrabotchikdido"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
+            </svg>
+            <span>Telegram автора</span>
+          </a>
+        </section>
+
+        <section id="guide" class="card reveal">
+          <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
+            <span class="guide-toggle__left">
+              <span class="guide-toggle__badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"/>
+                  <path d="m7 10 5 5 5-5"/>
+                  <path d="M5 20h14"/>
+                </svg>
+              </span>
+              <span>Как установить на Android</span>
+            </span>
+            <svg class="guide-toggle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div id="guideBody" class="guide-body">
+            <div class="guide-inner">
+              <ol class="steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <span>Нажмите <strong>«Скачать APK (Android)»</strong> и дождитесь завершения загрузки файла.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span>Откройте скачанный файл и при запросе разрешите установку из браузера.</span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =================================================
+         ВКЛАДКА 2: ЧТО ТАКОЕ DIDO VPN И КАК ОНО РАБОТАЕТ
+         ================================================= -->
+    <div id="tabPanelHow" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnHow" hidden>
+      <!-- Введение: что такое DIDO VPN -->
+      <section id="how-it-works" class="card how-hero">
+        <span class="how-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          Понятное руководство
+        </span>
+
+        <h2>Что такое DIDO VPN и как оно работает</h2>
+        <p class="how-lead">
+          <strong>DIDO VPN</strong> — это быстрый, лёгкий и современный VPN-клиент для Android без рекламы, регистрации и скрытых трекеров. Он создаёт защищённый зашифрованный канал между вашим телефоном и выбранным VPN-сервером, помогая безопасно выходить в сеть и сохранять стабильный доступ к нужным сервисам.
+        </p>
+
+        <div class="how-note">
+          <span class="how-note__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Важно знать:</strong> DIDO VPN — это <strong>клиентское приложение</strong>, а не продавец подписок. Вы сами добавляете в него ссылку подписки или ключ от вашего VPN-провайдера либо личного сервера. Все ключи, настройки и статистика хранятся исключительно на вашем устройстве.
+          </div>
+        </div>
+      </section>
+
+      <!-- Для чего нужно приложение -->
+      <section aria-label="Для чего нужно приложение">
+        <div class="section-heading">
+          <h2>Для чего нужно приложение</h2>
+          <span>4 главные задачи</span>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Защита данных</h3>
+            <p>Надёжно шифрует трафик в общественных Wi-Fi сетях (кафе, отелях, аэропортах) и мобильном интернете.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </div>
+            <h3>Стабильная связь</h3>
+            <p>Работает на современных протоколах (VLESS Reality, Trojan, VMess, Shadowsocks, Hysteria2) с минимальной задержкой.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <h3>Умная маршрутизация</h3>
+            <p>Российские сайты, банки и выбранные приложения можно пустить напрямую — без постоянного выключения VPN.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3>Полный контроль</h3>
+            <p>Реальная скорость загрузки/отдачи, замер пинга серверов и живая телеметрия прямо в шторке уведомлений.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Как начать пользоваться за 4 шага -->
+      <section aria-label="Как подключиться за 4 шага">
+        <div class="section-heading">
+          <h2>Как начать пользоваться</h2>
+          <span>Займёт меньше минуты</span>
+        </div>
+
+        <div class="how-steps-grid">
+          <article class="how-step-card">
+            <span class="how-step-num">1</span>
+            <div>
+              <h3>Установите DIDO VPN</h3>
+              <p>Скачайте актуальный APK-файл прямо с этого сайта или со страницы GitHub Releases и установите его на свой Android-смартфон.</p>
+            </div>
+          </article>
+
+          <article class="how-step-card">
+            <span class="how-step-num">2</span>
+            <div>
+              <h3>Добавьте подписку или ключ</h3>
+              <p>Нажмите «+» и вставьте ссылку подписки от вашего провайдера, отдельный ключ (<code>vless://</code>, <code>trojan://</code> и др.) или просто отсканируйте QR-код.</p>
+            </div>
+          </article>
+
+          <article class="how-step-card">
+            <span class="how-step-num">3</span>
+            <div>
+              <h3>Выберите лучший сервер</h3>
+              <p>Выберите нужную страну из списка вручную или нажмите автоподбор — приложение проверит реальный пинг и подставит самый быстрый узел.</p>
+            </div>
+          </article>
+
+          <article class="how-step-card">
+            <span class="how-step-num">4</span>
+            <div>
+              <h3>Нажмите кнопку подключения</h3>
+              <p>Разрешите системе создать VPN-туннель один раз — дальше подключение запускается и отключается в одно касание с главного экрана или из шторки.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Как устроена работа под капотом -->
+      <section class="card" aria-label="Принцип работы туннеля">
+        <div class="section-heading" style="margin-bottom: 0; padding: 0;">
+          <h2>Как работает соединение простым языком</h2>
+          <span>Ядро Xray-core</span>
+        </div>
+
+        <div class="flow-diagram">
+          <div class="flow-node">
+            <div class="flow-node__head">
+              <span class="flow-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </span>
+              <span class="flow-node__title">1. Ваш смартфон</span>
+            </div>
+            <p class="flow-node__text">Вы открываете сайт или приложение. DIDO VPN проверяет правила маршрутизации: что пустить напрямую, а что — через туннель.</p>
+          </div>
+
+          <div class="flow-node flow-node--tunnel">
+            <div class="flow-node__head">
+              <span class="flow-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   <path d="m9 12 2 2 4-4"/>
                 </svg>
-              </div>
+              </span>
+              <span class="flow-node__title">2. Шифрованный канал</span>
             </div>
+            <p class="flow-node__text">Встроенное ядро Xray-core шифрует ваш трафик по протоколу Reality / TLS прямо на устройстве, защищая его от перехвата.</p>
+          </div>
 
-            <div class="core-metrics">
-              <div class="core-metric">
-                <span class="core-metric__k">Шифрование</span>
-                <span class="core-metric__v">XTLS Reality</span>
-              </div>
-              <div class="core-metric">
-                <span class="core-metric__k">Маршрутизация</span>
-                <span class="core-metric__v">GeoIP &amp; Split</span>
-              </div>
-              <div class="core-metric">
-                <span class="core-metric__k">Приватность</span>
-                <span class="core-metric__v">0 трекеров</span>
-              </div>
-              <div class="core-metric">
-                <span class="core-metric__k">Подписки</span>
-                <span class="core-metric__v">URL · QR · JSON</span>
-              </div>
+          <div class="flow-node">
+            <div class="flow-node__head">
+              <span class="flow-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </span>
+              <span class="flow-node__title">3. Ваш VPN-сервер</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Реальные счётчики: Скачиваний / Просмотров / Онлайн -->
-    <section class="stats-bar reveal" aria-label="Статистика проекта">
-      <div class="stat-tile">
-        <span id="statDownloads" class="stat-value">—</span>
-        <span class="stat-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Скачиваний
-        </span>
-      </div>
-
-      <div class="stat-tile">
-        <span id="statViews" class="stat-value">—</span>
-        <span class="stat-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          Просмотров
-        </span>
-      </div>
-
-      <div class="stat-tile">
-        <span id="statOnline" class="stat-value">—</span>
-        <span class="stat-label">
-          <span class="live-dot" aria-hidden="true"></span>
-          Онлайн
-        </span>
-      </div>
-    </section>
-
-    <!-- Карточки возможностей -->
-    <section id="features" class="reveal" aria-label="Возможности приложения">
-      <div class="section-heading">
-        <h2>Почему DIDO VPN</h2>
-        <span>Создано для Android</span>
-      </div>
-
-      <div class="features-grid">
-        <article class="feature-item">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-          </div>
-          <h3>Ядро Xray-core</h3>
-          <p>Высокая скорость и устойчивость соединений на современных протоколах.</p>
-        </article>
-
-        <article class="feature-item">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <h3>Умный выбор</h3>
-          <p>Реальный пинг, автоподбор лучшего сервера и Wi-Fi ↔ 4G/5G.</p>
-        </article>
-
-        <article class="feature-item">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 3h5v5"/>
-              <path d="M4 20L21 3"/>
-              <path d="M21 16v5h-5"/>
-              <path d="M15 15l6 6"/>
-              <path d="M4 4l5 5"/>
-            </svg>
-          </div>
-          <h3>Гибкие правила</h3>
-          <p>Раздельное туннелирование по приложениям, доменам и GeoIP.</p>
-        </article>
-
-        <article class="feature-item">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <h3>Приватность</h3>
-          <p>Без рекламы и трекеров. Все настройки хранятся только на устройстве.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Галерея скриншотов (.jpg из папки screenshots/) -->
-    <section class="card reveal" id="shotsSection" aria-label="Скриншоты приложения">
-      <div class="shots-header">
-        <h2 class="shots-title">Интерфейс приложения</h2>
-        <span class="shots-hint">Свайпайте →</span>
-      </div>
-
-      <div class="shots-track">
-        <button class="shot-card" type="button" data-shot="screenshots/screen1.jpg">
-          <img src="screenshots/screen1.jpg" alt="Главный экран DIDO VPN" loading="lazy" />
-          <span class="shot-caption">Главный экран</span>
-        </button>
-
-        <button class="shot-card" type="button" data-shot="screenshots/screen2.jpg">
-          <img src="screenshots/screen2.jpg" alt="Серверы и подписки DIDO VPN" loading="lazy" />
-          <span class="shot-caption">Серверы</span>
-        </button>
-
-        <button class="shot-card" type="button" data-shot="screenshots/screen3.jpg">
-          <img src="screenshots/screen3.jpg" alt="Статистика DIDO VPN" loading="lazy" />
-          <span class="shot-caption">Статистика</span>
-        </button>
-
-        <button class="shot-card" type="button" data-shot="screenshots/screen4.jpg">
-          <img src="screenshots/screen4.jpg" alt="Настройки DIDO VPN" loading="lazy" />
-          <span class="shot-caption">Настройки</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Нижняя пара: «О нас» + «Как установить» -->
-    <div class="bottom-grid">
-      <!-- Отдельная карточка «О нас» -->
-      <section id="about" class="card about-card reveal" aria-labelledby="aboutHeading">
-        <div class="about-header">
-          <div class="author-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <div>
-            <span class="about-eyebrow">О нас</span>
-            <h2 id="aboutHeading" class="about-title">Android Developer · DiDoiSky</h2>
+            <p class="flow-node__text">Сервер из вашей подписки безопасно передаёт запросы дальше в интернет и возвращает ответ обратно на высокой скорости.</p>
           </div>
         </div>
 
-        <p class="about-text">
-          DIDO VPN создаётся независимым Android-разработчиком с фокусом на скорость, чистый современный интерфейс и уважение к приватности. Каждое обновление собирается с вниманием к деталям — без рекламы, навязчивой аналитики и лишнего веса. Есть идея, вопрос или отзыв? Напишите напрямую в Telegram!
-        </p>
-
-        <a
-          class="btn-telegram"
-          href="https://t.me/razrabotchikdido"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21.94 4.66c.29-1.15-.43-1.6-1.2-1.3L2.88 10.25c-1.22.48-1.2 1.16-.22 1.46l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.59 7.75-.32 4.68c.46 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.7-.8l2.91-14.32z"/>
-          </svg>
-          <span>Telegram автора</span>
-        </a>
+        <div class="perks-list">
+          <div class="perk-row">
+            <span class="perk-dot" aria-hidden="true"></span>
+            <div><strong>Умная сеть Wi-Fi ↔ 4G/5G:</strong> приложение само подстраивается под смену сети и при сбое переключает на запасной сервер.</div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-dot" aria-hidden="true"></span>
+            <div><strong>Всегда свежие подписки:</strong> при открытии приложения список серверов и пинг актуализируются автоматически.</div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-dot" aria-hidden="true"></span>
+            <div><strong>Бережёт батарею:</strong> фоновые автообновления выключены по умолчанию — вы включаете их только если это действительно нужно.</div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-dot" aria-hidden="true"></span>
+            <div><strong>Резервная копия в JSON:</strong> все настройки можно сохранить одной кнопкой и перенести на новый телефон за секунду.</div>
+          </div>
+        </div>
       </section>
 
-      <!-- Инструкция по установке -->
-      <section id="guide" class="card reveal">
-        <button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guideBody">
-          <span class="guide-toggle__left">
-            <span class="guide-toggle__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12"/>
-                <path d="m7 10 5 5 5-5"/>
-                <path d="M5 20h14"/>
-              </svg>
-            </span>
-            <span>Как установить на Android</span>
-          </span>
-          <svg class="guide-toggle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
+      <!-- Частые вопросы (FAQ) -->
+      <section class="card" aria-label="Частые вопросы">
+        <div class="section-heading" style="padding: 0;">
+          <h2>Частые вопросы</h2>
+          <span>Коротко и по делу</span>
+        </div>
 
-        <div id="guideBody" class="guide-body">
-          <div class="guide-inner">
-            <ol class="steps">
-              <li>
-                <span class="step-num">1</span>
-                <span>Нажмите <strong>«Скачать APK (Android)»</strong> и дождитесь завершения загрузки файла.</span>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <span>Откройте скачанный файл и при запросе разрешите установку из браузера.</span>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
-              </li>
-            </ol>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>Нужна ли регистрация или аккаунт?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <p>Нет. DIDO VPN не просит почту, телефон или регистрацию. Приложение не собирает личные данные и не показывает рекламу — всё хранится только на вашем смартфоне.</p>
+              </div>
+            </div>
           </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Есть ли внутри встроенные бесплатные серверы?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <p>Нет, DIDO VPN — это удобный клиент. Для подключения нужно добавить ссылку подписки или ключ от вашего VPN-провайдера либо собственного сервера (поддерживаются VLESS Reality, VMess, Trojan, Shadowsocks и Hysteria2).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Будут ли работать российские банки и Госуслуги с включённым VPN?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <p>Да. В разделе «Маршрутизация» можно включить прямой доступ к российским сайтам (GeoIP/GeoSite) или выбрать отдельные приложения, которые будут работать в обход VPN.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Как обновлять приложение до новых версий?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <p>DIDO VPN само проверяет выход новых релизов на GitHub и предлагает обновиться прямо из приложения. Также свежий APK всегда доступен на вкладке «Главная» — при установке поверх старой версии все подписки и настройки сохраняются.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Нижний CTA -->
+      <section class="card how-cta">
+        <h3>Готовы попробовать DIDO VPN?</h3>
+        <p>Скачайте актуальную версию для Android и подключите свою подписку за пару касаний.</p>
+        <div class="actions">
+          <a
+            id="howDownloadApkBtn"
+            class="btn btn-primary"
+            href="https://github.com/dido-vpn/DIDO-VPN/releases/latest/download/DIDO-VPN.apk"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать APK (Android)</span>
+          </a>
+
+          <button id="howToGuideBtn" class="btn btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 20h14"/>
+            </svg>
+            <span>Инструкция по установке</span>
+          </button>
         </div>
       </section>
     </div>
@@ -2334,7 +3151,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Основная логика интерфейса и релизов GitHub -->
+  <!-- Основная логика интерфейса, вкладок и релизов GitHub -->
   <script>
     (function () {
       "use strict";
@@ -2357,6 +3174,12 @@
       var shareBtn = document.getElementById("shareBtn");
       var toastEl = document.getElementById("toast");
 
+      var tabBtnMain = document.getElementById("tabBtnMain");
+      var tabBtnHow = document.getElementById("tabBtnHow");
+      var tabPanelMain = document.getElementById("tabPanelMain");
+      var tabPanelHow = document.getElementById("tabPanelHow");
+      var howToGuideBtn = document.getElementById("howToGuideBtn");
+
       var splashOverlay = document.getElementById("splashOverlay");
       var splashFrame = document.getElementById("splashFrame");
       var splashSkipBtn = document.getElementById("splashSkipBtn");
@@ -2365,6 +3188,7 @@
       var versionBadge = document.getElementById("versionBadge");
       var releaseMeta = document.getElementById("releaseMeta");
       var downloadApkBtn = document.getElementById("downloadApkBtn");
+      var howDownloadApkBtn = document.getElementById("howDownloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
       var statDownloads = document.getElementById("statDownloads");
 
@@ -2396,7 +3220,122 @@
         return num.toLocaleString("ru-RU");
       }
 
-      /* 0. Плавно разворачивающаяся верхняя панель */
+      /* 0. Переключение вкладок («Главная» / «Как это работает») */
+      var activeTab = "main";
+
+      function revealVisibleIn(container) {
+        if (!container) return;
+        var items = container.querySelectorAll(".reveal:not(.is-visible)");
+        items.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      function setActiveTab(tabName, options) {
+        var opts = options || {};
+        var isHow = tabName === "how";
+        activeTab = isHow ? "how" : "main";
+
+        if (tabBtnMain && tabBtnHow) {
+          tabBtnMain.classList.toggle("is-active", !isHow);
+          tabBtnMain.setAttribute("aria-selected", String(!isHow));
+          tabBtnHow.classList.toggle("is-active", isHow);
+          tabBtnHow.setAttribute("aria-selected", String(isHow));
+        }
+
+        if (tabPanelMain && tabPanelHow) {
+          tabPanelMain.hidden = isHow;
+          tabPanelHow.hidden = !isHow;
+        }
+
+        if (!isHow) {
+          revealVisibleIn(tabPanelMain);
+        }
+
+        if (opts.updateHash !== false && window.history && window.history.replaceState) {
+          try {
+            if (isHow) {
+              window.history.replaceState(null, "", "#how-it-works");
+            } else if (window.location.hash === "#how-it-works") {
+              window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+          } catch (e) {
+            // Игнорируем ограничения history API (например, file://)
+          }
+        }
+
+        if (opts.scrollToTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      if (tabBtnMain) {
+        tabBtnMain.addEventListener("click", function () {
+          setActiveTab("main", { updateHash: true });
+        });
+      }
+
+      if (tabBtnHow) {
+        tabBtnHow.addEventListener("click", function () {
+          setActiveTab("how", { updateHash: true });
+        });
+      }
+
+      /* Клавиатурная навигация между вкладками (стрелки Влево / Вправо) */
+      [tabBtnMain, tabBtnHow].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var next = activeTab === "main" ? "how" : "main";
+            setActiveTab(next, { updateHash: true });
+            var targetBtn = next === "how" ? tabBtnHow : tabBtnMain;
+            if (targetBtn) targetBtn.focus();
+          }
+        });
+      });
+
+      /* Инициализация вкладки по URL-хэшу (#how-it-works) */
+      function syncTabFromHash() {
+        if (window.location.hash === "#how-it-works") {
+          setActiveTab("how", { updateHash: false });
+        } else if (activeTab === "how" && window.location.hash && window.location.hash !== "#how-it-works") {
+          setActiveTab("main", { updateHash: false });
+        }
+      }
+      syncTabFromHash();
+      window.addEventListener("hashchange", syncTabFromHash);
+
+      /* Кнопка «Инструкция по установке» внутри вкладки «Как это работает» */
+      if (howToGuideBtn) {
+        howToGuideBtn.addEventListener("click", function () {
+          setActiveTab("main", { updateHash: true });
+          if (guideBody && guideToggle) {
+            guideBody.classList.add("open");
+            guideToggle.setAttribute("aria-expanded", "true");
+          }
+          var guideEl = document.getElementById("guide");
+          if (guideEl) {
+            setTimeout(function () {
+              guideEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+          }
+        });
+      }
+
+      /* FAQ-аккордеон на вкладке «Как это работает» */
+      var faqQuestions = document.querySelectorAll(".faq-q");
+      faqQuestions.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq-item");
+          if (!item) return;
+          var willOpen = !item.classList.contains("is-open");
+          item.classList.toggle("is-open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      /* 0.2. Плавно разворачивающаяся верхняя панель */
       function setTopNavOpen(open) {
         if (!topNav || !topNavToggle) return;
         topNav.classList.toggle("is-open", open);
@@ -2416,13 +3355,36 @@
           }
         });
 
-        var navLinks = topNav.querySelectorAll("[data-nav-close]");
-        navLinks.forEach(function (link) {
-          link.addEventListener("click", function () {
+        var navSwitchLinks = topNav.querySelectorAll("[data-nav-close], [data-switch-tab]");
+        navSwitchLinks.forEach(function (link) {
+          link.addEventListener("click", function (e) {
             setTopNavOpen(false);
-            if (link.getAttribute("data-open-guide") === "1" && guideBody && guideToggle) {
-              guideBody.classList.add("open");
-              guideToggle.setAttribute("aria-expanded", "true");
+
+            var targetTab = link.getAttribute("data-switch-tab");
+            var href = link.getAttribute("href") || "";
+
+            if (targetTab === "how") {
+              e.preventDefault();
+              setActiveTab("how", { updateHash: true, scrollToTop: true });
+              return;
+            }
+
+            if (targetTab === "main") {
+              var wasOnHow = activeTab === "how";
+              setActiveTab("main", { updateHash: false });
+              if (link.getAttribute("data-open-guide") === "1" && guideBody && guideToggle) {
+                guideBody.classList.add("open");
+                guideToggle.setAttribute("aria-expanded", "true");
+              }
+              if (wasOnHow && href.charAt(0) === "#") {
+                e.preventDefault();
+                var targetEl = document.querySelector(href);
+                if (targetEl) {
+                  setTimeout(function () {
+                    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 50);
+                }
+              }
             }
           });
         });
@@ -2449,7 +3411,7 @@
         });
       }
 
-      /* 1. GIF-заставка при открытии (полный цикл 3.0s после загрузки кадра) */
+      /* 1. GIF-заставка при открытии (полный цикл 3.1s после загрузки кадра) */
       var SPLASH_PLAY_MS = 3100;
       var SPLASH_MAX_WAIT_MS = 6500;
       var splashClosed = false;
@@ -2763,6 +3725,7 @@
               : FALLBACK_APK_URL;
 
             if (downloadApkBtn) downloadApkBtn.href = resolvedApkUrl;
+            if (howDownloadApkBtn) howDownloadApkBtn.href = resolvedApkUrl;
             if (navQuickDownloadBtn) navQuickDownloadBtn.href = resolvedApkUrl;
             if (releasesPageBtn) releasesPageBtn.href = htmlUrl;
 
