@@ -2443,7 +2443,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 260;
+      z-index: 360;
       white-space: nowrap;
     }
 
@@ -2752,8 +2752,8 @@
     }
 
     .comment-avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -2764,6 +2764,58 @@
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(2, 6, 23, 0.24);
       user-select: none;
+      overflow: hidden;
+      padding: 0;
+      border: none;
+    }
+
+    .comment-avatar--sm {
+      width: 30px;
+      height: 30px;
+      font-size: 11px;
+    }
+
+    .comment-avatar--photo {
+      border: 2px solid var(--emerald-border);
+      box-shadow: 0 0 0 2px var(--emerald-soft), 0 4px 12px rgba(16, 185, 129, 0.22);
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .comment-avatar--photo:hover {
+      transform: scale(1.08);
+      border-color: var(--emerald);
+    }
+
+    .comment-avatar__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      transform: scale(1.24);
+      display: block;
+    }
+
+    .author-bar-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--emerald-border);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+    }
+
+    .author-bar-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      transform: scale(1.24);
+      display: block;
     }
 
     .comment-item__meta {
@@ -2851,6 +2903,1153 @@
       padding: 9px 22px;
       border-radius: 999px;
       font-size: 13.5px;
+    }
+
+    .author-admin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .author-admin-bar--moderator {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .author-admin-bar[hidden] {
+      display: none !important;
+    }
+
+    .author-admin-bar__info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-admin-bar__info > span:last-child {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .author-admin-bar__actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .author-logout-btn {
+      min-height: 34px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald-border);
+      background: var(--card-bg-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .author-logout-btn[hidden] {
+      display: none !important;
+    }
+
+    .author-logout-btn:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+
+    .author-logout-btn:active {
+      transform: scale(0.95);
+    }
+
+    .author-admin-bar--moderator .author-logout-btn {
+      border-color: var(--accent-border);
+    }
+
+    .author-admin-bar--moderator .author-logout-btn:hover {
+      border-color: var(--accent-hover);
+    }
+
+    .moderators-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--card-border);
+    }
+
+    .moderators-panel[hidden] {
+      display: none !important;
+    }
+
+    .moderators-panel__head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .moderators-panel__title {
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .moderators-panel__hint {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .moderators-add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .moderators-add-form .comment-input {
+      flex: 1 1 200px;
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    .moderators-add-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .moderators-add-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .moderators-add-btn:active {
+      transform: scale(0.96);
+    }
+
+    .moderators-add-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .moderators-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .moderators-empty {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+    }
+
+    .mod-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.08));
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .mod-row__email {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .mod-remove-btn {
+      flex-shrink: 0;
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.36);
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+
+    .mod-remove-btn:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .mod-remove-btn:active {
+      transform: scale(0.94);
+    }
+
+    .edit-mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .edit-mode-banner[hidden] {
+      display: none !important;
+    }
+
+    .edit-mode-banner__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-mode-banner__label svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-hover);
+      flex-shrink: 0;
+    }
+
+    .edit-cancel-btn {
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--card-bg-strong);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .edit-cancel-btn:hover {
+      border-color: var(--accent-hover);
+    }
+
+    .edit-cancel-btn:active {
+      transform: scale(0.94);
+    }
+
+    .comment-item--editing {
+      border-color: var(--accent-hover) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .comment-item__edited {
+      opacity: 0.78;
+      font-style: italic;
+    }
+
+    .comment-item__right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .comment-edit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .comment-edit-btn:hover {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--accent-hover);
+      transform: scale(1.08);
+    }
+
+    .comment-edit-btn:active {
+      transform: scale(0.92);
+    }
+
+    .comment-edit-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .comment-delete-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .comment-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.65);
+      transform: scale(1.08);
+    }
+
+    .comment-delete-btn:active {
+      transform: scale(0.92);
+    }
+
+    .comment-delete-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .comment-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 4px;
+    }
+
+    .comment-reply-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .comment-reply-trigger:hover {
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .comment-reply-trigger:active {
+      transform: scale(0.95);
+    }
+
+    .comment-reply-trigger svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .thread-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      padding: 4px 8px 4px 0;
+      border: none;
+      background: transparent;
+      color: var(--accent-hover);
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.16s ease;
+    }
+
+    .thread-toggle-btn::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .thread-toggle-btn:hover {
+      opacity: 0.85;
+    }
+
+    .thread-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .thread-toggle-btn__arrow {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .thread-toggle-btn[aria-expanded="true"] .thread-toggle-btn__arrow {
+      transform: rotate(180deg);
+    }
+
+    .comment-replies {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      margin-left: 14px;
+      padding-left: 14px;
+      border-left: 2px solid var(--card-border);
+    }
+
+    .reply-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.07));
+      border: 1px solid var(--card-border);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reply-item--author {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(59, 130, 246, 0.06));
+      border-color: var(--emerald-border);
+    }
+
+    .reply-item--editing {
+      border-color: var(--accent-hover) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .reply-item__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reply-item__text {
+      font-size: 13.3px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .reply-item__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .reply-item__actions .comment-edit-btn,
+    .reply-item__actions .comment-delete-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .reply-item__actions .comment-edit-btn svg,
+    .reply-item__actions .comment-delete-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .reply-item__footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reply-composer {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+      margin-left: 14px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+    }
+
+    .reply-composer__author-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .reply-composer__input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--card-border);
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.08));
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reply-composer__input:focus {
+      border-color: var(--accent-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .reply-composer__textarea {
+      width: 100%;
+      min-height: 70px;
+      max-height: 200px;
+      resize: vertical;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.08));
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.48;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reply-composer__textarea:focus {
+      border-color: var(--accent-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .reply-composer__footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reply-composer__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .reply-composer__btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reply-cancel-btn {
+      min-height: 34px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .reply-cancel-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .reply-send-btn {
+      min-height: 34px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.16s ease;
+    }
+
+    .reply-send-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .reply-send-btn:active {
+      transform: scale(0.96);
+    }
+
+    .reply-send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* =========================
+       Режим «Ведутся технические работы»
+       ========================= */
+    body.maintenance-open {
+      overflow: hidden;
+    }
+
+    .author-maint-top-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(234, 88, 12, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.44);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.12);
+    }
+
+    .author-maint-top-banner[hidden] {
+      display: none !important;
+    }
+
+    .author-maint-top-banner__info {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.4;
+    }
+
+    .author-maint-top-banner__icon {
+      width: 18px;
+      height: 18px;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .author-maint-top-banner__actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .maint-top-btn {
+      min-height: 32px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: var(--card-bg-strong);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .maint-top-btn:hover {
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+
+    .maint-top-btn--off {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .maint-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--card-border);
+    }
+
+    .maint-panel[hidden] {
+      display: none !important;
+    }
+
+    .maint-panel__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .maint-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .maint-status-pill.is-active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+    }
+
+    .maint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .maint-chip {
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.08));
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .maint-chip:hover,
+    .maint-chip.is-selected {
+      border-color: var(--accent-hover);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .maint-panel__field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .maint-panel__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .maint-btn-enable {
+      min-height: 38px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.26);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .maint-btn-enable:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .maint-btn-enable:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .maint-btn-disable {
+      min-height: 38px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .maint-btn-disable:hover {
+      background: rgba(16, 185, 129, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .maint-btn-disable[hidden] {
+      display: none !important;
+    }
+
+    .maint-btn-preview {
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .maint-btn-preview:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    /* Полноэкранная табличка «Ведутся технические работы» */
+    .maintenance-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top, 0px)) 16px max(20px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      background: var(--bg-page);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .maintenance-overlay[hidden] {
+      display: none !important;
+    }
+
+    .maintenance-overlay::before,
+    .maintenance-overlay::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .maintenance-overlay::before {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.55), transparent 70%);
+    }
+
+    .maintenance-overlay::after {
+      width: 360px;
+      height: 360px;
+      bottom: -90px;
+      right: -60px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.42), transparent 70%);
+    }
+
+    .maintenance-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      padding: 32px 24px 24px;
+      border-radius: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 28px 80px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .maintenance-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--amber), var(--accent-hover), transparent);
+      opacity: 0.9;
+    }
+
+    .maintenance-preview-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .maintenance-preview-bar[hidden] {
+      display: none !important;
+    }
+
+    .maintenance-preview-close {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--card-bg-strong);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .maintenance-art {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .maintenance-art__shield {
+      width: 54px;
+      height: 54px;
+      color: var(--accent-hover);
+      filter: drop-shadow(0 6px 14px rgba(59, 130, 246, 0.35));
+    }
+
+    .maintenance-art__gear {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      color: var(--amber);
+      animation: maintGearSpin 10s linear infinite;
+      filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.4));
+    }
+
+    .maintenance-art__wrench {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      width: 24px;
+      height: 24px;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.28);
+    }
+
+    @keyframes maintGearSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .maintenance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: var(--amber);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .maintenance-pill__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+      animation: maintDotPulse 1.8s infinite;
+    }
+
+    @keyframes maintDotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .maintenance-title {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    .maintenance-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 420px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .maintenance-eta-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--card-border);
+      text-align: left;
+    }
+
+    .maintenance-eta-box__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .maintenance-eta-box__icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .maintenance-eta-box__body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .maintenance-eta-box__label {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .maintenance-eta-box__value {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .maintenance-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .maintenance-countdown[hidden] {
+      display: none !important;
+    }
+
+    .maintenance-actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .maintenance-actions .btn {
+      flex: 1 1 170px;
+      min-height: 46px;
+      font-size: 14px;
+    }
+
+    .maintenance-footer-trigger {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      opacity: 0.78;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .maintenance-art__gear,
+      .maintenance-pill__dot {
+        animation: none;
+      }
+    }
+
+    .footer-copy {
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     /* =========================
@@ -3008,6 +4207,20 @@
 
   <!-- Основной контент -->
   <main class="page">
+    <!-- Верхнее уведомление для автора о включённом режиме техработ -->
+    <div id="authorMaintTopBanner" class="author-maint-top-banner" hidden>
+      <span class="author-maint-top-banner__info">
+        <svg class="author-maint-top-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span id="authorMaintTopText">Режим техработ ВКЛЮЧЁН — сайт скрыт для пользователей и модераторов</span>
+      </span>
+      <div class="author-maint-top-banner__actions">
+        <button id="authorMaintTopManageBtn" class="maint-top-btn" type="button">Настроить</button>
+        <button id="authorMaintTopOffBtn" class="maint-top-btn maint-top-btn--off" type="button">Выключить</button>
+      </div>
+    </div>
+
     <!-- Современная стеклянная панель с прыгающей пружинной анимацией -->
     <div class="top-nav-wrap">
       <header id="topNav" class="top-nav">
@@ -3182,7 +4395,7 @@
                 </span>
                 <span class="nav-action__text">
                   <span class="nav-action__title">Telegram</span>
-                  <span class="nav-action__sub">Связь</span>
+                  <span class="nav-action__sub">Связь с автором</span>
                 </span>
               </a>
             </div>
@@ -3559,7 +4772,94 @@
           </div>
         </div>
 
+        <div id="authorAdminBar" class="author-admin-bar" hidden>
+          <span class="author-admin-bar__info">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="authorRoleText">Режим автора · <strong>DiDoiSky</strong></span>
+          </span>
+          <div class="author-admin-bar__actions">
+            <button id="maintPanelToggleBtn" class="author-logout-btn" type="button" hidden>Техработы</button>
+            <button id="modPanelToggleBtn" class="author-logout-btn" type="button" hidden>Модераторы</button>
+            <button id="authorLogoutBtn" class="author-logout-btn" type="button">Выйти</button>
+          </div>
+        </div>
+
+        <div id="maintenancePanel" class="maint-panel" hidden>
+          <div class="maint-panel__top">
+            <span class="moderators-panel__title">Режим технических работ</span>
+            <span id="maintStatusPill" class="maint-status-pill">Выключен</span>
+          </div>
+          <span class="moderators-panel__hint">Когда режим включён, все посетители и модераторы видят табличку «Ведутся технические работы» с указанным вами временем. Вы как автор заходите на сайт без ограничений.</span>
+          <div class="maint-chips" role="group" aria-label="Быстрый выбор времени">
+            <button class="maint-chip" type="button" data-maint-min="30" data-maint-eta="Сайт заработает примерно через 30 минут">30 мин</button>
+            <button class="maint-chip" type="button" data-maint-min="60" data-maint-eta="Сайт заработает в течение 1 часа">1 час</button>
+            <button class="maint-chip" type="button" data-maint-min="120" data-maint-eta="Сайт заработает в течение 1–2 часов">1–2 часа</button>
+            <button class="maint-chip" type="button" data-maint-min="180" data-maint-eta="Сайт заработает в течение 2–3 часов">2–3 часа</button>
+            <button class="maint-chip" type="button" data-maint-min="0" data-maint-eta="">Без таймера</button>
+          </div>
+          <form id="maintSettingsForm" class="maint-panel__field" novalidate>
+            <div class="maint-panel__field">
+              <label class="comment-label" for="maintEtaInput">Когда сайт заработает (видят пользователи)</label>
+              <input
+                id="maintEtaInput"
+                class="comment-input"
+                type="text"
+                maxlength="140"
+                placeholder="Например: Сайт заработает в течение 1–2 часов"
+              />
+            </div>
+            <div class="maint-panel__field">
+              <label class="comment-label" for="maintMsgInput">Комментарий от разработчика</label>
+              <textarea
+                id="maintMsgInput"
+                class="reply-composer__textarea"
+                maxlength="300"
+                placeholder="Например: Обновляем сайт и улучшаем работу сервиса. Скоро всё снова откроется!"
+              ></textarea>
+            </div>
+            <div class="maint-panel__actions">
+              <button id="maintEnableBtn" class="maint-btn-enable" type="submit">Включить техработы</button>
+              <button id="maintDisableBtn" class="maint-btn-disable" type="button" hidden>Выключить и открыть сайт</button>
+              <button id="maintPreviewBtn" class="maint-btn-preview" type="button">Предпросмотр</button>
+            </div>
+            <span id="maintPanelStatus" class="comment-status" role="status" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <div id="moderatorsPanel" class="moderators-panel" hidden>
+          <div class="moderators-panel__head">
+            <span class="moderators-panel__title">Управление модераторами</span>
+            <span class="moderators-panel__hint">Модератор может только удалять нежелательные отзывы. Вход для модератора — 5 быстрых нажатий на «© DIDO VPN · 2026» в подвале сайта через указанный Google-аккаунт.</span>
+          </div>
+          <form id="modAddForm" class="moderators-add-form" novalidate>
+            <input
+              id="modEmailInput"
+              class="comment-input"
+              type="email"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Google-почта модератора (например, friend@gmail.com)"
+              required
+            />
+            <button id="modAddBtn" class="moderators-add-btn" type="submit">Добавить</button>
+          </form>
+          <span id="modPanelStatus" class="comment-status" role="status" aria-live="polite"></span>
+          <div id="moderatorsList" class="moderators-list">
+            <div class="moderators-empty">Модераторы пока не назначены</div>
+          </div>
+        </div>
+
         <form id="commentForm" class="comment-form" novalidate>
+          <div id="editModeBanner" class="edit-mode-banner" hidden>
+            <span class="edit-mode-banner__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Редактирование вашего отзыва</span>
+            </span>
+            <button id="editCancelBtn" class="edit-cancel-btn" type="button">Отмена</button>
+          </div>
           <div class="comment-form__top">
             <div class="comment-field">
               <label class="comment-label" for="commentAuthor">Ваше имя</label>
@@ -3570,7 +4870,7 @@
                 name="author"
                 maxlength="30"
                 autocomplete="nickname"
-                placeholder="Например, Мухаммад"
+                placeholder="Например, Алексей"
                 required
               />
             </div>
@@ -3945,7 +5245,7 @@
     <!-- Подвал -->
     <footer class="footer reveal">
       <button id="shareBtn" class="share-link" type="button">Поделиться ссылкой на скачивание</button>
-      <div class="footer-copy">
+      <div id="footerCopyTrigger" class="footer-copy">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <path d="m9 12 2 2 4-4"/>
@@ -3959,6 +5259,85 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
     <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
     <img id="lightboxImg" src="" alt="Скриншот DIDO VPN" />
+  </div>
+
+  <!-- Полноэкранная табличка «Ведутся технические работы» -->
+  <div id="maintenanceOverlay" class="maintenance-overlay" role="dialog" aria-modal="true" aria-labelledby="maintOverlayTitle" hidden>
+    <div class="maintenance-card">
+      <div id="maintPreviewBar" class="maintenance-preview-bar" hidden>
+        <span>Предпросмотр экрана техработ</span>
+        <button id="maintPreviewCloseBtn" class="maintenance-preview-close" type="button">Закрыть</button>
+      </div>
+
+      <div class="maintenance-art" aria-hidden="true">
+        <svg class="maintenance-art__shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9.5 12.2 11.3 14l3.6-3.8"/>
+        </svg>
+        <svg class="maintenance-art__gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <svg class="maintenance-art__wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+
+      <span class="maintenance-pill">
+        <span class="maintenance-pill__dot" aria-hidden="true"></span>
+        <span>Техническое обслуживание · DIDO VPN</span>
+      </span>
+
+      <h2 id="maintOverlayTitle" class="maintenance-title">Ведутся технические работы</h2>
+
+      <p id="maintOverlayMsg" class="maintenance-desc">
+        Мы обновляем сайт и улучшаем работу сервиса. Скоро всё снова будет доступно — спасибо за ожидание!
+      </p>
+
+      <div class="maintenance-eta-box">
+        <span class="maintenance-eta-box__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        <div class="maintenance-eta-box__body">
+          <span class="maintenance-eta-box__label">Ориентировочное время</span>
+          <span id="maintOverlayEta" class="maintenance-eta-box__value">Сайт скоро заработает</span>
+          <span id="maintOverlayCountdown" class="maintenance-countdown" hidden></span>
+        </div>
+      </div>
+
+      <div class="maintenance-actions">
+        <a
+          class="btn btn-primary"
+          href="https://t.me/razrabotchikdido"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span>Написать в Telegram</span>
+        </a>
+        <button id="maintRefreshBtn" class="btn btn-secondary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Проверить снова</span>
+        </button>
+      </div>
+
+      <div id="maintFooterTrigger" class="maintenance-footer-trigger">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>&copy; DIDO VPN &middot; 2026</span>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -4599,14 +5978,26 @@
     })();
   </script>
 
-  <!-- Firebase Realtime Database: живой Онлайн + реальные Просмотры + Отзывы -->
+  <!-- Firebase Realtime Database + Auth: живой Онлайн + Просмотры + Отзывы + скрытый вход автора -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
       getDatabase,
       ref,
+      get,
       set,
+      update,
       push,
+      remove,
       query,
       orderByChild,
       limitToLast,
@@ -4641,6 +6032,17 @@
       if (mod10 >= 2 && mod10 <= 4) return n + " отзыва";
       return n + " отзывов";
     }
+
+    function pluralizeReplies(n) {
+      const mod100 = n % 100;
+      const mod10 = n % 10;
+      if (mod100 >= 11 && mod100 <= 14) return n + " ответов";
+      if (mod10 === 1) return n + " ответ";
+      if (mod10 >= 2 && mod10 <= 4) return n + " ответа";
+      return n + " ответов";
+    }
+
+    const AUTHOR_AVATAR_URL = "screenshots/author.jpg";
 
     function formatCommentDate(ts) {
       if (typeof ts !== "number" || !Number.isFinite(ts) || ts <= 0) return "только что";
@@ -4741,7 +6143,45 @@
         }
       });
 
-      // 3. Отзывы и комментарии в реальном времени (XSS-безопасный рендер + антиспам)
+      // 3. Отзывы и комментарии в реальном времени (XSS-безопасный рендер + редактирование своих + роли автора и модератора)
+      const auth = getAuth(app);
+      const toastNode = document.getElementById("toast");
+      const footerCopyTrigger = document.getElementById("footerCopyTrigger");
+      const authorAdminBar = document.getElementById("authorAdminBar");
+      const authorRoleText = document.getElementById("authorRoleText");
+      const maintPanelToggleBtn = document.getElementById("maintPanelToggleBtn");
+      const modPanelToggleBtn = document.getElementById("modPanelToggleBtn");
+      const authorLogoutBtn = document.getElementById("authorLogoutBtn");
+      const authorMaintTopBanner = document.getElementById("authorMaintTopBanner");
+      const authorMaintTopText = document.getElementById("authorMaintTopText");
+      const authorMaintTopManageBtn = document.getElementById("authorMaintTopManageBtn");
+      const authorMaintTopOffBtn = document.getElementById("authorMaintTopOffBtn");
+      const maintenancePanel = document.getElementById("maintenancePanel");
+      const maintStatusPill = document.getElementById("maintStatusPill");
+      const maintSettingsForm = document.getElementById("maintSettingsForm");
+      const maintEtaInput = document.getElementById("maintEtaInput");
+      const maintMsgInput = document.getElementById("maintMsgInput");
+      const maintEnableBtn = document.getElementById("maintEnableBtn");
+      const maintDisableBtn = document.getElementById("maintDisableBtn");
+      const maintPreviewBtn = document.getElementById("maintPreviewBtn");
+      const maintPanelStatus = document.getElementById("maintPanelStatus");
+      const maintChips = document.querySelectorAll(".maint-chip");
+      const maintenanceOverlay = document.getElementById("maintenanceOverlay");
+      const maintPreviewBar = document.getElementById("maintPreviewBar");
+      const maintPreviewCloseBtn = document.getElementById("maintPreviewCloseBtn");
+      const maintOverlayMsg = document.getElementById("maintOverlayMsg");
+      const maintOverlayEta = document.getElementById("maintOverlayEta");
+      const maintOverlayCountdown = document.getElementById("maintOverlayCountdown");
+      const maintRefreshBtn = document.getElementById("maintRefreshBtn");
+      const maintFooterTrigger = document.getElementById("maintFooterTrigger");
+      const moderatorsPanel = document.getElementById("moderatorsPanel");
+      const modAddForm = document.getElementById("modAddForm");
+      const modEmailInput = document.getElementById("modEmailInput");
+      const modAddBtn = document.getElementById("modAddBtn");
+      const modPanelStatus = document.getElementById("modPanelStatus");
+      const moderatorsList = document.getElementById("moderatorsList");
+      const editModeBanner = document.getElementById("editModeBanner");
+      const editCancelBtn = document.getElementById("editCancelBtn");
       const commentForm = document.getElementById("commentForm");
       const commentAuthor = document.getElementById("commentAuthor");
       const commentText = document.getElementById("commentText");
@@ -4757,13 +6197,97 @@
       const starButtons = document.querySelectorAll(".star-btn");
 
       const COOLDOWN_MS = 60000;
+      const REPLY_COOLDOWN_MS = 15000;
       const STORAGE_NAME_KEY = "dido_comment_name";
       const STORAGE_LAST_TS_KEY = "dido_comment_last_ts";
+      const STORAGE_LAST_REPLY_TS_KEY = "dido_reply_last_ts";
+      const STORAGE_OWN_TOKENS_KEY = "dido_comment_tokens";
       let selectedRating = 5;
       let visibleLimit = 6;
       let allComments = [];
+      let allRepliesByComment = {};
+      let expandedThreads = new Set();
+      let activeReplyParentId = null;
+      let editingReplyTarget = null; // { parentId, replyId }
+      let replyDraftName = "";
+      let replyDraftText = "";
       let isSubmitting = false;
+      let isReplySubmitting = false;
+      let userRole = "none"; // "none" | "moderator" | "author"
+      let editingCommentId = null;
+      let moderatorsUnsub = null;
       let cooldownTimer = null;
+      let fbToastTimer = null;
+
+      function isAuthorSignedIn() {
+        return userRole === "author";
+      }
+
+      function isModeratorSignedIn() {
+        return userRole === "moderator";
+      }
+
+      function canModerateComments() {
+        return userRole === "author" || userRole === "moderator";
+      }
+
+      function generateRandomHex(length) {
+        const bytes = new Uint8Array(Math.ceil(length / 2));
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < bytes.length; i += 1) {
+            bytes[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, length);
+      }
+
+      function loadOwnCommentTokens() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_OWN_TOKENS_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+          return parsed;
+        } catch (_) {
+          return {};
+        }
+      }
+
+      let ownCommentTokens = loadOwnCommentTokens();
+
+      function saveOwnCommentTokens() {
+        try {
+          const keys = Object.keys(ownCommentTokens);
+          if (keys.length > 30) {
+            const trimmed = {};
+            keys.slice(-30).forEach((k) => {
+              trimmed[k] = ownCommentTokens[k];
+            });
+            ownCommentTokens = trimmed;
+          }
+          window.localStorage.setItem(STORAGE_OWN_TOKENS_KEY, JSON.stringify(ownCommentTokens));
+        } catch (_) {}
+      }
+
+      function emailToRtdbKey(email) {
+        if (typeof email !== "string") return "";
+        const clean = email.trim().toLowerCase();
+        if (clean.length < 5 || clean.length > 120) return "";
+        if (!/^[^\s@,#$\[\]\/]+@[^\s@,#$\[\]\/]+\.[^\s@,#$\[\]\/]+$/.test(clean)) return "";
+        return clean.replace(/\./g, ",");
+      }
+
+      function showFbToast(text) {
+        if (!toastNode) return;
+        toastNode.textContent = text;
+        toastNode.classList.add("show");
+        if (fbToastTimer) window.clearTimeout(fbToastTimer);
+        fbToastTimer = window.setTimeout(() => {
+          toastNode.classList.remove("show");
+        }, 2600);
+      }
 
       function setCommentStatus(message, type) {
         if (!commentStatus) return;
@@ -4771,6 +6295,14 @@
         commentStatus.classList.remove("is-error", "is-success");
         if (type === "error") commentStatus.classList.add("is-error");
         if (type === "success") commentStatus.classList.add("is-success");
+      }
+
+      function setModPanelStatus(message, type) {
+        if (!modPanelStatus) return;
+        modPanelStatus.textContent = message || "";
+        modPanelStatus.classList.remove("is-error", "is-success");
+        if (type === "error") modPanelStatus.classList.add("is-error");
+        if (type === "success") modPanelStatus.classList.add("is-success");
       }
 
       function updateStarsUI(rating) {
@@ -4792,12 +6324,23 @@
         });
       });
 
-      if (commentAuthor) {
+      function restoreDefaultAuthorName() {
+        if (!commentAuthor) return;
+        if (isAuthorSignedIn()) {
+          commentAuthor.value = "DiDoiSky";
+          return;
+        }
         try {
           const savedName = window.localStorage.getItem(STORAGE_NAME_KEY);
-          if (savedName) commentAuthor.value = savedName.slice(0, 30);
-        } catch (_) {}
+          commentAuthor.value = savedName && !savedName.toLowerCase().includes("didoisky")
+            ? savedName.slice(0, 30)
+            : "";
+        } catch (_) {
+          commentAuthor.value = "";
+        }
       }
+
+      restoreDefaultAuthorName();
 
       if (commentText && commentCharCount) {
         commentText.addEventListener("input", () => {
@@ -4815,9 +6358,25 @@
         }
       }
 
+      function getDefaultSubmitLabel() {
+        if (editingCommentId) return "Сохранить изменения";
+        return isAuthorSignedIn() ? "Ответить как автор" : "Отправить отзыв";
+      }
+
       function updateSubmitCooldownUI() {
         if (!commentSubmitBtn) return;
         const labelSpan = commentSubmitBtn.querySelector("span");
+        if (isAuthorSignedIn() || editingCommentId) {
+          if (cooldownTimer) {
+            window.clearInterval(cooldownTimer);
+            cooldownTimer = null;
+          }
+          if (!isSubmitting) {
+            commentSubmitBtn.disabled = false;
+            if (labelSpan) labelSpan.textContent = getDefaultSubmitLabel();
+          }
+          return;
+        }
         const rem = getRemainingCooldownSec();
         if (rem > 0) {
           commentSubmitBtn.disabled = true;
@@ -4825,12 +6384,12 @@
           if (!cooldownTimer) {
             cooldownTimer = window.setInterval(() => {
               const left = getRemainingCooldownSec();
-              if (left <= 0) {
+              if (left <= 0 || isAuthorSignedIn() || editingCommentId) {
                 window.clearInterval(cooldownTimer);
                 cooldownTimer = null;
                 if (!isSubmitting) {
                   commentSubmitBtn.disabled = false;
-                  if (labelSpan) labelSpan.textContent = "Отправить отзыв";
+                  if (labelSpan) labelSpan.textContent = getDefaultSubmitLabel();
                 }
               } else if (labelSpan) {
                 labelSpan.textContent = "Пауза " + left + " сек...";
@@ -4839,29 +6398,1154 @@
           }
         } else if (!isSubmitting) {
           commentSubmitBtn.disabled = false;
-          if (labelSpan) labelSpan.textContent = "Отправить отзыв";
+          if (labelSpan) labelSpan.textContent = getDefaultSubmitLabel();
         }
+      }
+
+      function startEditingComment(item) {
+        if (!item || !item.id) return;
+        editingCommentId = item.id;
+        if (editModeBanner) editModeBanner.hidden = false;
+        if (commentAuthor) commentAuthor.value = item.name;
+        if (commentText) {
+          commentText.value = item.text;
+          if (commentCharCount) commentCharCount.textContent = item.text.length + " / 500";
+        }
+        updateStarsUI(item.rating >= 1 && item.rating <= 5 ? item.rating : 5);
+        setCommentStatus("Исправьте текст или оценку и нажмите «Сохранить изменения».", "");
+        updateSubmitCooldownUI();
+        renderComments();
+        if (commentForm) {
+          commentForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        if (commentText) {
+          window.setTimeout(() => {
+            commentText.focus();
+            commentText.setSelectionRange(commentText.value.length, commentText.value.length);
+          }, 220);
+        }
+      }
+
+      function cancelEditingComment(keepStatus) {
+        editingCommentId = null;
+        if (editModeBanner) editModeBanner.hidden = true;
+        restoreDefaultAuthorName();
+        if (commentText) commentText.value = "";
+        if (commentCharCount) commentCharCount.textContent = "0 / 500";
+        updateStarsUI(5);
+        if (!keepStatus) setCommentStatus("", "");
+        updateSubmitCooldownUI();
+        renderComments();
+      }
+
+      if (editCancelBtn) {
+        editCancelBtn.addEventListener("click", () => {
+          cancelEditingComment(false);
+        });
       }
 
       updateSubmitCooldownUI();
 
+      // Управление списком модераторов (доступно только автору; на сервере защищено правилами Firebase)
+      function stopModeratorsListener() {
+        if (typeof moderatorsUnsub === "function") {
+          moderatorsUnsub();
+          moderatorsUnsub = null;
+        }
+      }
+
+      function renderModeratorsList(entries) {
+        if (!moderatorsList) return;
+        moderatorsList.textContent = "";
+        if (!entries || entries.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "moderators-empty";
+          empty.textContent = "Модераторы пока не назначены";
+          moderatorsList.appendChild(empty);
+          return;
+        }
+        entries.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "mod-row";
+
+          const emailSpan = document.createElement("span");
+          emailSpan.className = "mod-row__email";
+          emailSpan.textContent = entry.email;
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "mod-remove-btn";
+          removeBtn.textContent = "Снять права";
+          removeBtn.addEventListener("click", async () => {
+            if (!window.confirm("Снять права модератора с " + entry.email + "?")) return;
+            removeBtn.disabled = true;
+            try {
+              await remove(ref(db, "moderators/" + entry.key));
+              showFbToast("Права модератора сняты");
+            } catch (_) {
+              removeBtn.disabled = false;
+              showFbToast("Не удалось снять права модератора");
+            }
+          });
+
+          row.appendChild(emailSpan);
+          row.appendChild(removeBtn);
+          moderatorsList.appendChild(row);
+        });
+      }
+
+      function startModeratorsListener() {
+        stopModeratorsListener();
+        if (!isAuthorSignedIn()) return;
+        moderatorsUnsub = onValue(
+          ref(db, "moderators"),
+          (snap) => {
+            const list = [];
+            snap.forEach((child) => {
+              const val = child.val();
+              const email = val && typeof val.email === "string" ? val.email : child.key.replace(/,/g, ".");
+              list.push({ key: child.key, email: email });
+            });
+            list.sort((a, b) => a.email.localeCompare(b.email));
+            renderModeratorsList(list);
+          },
+          () => {
+            renderModeratorsList([]);
+          }
+        );
+      }
+
+      if (modPanelToggleBtn && moderatorsPanel) {
+        modPanelToggleBtn.addEventListener("click", () => {
+          if (!isAuthorSignedIn()) return;
+          moderatorsPanel.hidden = !moderatorsPanel.hidden;
+          if (!moderatorsPanel.hidden && maintenancePanel) {
+            maintenancePanel.hidden = true;
+          }
+          setModPanelStatus("", "");
+        });
+      }
+
+      if (modAddForm) {
+        modAddForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!isAuthorSignedIn()) return;
+          const rawEmail = modEmailInput ? modEmailInput.value.trim().toLowerCase() : "";
+          const modKey = emailToRtdbKey(rawEmail);
+          if (!modKey) {
+            setModPanelStatus("Введите корректный Google-email (например, user@gmail.com).", "error");
+            if (modEmailInput) modEmailInput.focus();
+            return;
+          }
+          if (modAddBtn) modAddBtn.disabled = true;
+          setModPanelStatus("", "");
+          try {
+            await set(ref(db, "moderators/" + modKey), {
+              email: rawEmail,
+              addedAt: serverTimestamp()
+            });
+            if (modEmailInput) modEmailInput.value = "";
+            setModPanelStatus("Модератор добавлен. Теперь он может войти и удалять отзывы.", "success");
+            showFbToast("Модератор добавлен");
+          } catch (_) {
+            setModPanelStatus("Не удалось добавить модератора. Проверьте правила Firebase.", "error");
+          } finally {
+            if (modAddBtn) modAddBtn.disabled = false;
+          }
+        });
+      }
+
+      // Режим «Ведутся технические работы» (управляет только автор; скрывает сайт от посетителей и модераторов)
+      const DEFAULT_MAINT_MSG = "Мы обновляем сайт и улучшаем работу сервиса. Скоро всё снова будет доступно — спасибо за ожидание!";
+      const DEFAULT_MAINT_ETA = "Сайт заработает в течение 1–2 часов";
+      let maintenanceState = {
+        enabled: false,
+        message: DEFAULT_MAINT_MSG,
+        etaText: DEFAULT_MAINT_ETA,
+        etaTimestamp: 0
+      };
+      let pendingMaintDurationMin = 0;
+      let isAuthorPreviewingMaintenance = false;
+      let maintCountdownTimer = null;
+
+      function setMaintPanelStatus(message, type) {
+        if (!maintPanelStatus) return;
+        maintPanelStatus.textContent = message || "";
+        maintPanelStatus.classList.remove("is-error", "is-success");
+        if (type === "error") maintPanelStatus.classList.add("is-error");
+        if (type === "success") maintPanelStatus.classList.add("is-success");
+      }
+
+      function formatCountdownRemaining(targetTs) {
+        const diffSec = Math.floor((targetTs - Date.now()) / 1000);
+        if (diffSec <= 0) return "";
+        const hours = Math.floor(diffSec / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        return hours > 0
+          ? pad(hours) + ":" + pad(mins) + ":" + pad(secs)
+          : pad(mins) + ":" + pad(secs);
+      }
+
+      function updateMaintCountdownUI(previewTargetTs) {
+        if (!maintOverlayCountdown) return;
+        const ts = typeof previewTargetTs === "number" ? previewTargetTs : maintenanceState.etaTimestamp;
+        if (!ts || ts <= 0) {
+          maintOverlayCountdown.hidden = true;
+          maintOverlayCountdown.textContent = "";
+          return;
+        }
+        const formatted = formatCountdownRemaining(ts);
+        if (formatted) {
+          maintOverlayCountdown.hidden = false;
+          maintOverlayCountdown.textContent = "Осталось примерно: " + formatted;
+        } else {
+          maintOverlayCountdown.hidden = false;
+          maintOverlayCountdown.textContent = "Завершаем финальные проверки — скоро откроемся!";
+        }
+      }
+
+      function syncMaintenanceUI() {
+        const isAuthor = isAuthorSignedIn();
+        const isEnabled = maintenanceState.enabled === true;
+
+        // Верхний баннер напоминания для автора, чтобы он видел, что сайт закрыт для остальных
+        if (authorMaintTopBanner) {
+          authorMaintTopBanner.hidden = !(isAuthor && isEnabled);
+        }
+        if (authorMaintTopText && isEnabled) {
+          const etaShort = maintenanceState.etaText ? " (" + maintenanceState.etaText + ")" : "";
+          authorMaintTopText.textContent = "Режим техработ ВКЛЮЧЁН — видят посетители и модераторы" + etaShort;
+        }
+
+        // Обновляем статус-бейдж и кнопки в панели автора
+        if (maintStatusPill) {
+          maintStatusPill.classList.toggle("is-active", isEnabled);
+          maintStatusPill.textContent = isEnabled ? "Включён" : "Выключен";
+        }
+        if (maintEnableBtn) {
+          maintEnableBtn.textContent = isEnabled ? "Обновить сообщение" : "Включить техработы";
+        }
+        if (maintDisableBtn) {
+          maintDisableBtn.hidden = !isEnabled;
+        }
+
+        // Показываем полноэкранную табличку всем, кроме автора (либо автору в режиме предпросмотра)
+        const shouldShowOverlay = (isEnabled && !isAuthor) || (isAuthor && isAuthorPreviewingMaintenance);
+
+        if (maintPreviewBar) {
+          maintPreviewBar.hidden = !(isAuthor && isAuthorPreviewingMaintenance);
+        }
+
+        let displayMsg = maintenanceState.message || DEFAULT_MAINT_MSG;
+        let displayEta = maintenanceState.etaText || DEFAULT_MAINT_ETA;
+        let displayTs = maintenanceState.etaTimestamp || 0;
+
+        if (isAuthor && isAuthorPreviewingMaintenance) {
+          const draftMsg = maintMsgInput ? maintMsgInput.value.trim() : "";
+          const draftEta = maintEtaInput ? maintEtaInput.value.trim() : "";
+          displayMsg = draftMsg || displayMsg;
+          displayEta = draftEta || displayEta;
+          if (pendingMaintDurationMin > 0) {
+            displayTs = Date.now() + pendingMaintDurationMin * 60000;
+          } else if (pendingMaintDurationMin === -1) {
+            displayTs = 0;
+          }
+        }
+
+        if (maintOverlayMsg) maintOverlayMsg.textContent = displayMsg;
+        if (maintOverlayEta) maintOverlayEta.textContent = displayEta;
+
+        if (maintenanceOverlay) {
+          maintenanceOverlay.hidden = !shouldShowOverlay;
+        }
+        document.body.classList.toggle("maintenance-open", shouldShowOverlay);
+
+        if (maintCountdownTimer) {
+          window.clearInterval(maintCountdownTimer);
+          maintCountdownTimer = null;
+        }
+
+        if (shouldShowOverlay && displayTs > 0) {
+          updateMaintCountdownUI(displayTs);
+          maintCountdownTimer = window.setInterval(() => {
+            updateMaintCountdownUI(displayTs);
+          }, 1000);
+        } else {
+          updateMaintCountdownUI(0);
+        }
+      }
+
+      async function disableMaintenanceMode() {
+        if (!isAuthorSignedIn()) return;
+        try {
+          await set(ref(db, "siteConfig/maintenance"), {
+            enabled: false,
+            message: (maintMsgInput && maintMsgInput.value.trim()) || maintenanceState.message || DEFAULT_MAINT_MSG,
+            etaText: (maintEtaInput && maintEtaInput.value.trim()) || maintenanceState.etaText || DEFAULT_MAINT_ETA,
+            etaTimestamp: 0,
+            updatedAt: serverTimestamp()
+          });
+          pendingMaintDurationMin = 0;
+          isAuthorPreviewingMaintenance = false;
+          setMaintPanelStatus("Техработы выключены — сайт снова открыт для всех.", "success");
+          showFbToast("Сайт открыт для всех пользователей");
+        } catch (_) {
+          setMaintPanelStatus("Не удалось выключить техработы. Проверьте правила Firebase.", "error");
+        }
+      }
+
+      if (maintPanelToggleBtn && maintenancePanel) {
+        maintPanelToggleBtn.addEventListener("click", () => {
+          if (!isAuthorSignedIn()) return;
+          maintenancePanel.hidden = !maintenancePanel.hidden;
+          if (!maintenancePanel.hidden && moderatorsPanel) {
+            moderatorsPanel.hidden = true;
+          }
+          setMaintPanelStatus("", "");
+        });
+      }
+
+      if (authorMaintTopManageBtn) {
+        authorMaintTopManageBtn.addEventListener("click", () => {
+          if (!isAuthorSignedIn()) return;
+          if (maintenancePanel) maintenancePanel.hidden = false;
+          if (moderatorsPanel) moderatorsPanel.hidden = true;
+          const commentsEl = document.getElementById("comments");
+          if (commentsEl) commentsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      if (authorMaintTopOffBtn) {
+        authorMaintTopOffBtn.addEventListener("click", () => {
+          disableMaintenanceMode();
+        });
+      }
+
+      maintChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const mins = Number(chip.getAttribute("data-maint-min") || "0");
+          const presetEta = chip.getAttribute("data-maint-eta") || "";
+          pendingMaintDurationMin = mins > 0 ? mins : -1;
+          maintChips.forEach((c) => c.classList.toggle("is-selected", c === chip));
+          if (presetEta && maintEtaInput) {
+            maintEtaInput.value = presetEta;
+          }
+          if (mins === 0) {
+            setMaintPanelStatus("Обратный таймер отключён — покажется только ваш текст.", "");
+          } else {
+            setMaintPanelStatus("Выбран таймер на " + mins + " мин. Нажмите «Включить техработы».", "");
+          }
+        });
+      });
+
+      if (maintSettingsForm) {
+        maintSettingsForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!isAuthorSignedIn()) return;
+          const etaText = (maintEtaInput ? maintEtaInput.value.trim() : "") || DEFAULT_MAINT_ETA;
+          const msgText = (maintMsgInput ? maintMsgInput.value.trim() : "") || DEFAULT_MAINT_MSG;
+          let etaTimestamp = 0;
+          if (pendingMaintDurationMin > 0) {
+            etaTimestamp = Date.now() + pendingMaintDurationMin * 60000;
+          } else if (pendingMaintDurationMin === 0 && maintenanceState.enabled && maintenanceState.etaTimestamp > Date.now()) {
+            etaTimestamp = maintenanceState.etaTimestamp;
+          }
+
+          if (maintEnableBtn) maintEnableBtn.disabled = true;
+          setMaintPanelStatus("", "");
+          try {
+            await set(ref(db, "siteConfig/maintenance"), {
+              enabled: true,
+              message: msgText.slice(0, 300),
+              etaText: etaText.slice(0, 140),
+              etaTimestamp: etaTimestamp,
+              updatedAt: serverTimestamp()
+            });
+            pendingMaintDurationMin = 0;
+            maintChips.forEach((c) => c.classList.remove("is-selected"));
+            setMaintPanelStatus("Режим техработ активен. Посетители и модераторы видят заглушку.", "success");
+            showFbToast("Режим техработ включён");
+          } catch (_) {
+            setMaintPanelStatus("Не удалось сохранить настройки. Обновите правила Firebase (siteConfig).", "error");
+          } finally {
+            if (maintEnableBtn) maintEnableBtn.disabled = false;
+          }
+        });
+      }
+
+      if (maintDisableBtn) {
+        maintDisableBtn.addEventListener("click", () => {
+          disableMaintenanceMode();
+        });
+      }
+
+      if (maintPreviewBtn) {
+        maintPreviewBtn.addEventListener("click", () => {
+          if (!isAuthorSignedIn()) return;
+          isAuthorPreviewingMaintenance = true;
+          syncMaintenanceUI();
+        });
+      }
+
+      if (maintPreviewCloseBtn) {
+        maintPreviewCloseBtn.addEventListener("click", () => {
+          isAuthorPreviewingMaintenance = false;
+          syncMaintenanceUI();
+        });
+      }
+
+      if (maintRefreshBtn) {
+        maintRefreshBtn.addEventListener("click", async () => {
+          maintRefreshBtn.disabled = true;
+          try {
+            const snap = await get(ref(db, "siteConfig/maintenance"));
+            const val = snap.val();
+            if (val && val.enabled === true) {
+              showFbToast("Технические работы ещё продолжаются");
+            } else {
+              maintenanceState.enabled = false;
+              syncMaintenanceUI();
+              showFbToast("Сайт снова работает!");
+            }
+          } catch (_) {
+            showFbToast("Проверьте подключение к интернету");
+          } finally {
+            window.setTimeout(() => {
+              maintRefreshBtn.disabled = false;
+            }, 900);
+          }
+        });
+      }
+
+      onValue(
+        ref(db, "siteConfig/maintenance"),
+        (snap) => {
+          const val = snap.val();
+          const enabled = Boolean(val && val.enabled === true);
+          maintenanceState = {
+            enabled: enabled,
+            message: val && typeof val.message === "string" && val.message.trim()
+              ? val.message.trim().slice(0, 300)
+              : DEFAULT_MAINT_MSG,
+            etaText: val && typeof val.etaText === "string" && val.etaText.trim()
+              ? val.etaText.trim().slice(0, 140)
+              : DEFAULT_MAINT_ETA,
+            etaTimestamp: val && typeof val.etaTimestamp === "number" && val.etaTimestamp > 0
+              ? val.etaTimestamp
+              : 0
+          };
+
+          if (maintEtaInput && document.activeElement !== maintEtaInput) {
+            maintEtaInput.value = maintenanceState.etaText;
+          }
+          if (maintMsgInput && document.activeElement !== maintMsgInput) {
+            maintMsgInput.value = maintenanceState.message;
+          }
+
+          // Если включены техработы, а модератор был залогинен — мгновенно завершаем сеанс модератора
+          if (enabled && isModeratorSignedIn()) {
+            signOut(auth).catch(() => {});
+            applyRoleUiState("none");
+            showFbToast("Включены технические работы — вход доступен только автору");
+            return;
+          }
+
+          syncMaintenanceUI();
+        },
+        () => {}
+      );
+
+      // Скрытый вход автора и модераторов через Google (5 быстрых нажатий на «© DIDO VPN · 2026» в подвале)
+      // Почты нигде не хранятся в HTML — права проверяются исключительно на сервере Firebase Rules.
+      let authCheckSeq = 0;
+
+      function applyRoleUiState(newRole) {
+        userRole = newRole;
+        const isAuthor = newRole === "author";
+        const isMod = newRole === "moderator";
+
+        if (authorAdminBar) {
+          authorAdminBar.hidden = !(isAuthor || isMod);
+          authorAdminBar.classList.toggle("author-admin-bar--moderator", isMod);
+        }
+        if (authorRoleText) {
+          authorRoleText.textContent = "";
+          if (isAuthor) {
+            const miniPhoto = document.createElement("span");
+            miniPhoto.className = "author-bar-avatar";
+            const img = document.createElement("img");
+            img.src = AUTHOR_AVATAR_URL;
+            img.alt = "DiDoiSky";
+            img.decoding = "async";
+            img.addEventListener("error", () => {
+              miniPhoto.remove();
+            });
+            miniPhoto.appendChild(img);
+            authorRoleText.appendChild(miniPhoto);
+            authorRoleText.append(" Режим автора · ");
+            const strong = document.createElement("strong");
+            strong.textContent = "DiDoiSky";
+            authorRoleText.appendChild(strong);
+          } else if (isMod) {
+            authorRoleText.append("Режим модератора · ");
+            const strong = document.createElement("strong");
+            strong.textContent = "удаление отзывов";
+            authorRoleText.appendChild(strong);
+          }
+        }
+        if (maintPanelToggleBtn) {
+          maintPanelToggleBtn.hidden = !isAuthor;
+        }
+        if (maintenancePanel && !isAuthor) {
+          maintenancePanel.hidden = true;
+        }
+        if (!isAuthor) {
+          isAuthorPreviewingMaintenance = false;
+        }
+        if (modPanelToggleBtn) {
+          modPanelToggleBtn.hidden = !isAuthor;
+        }
+        if (moderatorsPanel && !isAuthor) {
+          moderatorsPanel.hidden = true;
+        }
+        if (isAuthor) {
+          startModeratorsListener();
+        } else {
+          stopModeratorsListener();
+        }
+
+        if (!editingCommentId) {
+          restoreDefaultAuthorName();
+        }
+        updateSubmitCooldownUI();
+        syncMaintenanceUI();
+        renderComments();
+      }
+
+      getRedirectResult(auth).catch(() => {});
+
+      onAuthStateChanged(auth, async (user) => {
+        const seq = ++authCheckSeq;
+        if (!user) {
+          applyRoleUiState("none");
+          return;
+        }
+
+        // 1) Проверяем, является ли пользователь автором (ветка authorAccess) — автор заходит даже при техработах
+        try {
+          await get(ref(db, "authorAccess"));
+          if (seq !== authCheckSeq) return;
+          const prevRole = userRole;
+          applyRoleUiState("author");
+          if (prevRole !== "author") {
+            showFbToast("Режим автора включён (DiDoiSky)");
+          }
+          return;
+        } catch (err) {
+          if (seq !== authCheckSeq) return;
+          const errStr = String((err && (err.code || err.message)) || "").toLowerCase();
+          if (!errStr.includes("permission_denied") && !errStr.includes("permission denied")) {
+            applyRoleUiState("none");
+            showFbToast("Не удалось проверить права — проверьте сеть");
+            return;
+          }
+        }
+
+        // 2) Если не автор — во время техработ модераторам вход тоже закрыт
+        if (maintenanceState.enabled) {
+          signOut(auth).catch(() => {});
+          applyRoleUiState("none");
+          showFbToast("Сейчас идут технические работы — вход доступен только автору");
+          return;
+        }
+
+        // 3) Проверяем, назначен ли этот аккаунт модератором
+        const modKey = emailToRtdbKey(user.email || "");
+        if (modKey) {
+          try {
+            const modSnap = await get(ref(db, "moderators/" + modKey));
+            if (seq !== authCheckSeq) return;
+            if (modSnap.exists()) {
+              const prevRole = userRole;
+              applyRoleUiState("moderator");
+              if (prevRole !== "moderator") {
+                showFbToast("Режим модератора включён");
+              }
+              return;
+            }
+          } catch (_) {
+            if (seq !== authCheckSeq) return;
+          }
+        }
+
+        signOut(auth).catch(() => {});
+        applyRoleUiState("none");
+        showFbToast("У этого Google-аккаунта нет прав автора или модератора");
+      });
+
+      if (authorLogoutBtn) {
+        authorLogoutBtn.addEventListener("click", () => {
+          const wasMod = isModeratorSignedIn();
+          signOut(auth)
+            .then(() => {
+              showFbToast(wasMod ? "Вы вышли из режима модератора" : "Вы вышли из режима автора");
+            })
+            .catch(() => {});
+        });
+      }
+
+      async function triggerHiddenGoogleSignIn() {
+        if (canModerateComments()) {
+          const commentsEl = document.getElementById("comments");
+          if (commentsEl) commentsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          showFbToast(isAuthorSignedIn() ? "Режим автора уже активен" : "Режим модератора уже активен");
+          return;
+        }
+
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          const code = err && err.code ? String(err.code) : "";
+          if (
+            code === "auth/popup-blocked" ||
+            code === "auth/operation-not-supported-in-this-environment"
+          ) {
+            signInWithRedirect(auth, provider).catch(() => {
+              showFbToast("Не удалось открыть вход Google");
+            });
+          } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+            showFbToast("Ошибка входа Google: проверьте настройки Auth в Firebase");
+          }
+        }
+      }
+
+      function attachFiveTapLogin(triggerEl) {
+        if (!triggerEl) return;
+        let tapCount = 0;
+        let tapResetTimer = null;
+
+        triggerEl.addEventListener("click", () => {
+          tapCount += 1;
+          if (tapResetTimer) window.clearTimeout(tapResetTimer);
+          tapResetTimer = window.setTimeout(() => {
+            tapCount = 0;
+          }, 2500);
+
+          if (tapCount < 5) return;
+          tapCount = 0;
+          triggerHiddenGoogleSignIn();
+        });
+      }
+
+      attachFiveTapLogin(footerCopyTrigger);
+      attachFiveTapLogin(maintFooterTrigger);
+
+      function createCommentAvatar(name, isAuthor, isSmall) {
+        if (isAuthor) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "comment-avatar comment-avatar--photo" + (isSmall ? " comment-avatar--sm" : "");
+          btn.style.background = "linear-gradient(135deg, #2563eb, #10b981)";
+          btn.setAttribute("aria-label", "Фотография автора " + name);
+          btn.setAttribute("title", name + " · Автор");
+
+          const img = document.createElement("img");
+          img.className = "comment-avatar__img";
+          img.src = AUTHOR_AVATAR_URL;
+          img.alt = name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("error", () => {
+            btn.classList.remove("comment-avatar--photo");
+            btn.textContent = getInitials(name);
+          });
+          btn.appendChild(img);
+
+          btn.addEventListener("click", () => {
+            const mainAuthorBtn = document.getElementById("authorAvatarBtn");
+            if (mainAuthorBtn && !mainAuthorBtn.classList.contains("is-fallback")) {
+              mainAuthorBtn.click();
+            }
+          });
+          return btn;
+        }
+
+        const avatar = document.createElement("div");
+        avatar.className = "comment-avatar" + (isSmall ? " comment-avatar--sm" : "");
+        avatar.style.background = pickAvatarGradient(name);
+        avatar.textContent = getInitials(name);
+        avatar.setAttribute("aria-hidden", "true");
+        return avatar;
+      }
+
+      function getSavedVisitorName() {
+        try {
+          const savedName = window.localStorage.getItem(STORAGE_NAME_KEY);
+          if (savedName && !savedName.toLowerCase().includes("didoisky")) {
+            return savedName.slice(0, 30);
+          }
+        } catch (_) {}
+        return "";
+      }
+
+      function getRemainingReplyCooldownSec() {
+        try {
+          const lastTs = Number(window.localStorage.getItem(STORAGE_LAST_REPLY_TS_KEY) || "0");
+          const diff = REPLY_COOLDOWN_MS - (Date.now() - lastTs);
+          return diff > 0 ? Math.ceil(diff / 1000) : 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      function openReplyComposer(parentId, mentionName) {
+        if (!parentId) return;
+        editingReplyTarget = null;
+        activeReplyParentId = parentId;
+        expandedThreads.add(parentId);
+        if (!isAuthorSignedIn()) {
+          replyDraftName = replyDraftName || getSavedVisitorName();
+        }
+        const prefix = mentionName ? mentionName + ", " : "";
+        if (prefix && !replyDraftText.startsWith(prefix)) {
+          replyDraftText = prefix;
+        } else if (!mentionName) {
+          replyDraftText = "";
+        }
+        renderComments(true);
+      }
+
+      function startEditingReply(parentId, replyItem) {
+        if (!parentId || !replyItem || !replyItem.id) return;
+        activeReplyParentId = parentId;
+        editingReplyTarget = { parentId: parentId, replyId: replyItem.id };
+        expandedThreads.add(parentId);
+        replyDraftName = replyItem.name;
+        replyDraftText = replyItem.text;
+        renderComments(true);
+      }
+
+      function closeReplyComposer() {
+        activeReplyParentId = null;
+        editingReplyTarget = null;
+        replyDraftText = "";
+        renderComments();
+      }
+
+      function buildReplyElement(parentId, reply) {
+        const isOwnReply = Boolean(reply.id && ownCommentTokens[reply.id]);
+        const canEditReply = Boolean(reply.id && (isOwnReply || (isAuthorSignedIn() && reply.isAuthor)));
+        const canDeleteReply = Boolean(reply.id && (canModerateComments() || isOwnReply));
+        const isBeingEdited = Boolean(
+          editingReplyTarget &&
+          editingReplyTarget.parentId === parentId &&
+          editingReplyTarget.replyId === reply.id
+        );
+
+        const el = document.createElement("div");
+        el.className =
+          "reply-item" +
+          (reply.isAuthor ? " reply-item--author" : "") +
+          (isBeingEdited ? " reply-item--editing" : "");
+
+        const head = document.createElement("div");
+        head.className = "reply-item__head";
+
+        const userWrap = document.createElement("div");
+        userWrap.className = "comment-item__user";
+        userWrap.appendChild(createCommentAvatar(reply.name, reply.isAuthor, true));
+
+        const meta = document.createElement("div");
+        meta.className = "comment-item__meta";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "comment-item__name-row";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "comment-item__name";
+        nameEl.textContent = reply.name;
+        nameRow.appendChild(nameEl);
+
+        if (reply.isAuthor) {
+          const badge = document.createElement("span");
+          badge.className = "comment-author-badge";
+          badge.textContent = "Автор";
+          nameRow.appendChild(badge);
+        }
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "comment-item__date";
+        dateEl.textContent = formatCommentDate(reply.createdAt);
+        if (reply.editedAt > 0) {
+          const editedSpan = document.createElement("span");
+          editedSpan.className = "comment-item__edited";
+          editedSpan.textContent = " · изм.";
+          dateEl.appendChild(editedSpan);
+        }
+
+        meta.appendChild(nameRow);
+        meta.appendChild(dateEl);
+        userWrap.appendChild(meta);
+        head.appendChild(userWrap);
+
+        if (canEditReply || canDeleteReply) {
+          const actions = document.createElement("div");
+          actions.className = "reply-item__actions";
+
+          if (canEditReply) {
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "comment-edit-btn";
+            editBtn.setAttribute("aria-label", "Изменить ответ");
+            editBtn.setAttribute("title", "Изменить ответ");
+            editBtn.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M12 20h9"/>' +
+              '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
+              "</svg>";
+            editBtn.addEventListener("click", () => {
+              startEditingReply(parentId, reply);
+            });
+            actions.appendChild(editBtn);
+          }
+
+          if (canDeleteReply) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "comment-delete-btn";
+            const delTitle = canModerateComments() ? "Удалить ответ" : "Удалить свой ответ";
+            delBtn.setAttribute("aria-label", delTitle);
+            delBtn.setAttribute("title", delTitle);
+            delBtn.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<polyline points="3 6 5 6 21 6"/>' +
+              '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+              '<path d="M10 11v6M14 11v6"/>' +
+              '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+              "</svg>";
+            delBtn.addEventListener("click", async () => {
+              const confirmMsg = canModerateComments()
+                ? "Удалить ответ от «" + reply.name + "»?"
+                : "Удалить ваш ответ?";
+              if (!window.confirm(confirmMsg)) return;
+              delBtn.disabled = true;
+              try {
+                if (canModerateComments()) {
+                  await remove(ref(db, "commentReplies/" + parentId + "/" + reply.id));
+                } else {
+                  const ownToken = ownCommentTokens[reply.id];
+                  const updates = {};
+                  updates["commentReplies/" + parentId + "/" + reply.id] = null;
+                  updates["commentKeys/" + reply.id] = {
+                    token: ownToken,
+                    nonce: generateRandomHex(16)
+                  };
+                  await update(ref(db), updates);
+                  delete ownCommentTokens[reply.id];
+                  saveOwnCommentTokens();
+                  try {
+                    window.localStorage.removeItem(STORAGE_LAST_REPLY_TS_KEY);
+                  } catch (_) {}
+                }
+                if (editingReplyTarget && editingReplyTarget.replyId === reply.id) {
+                  closeReplyComposer();
+                }
+                showFbToast("Ответ удалён");
+              } catch (_) {
+                delBtn.disabled = false;
+                showFbToast("Не удалось удалить ответ");
+              }
+            });
+            actions.appendChild(delBtn);
+          }
+
+          head.appendChild(actions);
+        }
+
+        const textEl = document.createElement("p");
+        textEl.className = "reply-item__text";
+        textEl.textContent = reply.text;
+
+        const footer = document.createElement("div");
+        footer.className = "reply-item__footer";
+
+        const replyBtn = document.createElement("button");
+        replyBtn.type = "button";
+        replyBtn.className = "comment-reply-trigger";
+        replyBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="9 17 4 12 9 7"/>' +
+          '<path d="M20 18v-2a4 4 0 0 0-4-4H4"/>' +
+          "</svg>" +
+          "<span>Ответить</span>";
+        replyBtn.addEventListener("click", () => {
+          openReplyComposer(parentId, reply.name);
+        });
+        footer.appendChild(replyBtn);
+
+        el.appendChild(head);
+        el.appendChild(textEl);
+        el.appendChild(footer);
+        return el;
+      }
+
+      function buildReplyComposer(parentItem) {
+        const isEditingReply = Boolean(
+          editingReplyTarget && editingReplyTarget.parentId === parentItem.id
+        );
+
+        const form = document.createElement("form");
+        form.className = "reply-composer";
+        form.noValidate = true;
+
+        let nameInput = null;
+        if (isAuthorSignedIn()) {
+          const chip = document.createElement("div");
+          chip.className = "reply-composer__author-chip";
+          chip.appendChild(createCommentAvatar("DiDoiSky", true, true));
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = "DiDoiSky";
+          chip.appendChild(nameSpan);
+
+          const badge = document.createElement("span");
+          badge.className = "comment-author-badge";
+          badge.textContent = "Автор";
+          chip.appendChild(badge);
+          form.appendChild(chip);
+        } else {
+          nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "reply-composer__input";
+          nameInput.maxLength = 30;
+          nameInput.placeholder = "Ваше имя";
+          nameInput.value = replyDraftName || getSavedVisitorName();
+          nameInput.addEventListener("input", () => {
+            replyDraftName = nameInput.value;
+          });
+          form.appendChild(nameInput);
+        }
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "reply-composer__textarea";
+        textarea.maxLength = 500;
+        textarea.placeholder = isEditingReply
+          ? "Исправьте текст ответа..."
+          : "Напишите ответ для " + parentItem.name + "...";
+        textarea.value = replyDraftText;
+        textarea.setAttribute("data-reply-composer-textarea", parentItem.id);
+
+        const footer = document.createElement("div");
+        footer.className = "reply-composer__footer";
+
+        const metaWrap = document.createElement("div");
+        metaWrap.className = "reply-composer__meta";
+
+        const counter = document.createElement("span");
+        counter.textContent = textarea.value.length + " / 500";
+
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "comment-status";
+        statusSpan.setAttribute("role", "status");
+
+        metaWrap.appendChild(counter);
+        metaWrap.appendChild(statusSpan);
+
+        textarea.addEventListener("input", () => {
+          replyDraftText = textarea.value;
+          counter.textContent = textarea.value.length + " / 500";
+        });
+
+        const btns = document.createElement("div");
+        btns.className = "reply-composer__btns";
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "reply-cancel-btn";
+        cancelBtn.textContent = "Отмена";
+        cancelBtn.addEventListener("click", () => {
+          closeReplyComposer();
+        });
+
+        const sendBtn = document.createElement("button");
+        sendBtn.type = "submit";
+        sendBtn.className = "reply-send-btn";
+        sendBtn.textContent = isEditingReply ? "Сохранить" : "Ответить";
+
+        btns.appendChild(cancelBtn);
+        btns.appendChild(sendBtn);
+        footer.appendChild(metaWrap);
+        footer.appendChild(btns);
+
+        form.appendChild(textarea);
+        form.appendChild(footer);
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (isReplySubmitting) return;
+
+          const setInlineErr = (msg) => {
+            statusSpan.textContent = msg;
+            statusSpan.classList.add("is-error");
+          };
+
+          const cleanName = isAuthorSignedIn()
+            ? "DiDoiSky"
+            : (nameInput ? nameInput.value.trim().replace(/\s+/g, " ") : "");
+          const cleanText = textarea.value.trim().replace(/\n{3,}/g, "\n\n");
+
+          if (cleanName.length < 2 || cleanName.length > 30) {
+            setInlineErr("Имя от 2 до 30 символов");
+            if (nameInput) nameInput.focus();
+            return;
+          }
+
+          if (!isAuthorSignedIn()) {
+            const lowerName = cleanName.toLowerCase();
+            const reservedNames = ["didoisky", "dido vpn", "didovpn", "разработчик", "админ", "admin"];
+            if (reservedNames.some((w) => lowerName.includes(w))) {
+              setInlineErr("Имя зарезервировано за автором");
+              if (nameInput) nameInput.focus();
+              return;
+            }
+            if (!isEditingReply) {
+              const rem = getRemainingReplyCooldownSec();
+              if (rem > 0) {
+                setInlineErr("Подождите " + rem + " сек.");
+                return;
+              }
+            }
+          }
+
+          if (cleanText.length < 2 || cleanText.length > 500) {
+            setInlineErr("Ответ от 2 до 500 символов");
+            textarea.focus();
+            return;
+          }
+
+          isReplySubmitting = true;
+          sendBtn.disabled = true;
+          sendBtn.textContent = isEditingReply ? "Сохранение..." : "Отправка...";
+          statusSpan.textContent = "";
+          statusSpan.classList.remove("is-error");
+
+          try {
+            if (isEditingReply) {
+              const threadReplies = allRepliesByComment[parentItem.id] || [];
+              const targetReply = threadReplies.find((r) => r.id === editingReplyTarget.replyId);
+              if (!targetReply) {
+                closeReplyComposer();
+                showFbToast("Ответ больше не существует");
+                return;
+              }
+
+              const editedReplyPayload = {
+                name: cleanName,
+                text: cleanText,
+                createdAt: targetReply.createdAt,
+                editedAt: serverTimestamp()
+              };
+              if (isAuthorSignedIn() && targetReply.isAuthor) {
+                editedReplyPayload.isAuthor = true;
+              }
+
+              if (isAuthorSignedIn()) {
+                await set(ref(db, "commentReplies/" + parentItem.id + "/" + targetReply.id), editedReplyPayload);
+              } else {
+                const ownToken = ownCommentTokens[targetReply.id];
+                if (!ownToken) {
+                  closeReplyComposer();
+                  showFbToast("Нет прав для редактирования этого ответа");
+                  return;
+                }
+                const updates = {};
+                updates["commentReplies/" + parentItem.id + "/" + targetReply.id] = editedReplyPayload;
+                updates["commentKeys/" + targetReply.id] = {
+                  token: ownToken,
+                  nonce: generateRandomHex(16)
+                };
+                await update(ref(db), updates);
+                try {
+                  window.localStorage.setItem(STORAGE_NAME_KEY, cleanName);
+                } catch (_) {}
+              }
+
+              expandedThreads.add(parentItem.id);
+              closeReplyComposer();
+              showFbToast("Ответ обновлён");
+            } else {
+              const repliesParentRef = ref(db, "commentReplies/" + parentItem.id);
+              const newReplyRef = push(repliesParentRef);
+              const newReplyId = newReplyRef.key;
+
+              const replyPayload = {
+                name: cleanName,
+                text: cleanText,
+                createdAt: serverTimestamp()
+              };
+
+              if (isAuthorSignedIn()) {
+                replyPayload.isAuthor = true;
+                await set(newReplyRef, replyPayload);
+              } else {
+                const token = generateRandomHex(32);
+                const nonce = generateRandomHex(16);
+                const updates = {};
+                updates["commentReplies/" + parentItem.id + "/" + newReplyId] = replyPayload;
+                updates["commentKeys/" + newReplyId] = {
+                  token: token,
+                  nonce: nonce
+                };
+                await update(ref(db), updates);
+                ownCommentTokens[newReplyId] = token;
+                saveOwnCommentTokens();
+                try {
+                  window.localStorage.setItem(STORAGE_NAME_KEY, cleanName);
+                  window.localStorage.setItem(STORAGE_LAST_REPLY_TS_KEY, String(Date.now()));
+                } catch (_) {}
+              }
+
+              expandedThreads.add(parentItem.id);
+              closeReplyComposer();
+              showFbToast(isAuthorSignedIn() ? "Ответ автора опубликован" : "Ответ опубликован");
+            }
+          } catch (err) {
+            const isDenied = err && String(err.code || err.message || "").toLowerCase().includes("permission");
+            setInlineErr(isDenied ? "Отклонено правилами Firebase" : "Ошибка сети — попробуйте снова");
+            sendBtn.disabled = false;
+            sendBtn.textContent = isEditingReply ? "Сохранить" : "Ответить";
+          } finally {
+            isReplySubmitting = false;
+          }
+        });
+
+        return form;
+      }
+
       function buildCommentElement(item) {
+        const isOwnComment = Boolean(item.id && ownCommentTokens[item.id]);
+        const canEditThis = Boolean(item.id && (isOwnComment || (isAuthorSignedIn() && item.isAuthor)));
+        const canDeleteThis = Boolean(item.id && (canModerateComments() || isOwnComment));
+        const replies = (item.id && allRepliesByComment[item.id]) ? allRepliesByComment[item.id] : [];
+        const isExpanded = Boolean(item.id && expandedThreads.has(item.id));
+        const isReplyingHere = Boolean(item.id && activeReplyParentId === item.id);
+
         const card = document.createElement("article");
-        card.className = "comment-item" + (item.isAuthor ? " comment-item--author" : "");
+        card.className =
+          "comment-item" +
+          (item.isAuthor ? " comment-item--author" : "") +
+          (editingCommentId && editingCommentId === item.id ? " comment-item--editing" : "");
 
         const head = document.createElement("div");
         head.className = "comment-item__head";
 
         const userWrap = document.createElement("div");
         userWrap.className = "comment-item__user";
-
-        const avatar = document.createElement("div");
-        avatar.className = "comment-avatar";
-        avatar.style.background = item.isAuthor
-          ? "linear-gradient(135deg, #2563eb, #10b981)"
-          : pickAvatarGradient(item.name);
-        avatar.textContent = getInitials(item.name);
-        avatar.setAttribute("aria-hidden", "true");
+        userWrap.appendChild(createCommentAvatar(item.name, item.isAuthor, false));
 
         const meta = document.createElement("div");
         meta.className = "comment-item__meta";
@@ -4884,12 +7568,20 @@
         const dateEl = document.createElement("span");
         dateEl.className = "comment-item__date";
         dateEl.textContent = formatCommentDate(item.createdAt);
+        if (item.editedAt > 0) {
+          const editedSpan = document.createElement("span");
+          editedSpan.className = "comment-item__edited";
+          editedSpan.textContent = " · изм.";
+          dateEl.appendChild(editedSpan);
+        }
 
         meta.appendChild(nameRow);
         meta.appendChild(dateEl);
-        userWrap.appendChild(avatar);
         userWrap.appendChild(meta);
         head.appendChild(userWrap);
+
+        const rightWrap = document.createElement("div");
+        rightWrap.className = "comment-item__right";
 
         if (item.rating >= 1 && item.rating <= 5) {
           const starsEl = document.createElement("div");
@@ -4906,20 +7598,170 @@
             dim.textContent = "★".repeat(5 - item.rating);
             starsEl.appendChild(dim);
           }
-          head.appendChild(starsEl);
+          rightWrap.appendChild(starsEl);
+        }
+
+        if (canEditThis) {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "comment-edit-btn";
+          editBtn.setAttribute("aria-label", "Изменить комментарий");
+          editBtn.setAttribute("title", "Изменить комментарий");
+          editBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 20h9"/>' +
+            '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
+            "</svg>";
+          editBtn.addEventListener("click", () => {
+            startEditingComment(item);
+          });
+          rightWrap.appendChild(editBtn);
+        }
+
+        if (canDeleteThis) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "comment-delete-btn";
+          const deleteTitle = canModerateComments() ? "Удалить комментарий" : "Удалить свой комментарий";
+          delBtn.setAttribute("aria-label", deleteTitle);
+          delBtn.setAttribute("title", deleteTitle);
+          delBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="3 6 5 6 21 6"/>' +
+            '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+            '<path d="M10 11v6M14 11v6"/>' +
+            '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+            "</svg>";
+          delBtn.addEventListener("click", async () => {
+            const confirmMsg = canModerateComments()
+              ? "Удалить комментарий от «" + item.name + "»?"
+              : "Удалить ваш комментарий?";
+            if (!window.confirm(confirmMsg)) return;
+            delBtn.disabled = true;
+            try {
+              if (canModerateComments()) {
+                await remove(ref(db, "comments/" + item.id));
+                if (replies.length > 0) {
+                  remove(ref(db, "commentReplies/" + item.id)).catch(() => {});
+                }
+              } else {
+                const ownToken = ownCommentTokens[item.id];
+                const updates = {};
+                updates["comments/" + item.id] = null;
+                updates["commentKeys/" + item.id] = {
+                  token: ownToken,
+                  nonce: generateRandomHex(16)
+                };
+                await update(ref(db), updates);
+                delete ownCommentTokens[item.id];
+                saveOwnCommentTokens();
+                try {
+                  window.localStorage.removeItem(STORAGE_LAST_TS_KEY);
+                } catch (_) {}
+                updateSubmitCooldownUI();
+              }
+              if (editingCommentId === item.id) {
+                cancelEditingComment(false);
+              }
+              if (activeReplyParentId === item.id) {
+                closeReplyComposer();
+              }
+              showFbToast("Комментарий удалён");
+            } catch (_) {
+              delBtn.disabled = false;
+              showFbToast("Не удалось удалить комментарий");
+            }
+          });
+          rightWrap.appendChild(delBtn);
+        }
+
+        if (rightWrap.childNodes.length > 0) {
+          head.appendChild(rightWrap);
         }
 
         const textEl = document.createElement("p");
         textEl.className = "comment-item__text";
         textEl.textContent = item.text;
 
+        const actionsRow = document.createElement("div");
+        actionsRow.className = "comment-actions-row";
+
+        const replyTrigger = document.createElement("button");
+        replyTrigger.type = "button";
+        replyTrigger.className = "comment-reply-trigger";
+        replyTrigger.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="9 17 4 12 9 7"/>' +
+          '<path d="M20 18v-2a4 4 0 0 0-4-4H4"/>' +
+          "</svg>" +
+          "<span>Ответить</span>";
+        replyTrigger.addEventListener("click", () => {
+          if (activeReplyParentId === item.id && !editingReplyTarget) {
+            closeReplyComposer();
+          } else {
+            openReplyComposer(item.id, "");
+          }
+        });
+        actionsRow.appendChild(replyTrigger);
+
+        if (replies.length > 0) {
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "thread-toggle-btn";
+          toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+          const toggleText = document.createElement("span");
+          toggleText.textContent = isExpanded
+            ? "Скрыть ответы"
+            : "Показать " + pluralizeReplies(replies.length);
+          toggleBtn.appendChild(toggleText);
+          toggleBtn.insertAdjacentHTML(
+            "beforeend",
+            '<svg class="thread-toggle-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="6 9 12 15 18 9"/>' +
+            "</svg>"
+          );
+          toggleBtn.addEventListener("click", () => {
+            if (expandedThreads.has(item.id)) {
+              expandedThreads.delete(item.id);
+            } else {
+              expandedThreads.add(item.id);
+            }
+            renderComments();
+          });
+          actionsRow.appendChild(toggleBtn);
+        }
+
         card.appendChild(head);
         card.appendChild(textEl);
+        card.appendChild(actionsRow);
+
+        if (replies.length > 0 && isExpanded) {
+          const repliesWrap = document.createElement("div");
+          repliesWrap.className = "comment-replies";
+          replies.forEach((r) => {
+            repliesWrap.appendChild(buildReplyElement(item.id, r));
+          });
+          card.appendChild(repliesWrap);
+        }
+
+        if (isReplyingHere) {
+          card.appendChild(buildReplyComposer(item));
+        }
+
         return card;
       }
 
-      function renderComments() {
+      function renderComments(focusReplyComposer) {
         if (!commentsList) return;
+
+        // Сохраняем фокус, если пользователь печатает в открытом блоке ответа во время живого обновления
+        const activeEl = document.activeElement;
+        const wasTypingReply = Boolean(
+          activeEl && activeEl.hasAttribute && activeEl.hasAttribute("data-reply-composer-textarea")
+        );
+        const savedSelStart = wasTypingReply ? activeEl.selectionStart : null;
+        const savedSelEnd = wasTypingReply ? activeEl.selectionEnd : null;
+
         commentsList.textContent = "";
 
         if (commentsSummaryText) {
@@ -4962,6 +7804,20 @@
             commentsLoadMoreBtn.textContent = "Показать ещё (" + remaining + ")";
           }
         }
+
+        if (activeReplyParentId && (focusReplyComposer || wasTypingReply)) {
+          const nextTa = commentsList.querySelector(
+            'textarea[data-reply-composer-textarea="' + activeReplyParentId + '"]'
+          );
+          if (nextTa) {
+            nextTa.focus();
+            if (typeof savedSelStart === "number" && typeof savedSelEnd === "number" && !focusReplyComposer) {
+              nextTa.setSelectionRange(savedSelStart, savedSelEnd);
+            } else {
+              nextTa.setSelectionRange(nextTa.value.length, nextTa.value.length);
+            }
+          }
+        }
       }
 
       if (commentsLoadMoreBtn) {
@@ -4991,11 +7847,20 @@
               text: cleanText,
               rating: Number.isInteger(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? ratingNum : 5,
               createdAt: typeof val.createdAt === "number" ? val.createdAt : 0,
+              editedAt: typeof val.editedAt === "number" ? val.editedAt : 0,
               isAuthor: val.isAuthor === true
             });
           });
           parsed.sort((a, b) => b.createdAt - a.createdAt);
           allComments = parsed;
+          if (editingCommentId && !allComments.some((c) => c.id === editingCommentId)) {
+            cancelEditingComment(false);
+            return;
+          }
+          if (activeReplyParentId && !allComments.some((c) => c.id === activeReplyParentId)) {
+            closeReplyComposer();
+            return;
+          }
           renderComments();
         },
         () => {
@@ -5008,6 +7873,50 @@
             commentsList.appendChild(errBox);
           }
         }
+      );
+
+      // Ветки ответов под комментариями (как в Instagram: свернуть / развернуть)
+      onValue(
+        ref(db, "commentReplies"),
+        (snap) => {
+          const byParent = {};
+          snap.forEach((parentChild) => {
+            const parentId = parentChild.key;
+            const list = [];
+            parentChild.forEach((replyChild) => {
+              const val = replyChild.val();
+              if (!val || typeof val.name !== "string" || typeof val.text !== "string") return;
+              const cleanName = val.name.trim().slice(0, 30);
+              const cleanText = val.text.trim().slice(0, 500);
+              if (!cleanName || !cleanText) return;
+              list.push({
+                id: replyChild.key,
+                parentId: parentId,
+                name: cleanName,
+                text: cleanText,
+                createdAt: typeof val.createdAt === "number" ? val.createdAt : 0,
+                editedAt: typeof val.editedAt === "number" ? val.editedAt : 0,
+                isAuthor: val.isAuthor === true
+              });
+            });
+            list.sort((a, b) => a.createdAt - b.createdAt);
+            if (list.length > 0) {
+              byParent[parentId] = list;
+            }
+          });
+          allRepliesByComment = byParent;
+          if (
+            editingReplyTarget &&
+            !(allRepliesByComment[editingReplyTarget.parentId] || []).some(
+              (r) => r.id === editingReplyTarget.replyId
+            )
+          ) {
+            closeReplyComposer();
+            return;
+          }
+          renderComments();
+        },
+        () => {}
       );
 
       if (commentForm) {
@@ -5023,11 +7932,15 @@
             return;
           }
 
-          const rem = getRemainingCooldownSec();
-          if (rem > 0) {
-            setCommentStatus("Подождите " + rem + " сек. перед следующей отправкой.", "error");
-            updateSubmitCooldownUI();
-            return;
+          const isEditingNow = Boolean(editingCommentId);
+
+          if (!isAuthorSignedIn() && !isEditingNow) {
+            const rem = getRemainingCooldownSec();
+            if (rem > 0) {
+              setCommentStatus("Подождите " + rem + " сек. перед следующей отправкой.", "error");
+              updateSubmitCooldownUI();
+              return;
+            }
           }
 
           const name = commentAuthor ? commentAuthor.value.trim().replace(/\s+/g, " ") : "";
@@ -5039,6 +7952,16 @@
             return;
           }
 
+          if (!isAuthorSignedIn()) {
+            const lowerName = name.toLowerCase();
+            const reservedNames = ["didoisky", "dido vpn", "didovpn", "разработчик", "админ", "admin"];
+            if (reservedNames.some((word) => lowerName.includes(word))) {
+              setCommentStatus("Это имя зарезервировано за автором — выберите другое имя.", "error");
+              if (commentAuthor) commentAuthor.focus();
+              return;
+            }
+          }
+
           if (text.length < 3 || text.length > 500) {
             setCommentStatus("Напишите комментарий от 3 до 500 символов.", "error");
             if (commentText) commentText.focus();
@@ -5048,32 +7971,99 @@
           isSubmitting = true;
           const labelSpan = commentSubmitBtn ? commentSubmitBtn.querySelector("span") : null;
           if (commentSubmitBtn) commentSubmitBtn.disabled = true;
-          if (labelSpan) labelSpan.textContent = "Отправка...";
+          if (labelSpan) labelSpan.textContent = isEditingNow ? "Сохранение..." : "Отправка...";
           setCommentStatus("", "");
 
           try {
-            const newCommentRef = push(commentsRef);
-            await set(newCommentRef, {
-              name: name,
-              text: text,
-              rating: selectedRating,
-              createdAt: serverTimestamp()
-            });
+            if (isEditingNow) {
+              const targetItem = allComments.find((c) => c.id === editingCommentId);
+              if (!targetItem) {
+                cancelEditingComment(false);
+                setCommentStatus("Комментарий больше не существует.", "error");
+                return;
+              }
+              const editedPayload = {
+                name: name,
+                text: text,
+                rating: selectedRating,
+                createdAt: targetItem.createdAt,
+                editedAt: serverTimestamp()
+              };
+              if (isAuthorSignedIn() && targetItem.isAuthor) {
+                editedPayload.isAuthor = true;
+              }
 
-            try {
-              window.localStorage.setItem(STORAGE_NAME_KEY, name);
-              window.localStorage.setItem(STORAGE_LAST_TS_KEY, String(Date.now()));
-            } catch (_) {}
+              if (isAuthorSignedIn()) {
+                await set(ref(db, "comments/" + editingCommentId), editedPayload);
+              } else {
+                const ownToken = ownCommentTokens[editingCommentId];
+                if (!ownToken) {
+                  cancelEditingComment(false);
+                  setCommentStatus("Нет прав для редактирования этого комментария.", "error");
+                  return;
+                }
+                const updates = {};
+                updates["comments/" + editingCommentId] = editedPayload;
+                updates["commentKeys/" + editingCommentId] = {
+                  token: ownToken,
+                  nonce: generateRandomHex(16)
+                };
+                await update(ref(db), updates);
+                try {
+                  window.localStorage.setItem(STORAGE_NAME_KEY, name);
+                } catch (_) {}
+              }
 
-            if (commentText) commentText.value = "";
-            if (commentCharCount) commentCharCount.textContent = "0 / 500";
-            setCommentStatus("Спасибо! Ваш отзыв опубликован.", "success");
+              cancelEditingComment(true);
+              setCommentStatus("Изменения сохранены.", "success");
+              showFbToast("Комментарий обновлён");
+            } else {
+              const newCommentRef = push(commentsRef);
+              const newCommentId = newCommentRef.key;
+              const payload = {
+                name: name,
+                text: text,
+                rating: selectedRating,
+                createdAt: serverTimestamp()
+              };
+
+              if (isAuthorSignedIn()) {
+                payload.isAuthor = true;
+                await set(newCommentRef, payload);
+              } else {
+                const token = generateRandomHex(32);
+                const nonce = generateRandomHex(16);
+                const updates = {};
+                updates["comments/" + newCommentId] = payload;
+                updates["commentKeys/" + newCommentId] = {
+                  token: token,
+                  nonce: nonce
+                };
+                await update(ref(db), updates);
+                ownCommentTokens[newCommentId] = token;
+                saveOwnCommentTokens();
+              }
+
+              try {
+                if (!isAuthorSignedIn()) {
+                  window.localStorage.setItem(STORAGE_NAME_KEY, name);
+                  window.localStorage.setItem(STORAGE_LAST_TS_KEY, String(Date.now()));
+                }
+              } catch (_) {}
+
+              if (commentText) commentText.value = "";
+              if (commentCharCount) commentCharCount.textContent = "0 / 500";
+              setCommentStatus(
+                isAuthorSignedIn() ? "Ответ автора опубликован." : "Спасибо! Ваш отзыв опубликован (его можно изменить кнопкой ✎).",
+                "success"
+              );
+            }
           } catch (err) {
             const isDenied = err && String(err.code || err.message || "").toLowerCase().includes("permission");
             setCommentStatus(
               isDenied
-                ? "Запись запрещена правилами Firebase. Обновите Rules для ветки comments."
-                : "Не удалось отправить отзыв. Проверьте интернет и попробуйте снова.",
+                ? "Действие отклонено сервером. Обновите правила Firebase или проверьте данные."
+                : "Не удалось сохранить отзыв. Проверьте интернет и попробуйте снова.",
               "error"
             );
           } finally {
