@@ -2052,6 +2052,85 @@
       margin-top: 1px;
     }
 
+    .guide-tip-xiaomi {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .guide-tip-xiaomi__head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1.3;
+    }
+
+    .guide-tip-xiaomi__head svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .guide-tip-xiaomi__desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .guide-tip-xiaomi__desc strong {
+      color: var(--text-primary);
+    }
+
+    .guide-tip-xiaomi__steps {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0 0;
+      border-top: 1px dashed var(--amber-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .guide-tip-xiaomi__steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .guide-tip-xiaomi__steps strong {
+      color: var(--text-primary);
+    }
+
+    .guide-tip-xiaomi__dot {
+      color: var(--amber);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .guide-code {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     /* =========================
        Вкладка «Что такое DIDO VPN и как оно работает»
        ========================= */
@@ -5159,6 +5238,34 @@
                   <span>Откройте DIDO VPN, добавьте ссылку подписки или QR-код и подключитесь одним касанием.</span>
                 </li>
               </ol>
+
+              <div class="guide-tip-xiaomi" role="note" aria-label="Совет для Xiaomi, Redmi и POCO">
+                <div class="guide-tip-xiaomi__head">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span>Для Xiaomi, Redmi и POCO: если пишет «Пакет недействителен»</span>
+                </div>
+                <p class="guide-tip-xiaomi__desc">
+                  Встроенное приложение <strong>«Скачанные файлы»</strong> иногда кэширует или не докачивает файл, если в папке <span class="guide-code">Download</span> уже есть старый APK.
+                </p>
+                <ul class="guide-tip-xiaomi__steps">
+                  <li>
+                    <span class="guide-tip-xiaomi__dot" aria-hidden="true">1.</span>
+                    <span>Удалите старый <span class="guide-code">DIDO-VPN.apk</span> из папки <strong>Download (Загрузки)</strong>.</span>
+                  </li>
+                  <li>
+                    <span class="guide-tip-xiaomi__dot" aria-hidden="true">2.</span>
+                    <span>Скачайте актуальный APK заново с сайта.</span>
+                  </li>
+                  <li>
+                    <span class="guide-tip-xiaomi__dot" aria-hidden="true">3.</span>
+                    <span>Запустите установку через обычный <strong>«Проводник»</strong> — ошибка сразу исчезнет.</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -5611,6 +5718,20 @@
             <div class="faq-a">
               <div class="faq-a-inner">
                 <p>DIDO VPN само проверяет выход новых релизов на GitHub и предлагает обновиться прямо из приложения. Также свежий APK всегда доступен на вкладке «Главная» — при установке поверх старой версии все подписки и настройки сохраняются.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>На Xiaomi, Redmi или POCO пишет «Пакет недействителен» — как исправить?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <p>Это особенность встроенного приложения «Скачанные файлы» на Xiaomi: если в папке <span class="guide-code">Download</span> уже лежит старый файл, система может открыть его из кэша или недокачанным. Решение занимает 10 секунд: <strong>1)</strong> удалите старый <span class="guide-code">DIDO-VPN.apk</span> из папки «Загрузки», <strong>2)</strong> скачайте файл заново и <strong>3)</strong> откройте его через обычный <strong>«Проводник»</strong> — установка пройдёт без ошибок.</p>
               </div>
             </div>
           </div>
