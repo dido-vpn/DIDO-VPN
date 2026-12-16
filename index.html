@@ -4047,6 +4047,346 @@
       }
     }
 
+    /* =========================
+       Блок «Что нового» (Changelog из GitHub Releases)
+       ========================= */
+    .changelog-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .changelog-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--emerald), var(--accent-hover), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .changelog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .changelog-head__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .changelog-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(59, 130, 246, 0.22));
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.16);
+    }
+
+    .changelog-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .changelog-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .changelog-titles h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    .changelog-sub {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-muted);
+    }
+
+    .changelog-head__right {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .changelog-version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .changelog-gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg-strong);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+
+    .changelog-gh-link:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .changelog-gh-link svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .changelog-versions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .changelog-versions[hidden] {
+      display: none !important;
+    }
+
+    .changelog-ver-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.08));
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .changelog-ver-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .changelog-ver-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.16);
+    }
+
+    .changelog-ver-tag-new {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .changelog-release-title {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .changelog-release-title[hidden] {
+      display: none !important;
+    }
+
+    .changelog-body-wrap {
+      position: relative;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--card-border);
+    }
+
+    .changelog-body-wrap.is-clamped {
+      max-height: 290px;
+      overflow: hidden;
+    }
+
+    .changelog-body-wrap.is-clamped::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      background: linear-gradient(to bottom, transparent, var(--card-bg-strong) 88%);
+      pointer-events: none;
+    }
+
+    .changelog-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .changelog-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .changelog-heading:first-child {
+      margin-top: 0;
+    }
+
+    .changelog-heading--added {
+      color: var(--emerald);
+    }
+
+    .changelog-heading--improved {
+      color: var(--accent-hover);
+    }
+
+    .changelog-heading--fixed {
+      color: var(--amber);
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .changelog-list li {
+      position: relative;
+      padding-left: 18px;
+      word-break: break-word;
+    }
+
+    .changelog-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .changelog-para {
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .changelog-code {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-subtle, rgba(148, 163, 184, 0.14));
+      border: 1px solid var(--card-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      color: var(--text-primary);
+    }
+
+    .changelog-inline-link {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+
+    .changelog-empty {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .changelog-expand-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .changelog-expand-wrap[hidden] {
+      display: none !important;
+    }
+
+    .changelog-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .changelog-expand-btn:hover {
+      background: rgba(59, 130, 246, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .changelog-expand-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.24s ease;
+    }
+
+    .changelog-expand-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
     .footer-copy {
       user-select: none;
       -webkit-user-select: none;
@@ -4323,6 +4663,18 @@
                 </span>
               </a>
 
+              <a class="nav-action nav-action--changelog" href="#changelog" data-nav-close data-switch-tab="main">
+                <span class="nav-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+                  </svg>
+                </span>
+                <span class="nav-action__text">
+                  <span class="nav-action__title">Что нового</span>
+                  <span class="nav-action__sub">Изменения версии</span>
+                </span>
+              </a>
+
               <a class="nav-action nav-action--features" href="#features" data-nav-close data-switch-tab="main">
                 <span class="nav-action__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -4582,6 +4934,60 @@
             <span class="live-dot" aria-hidden="true"></span>
             Онлайн
           </span>
+        </div>
+      </section>
+
+      <!-- Что нового в релизе (автоматически загружается из GitHub Releases) -->
+      <section id="changelog" class="card changelog-card reveal" aria-labelledby="changelogHeading">
+        <div class="changelog-head">
+          <div class="changelog-head__left">
+            <span class="changelog-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+              </svg>
+            </span>
+            <div class="changelog-titles">
+              <h2 id="changelogHeading">Что нового в обновлении</h2>
+              <span id="changelogDateText" class="changelog-sub">Загрузка списка изменений с GitHub...</span>
+            </div>
+          </div>
+
+          <div class="changelog-head__right">
+            <span id="changelogVersionPill" class="changelog-version-pill">Последний релиз</span>
+            <a
+              id="changelogGithubLink"
+              class="changelog-gh-link"
+              href="https://github.com/dido-vpn/DIDO-VPN/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div id="changelogVersionsBar" class="changelog-versions" role="tablist" aria-label="История версий" hidden></div>
+
+        <div id="changelogReleaseTitle" class="changelog-release-title" hidden></div>
+
+        <div id="changelogBodyWrap" class="changelog-body-wrap">
+          <div id="changelogBody" class="changelog-body">
+            <div class="changelog-empty">Загружаем список улучшений и исправлений из последнего релиза GitHub...</div>
+          </div>
+        </div>
+
+        <div id="changelogExpandWrap" class="changelog-expand-wrap" hidden>
+          <button id="changelogExpandBtn" class="changelog-expand-btn" type="button" aria-expanded="false">
+            <span>Показать полностью</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -4870,7 +5276,7 @@
                 name="author"
                 maxlength="30"
                 autocomplete="nickname"
-                placeholder="Например, Мухаммад"
+                placeholder="Например, Алексей"
                 required
               />
             </div>
@@ -5382,6 +5788,16 @@
       var howDownloadApkBtn = document.getElementById("howDownloadApkBtn");
       var releasesPageBtn = document.getElementById("releasesPageBtn");
       var statDownloads = document.getElementById("statDownloads");
+
+      var changelogVersionPill = document.getElementById("changelogVersionPill");
+      var changelogDateText = document.getElementById("changelogDateText");
+      var changelogGithubLink = document.getElementById("changelogGithubLink");
+      var changelogVersionsBar = document.getElementById("changelogVersionsBar");
+      var changelogReleaseTitle = document.getElementById("changelogReleaseTitle");
+      var changelogBodyWrap = document.getElementById("changelogBodyWrap");
+      var changelogBody = document.getElementById("changelogBody");
+      var changelogExpandWrap = document.getElementById("changelogExpandWrap");
+      var changelogExpandBtn = document.getElementById("changelogExpandBtn");
 
       var shotsSection = document.getElementById("shotsSection");
       var lightbox = document.getElementById("lightbox");
@@ -5965,13 +6381,292 @@
             if (metaParts.length > 0 && releaseMeta) {
               releaseMeta.textContent = metaParts.join(" · ");
             }
+
+            renderGitHubChangelog(publicReleases, latest);
           })
           .catch(function () {
             // При недоступности API работают прямые ссылки GitHub Releases
+            renderChangelogFallback();
           })
           .finally(function () {
             if (timer) clearTimeout(timer);
           });
+      }
+
+      /* 6.5. XSS-безопасный рендер списка изменений («Что нового») из GitHub Releases */
+      var changelogExpanded = false;
+
+      function updateChangelogClampState() {
+        if (!changelogBodyWrap || !changelogExpandWrap || !changelogExpandBtn) return;
+        changelogBodyWrap.classList.remove("is-clamped");
+        var needsClamp = changelogBodyWrap.scrollHeight > 315;
+        if (!needsClamp) {
+          changelogExpandWrap.hidden = true;
+          return;
+        }
+        changelogExpandWrap.hidden = false;
+        changelogBodyWrap.classList.toggle("is-clamped", !changelogExpanded);
+        changelogExpandBtn.setAttribute("aria-expanded", String(changelogExpanded));
+        var span = changelogExpandBtn.querySelector("span");
+        if (span) {
+          span.textContent = changelogExpanded ? "Свернуть" : "Показать полностью";
+        }
+      }
+
+      if (changelogExpandBtn) {
+        changelogExpandBtn.addEventListener("click", function () {
+          changelogExpanded = !changelogExpanded;
+          updateChangelogClampState();
+        });
+      }
+
+      function appendFormattedInline(parent, text) {
+        var pattern = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g;
+        var lastIdx = 0;
+        var match;
+        while ((match = pattern.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            parent.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          var token = match[0];
+          if (token.indexOf("**") === 0) {
+            var strong = document.createElement("strong");
+            strong.textContent = token.slice(2, -2);
+            parent.appendChild(strong);
+          } else if (token.charAt(0) === "`") {
+            var code = document.createElement("code");
+            code.className = "changelog-code";
+            code.textContent = token.slice(1, -1);
+            parent.appendChild(code);
+          } else if (token.charAt(0) === "[") {
+            var sepIdx = token.indexOf("](");
+            var label = token.slice(1, sepIdx);
+            var href = token.slice(sepIdx + 2, -1);
+            if (/^https?:\/\//i.test(href)) {
+              var a = document.createElement("a");
+              a.className = "changelog-inline-link";
+              a.href = href;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.textContent = label;
+              parent.appendChild(a);
+            } else {
+              parent.appendChild(document.createTextNode(label));
+            }
+          }
+          lastIdx = pattern.lastIndex;
+        }
+        if (lastIdx < text.length) {
+          parent.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+      }
+
+      function classifyChangelogHeading(title) {
+        var low = title.toLowerCase();
+        if (/(нов|добав|added|feature|new|фич)/.test(low)) return "changelog-heading--added";
+        if (/(исправ|фикс|fix|bug|баг|ошибк)/.test(low)) return "changelog-heading--fixed";
+        if (/(улучш|обнов|оптимиз|измен|improv|chang|updat|perf)/.test(low)) return "changelog-heading--improved";
+        return "";
+      }
+
+      function renderReleaseBodySafe(rawBody, container, releaseUrl) {
+        if (!container) return;
+        container.textContent = "";
+        var normalized = typeof rawBody === "string"
+          ? rawBody.replace(/\r\n/g, "\n").trim()
+          : "";
+
+        if (!normalized) {
+          var empty = document.createElement("div");
+          empty.className = "changelog-empty";
+          empty.textContent = "Описание изменений для этой версии пока не заполнено. Подробности доступны на странице релиза GitHub.";
+          container.appendChild(empty);
+          return;
+        }
+
+        var lines = normalized.split("\n");
+        var currentList = null;
+
+        function flushList() {
+          if (currentList) {
+            container.appendChild(currentList);
+            currentList = null;
+          }
+        }
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) {
+            flushList();
+            continue;
+          }
+          if (/^[-*_]{3,}$/.test(line)) {
+            flushList();
+            continue;
+          }
+
+          var headingMatch = line.match(/^#{1,6}\s+(.+)$/);
+          if (headingMatch) {
+            flushList();
+            var hText = headingMatch[1].replace(/\*\*/g, "").trim();
+            if (hText) {
+              var hEl = document.createElement("div");
+              var extraCls = classifyChangelogHeading(hText);
+              hEl.className = "changelog-heading" + (extraCls ? " " + extraCls : "");
+              hEl.textContent = hText;
+              container.appendChild(hEl);
+            }
+            continue;
+          }
+
+          var bulletMatch = line.match(/^(?:[-*+•]|(?:\d+[.)]))\s+(.+)$/);
+          if (bulletMatch) {
+            if (!currentList) {
+              currentList = document.createElement("ul");
+              currentList.className = "changelog-list";
+            }
+            var li = document.createElement("li");
+            appendFormattedInline(li, bulletMatch[1].trim());
+            currentList.appendChild(li);
+            continue;
+          }
+
+          flushList();
+          var p = document.createElement("p");
+          p.className = "changelog-para";
+          appendFormattedInline(p, line);
+          container.appendChild(p);
+        }
+
+        flushList();
+
+        if (!container.hasChildNodes()) {
+          var fallbackDiv = document.createElement("div");
+          fallbackDiv.className = "changelog-empty";
+          fallbackDiv.textContent = "Откройте релиз на GitHub, чтобы посмотреть список изменений.";
+          container.appendChild(fallbackDiv);
+        }
+      }
+
+      function renderChangelogFallback() {
+        if (changelogDateText) {
+          changelogDateText.textContent = "Актуальная история обновлений на GitHub";
+        }
+        if (changelogBody) {
+          changelogBody.textContent = "";
+          var msg = document.createElement("div");
+          msg.className = "changelog-empty";
+          msg.textContent = "Не удалось загрузить описание релиза напрямую. Нажмите «GitHub» справа, чтобы посмотреть все изменения новой версии.";
+          changelogBody.appendChild(msg);
+        }
+        if (changelogExpandWrap) changelogExpandWrap.hidden = true;
+      }
+
+      function showSelectedReleaseInChangelog(rel, isLatest) {
+        if (!rel) return;
+        var tag = typeof rel.tag_name === "string" ? rel.tag_name.trim() : "";
+        var cleanTag = tag ? (tag.charAt(0).toLowerCase() === "v" ? tag : "v" + tag) : "Релиз";
+        var relUrl = typeof rel.html_url === "string" && isTrustedGitHubUrl(rel.html_url)
+          ? rel.html_url
+          : FALLBACK_RELEASE_URL;
+
+        if (changelogVersionPill) {
+          changelogVersionPill.textContent = isLatest ? cleanTag + " · Новая" : cleanTag;
+        }
+        if (changelogGithubLink) {
+          changelogGithubLink.href = relUrl;
+        }
+
+        var subParts = [];
+        if (typeof rel.published_at === "string") {
+          var pubDate = new Date(rel.published_at);
+          if (!isNaN(pubDate.getTime())) {
+            subParts.push("Опубликовано " + pubDate.toLocaleDateString("ru-RU", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric"
+            }));
+          }
+        }
+        if (Array.isArray(rel.assets)) {
+          for (var a = 0; a < rel.assets.length; a++) {
+            var ast = rel.assets[a];
+            if (ast && typeof ast.name === "string" && /\.apk$/i.test(ast.name) && typeof ast.size === "number" && ast.size > 0) {
+              subParts.push("APK " + (ast.size / (1024 * 1024)).toFixed(1) + " МБ");
+              break;
+            }
+          }
+        }
+        if (changelogDateText) {
+          changelogDateText.textContent = subParts.length > 0
+            ? subParts.join(" · ")
+            : "Список изменений из GitHub Releases";
+        }
+
+        var relName = typeof rel.name === "string" ? rel.name.trim() : "";
+        var showTitle = relName && relName.toLowerCase() !== tag.toLowerCase() && relName.toLowerCase() !== cleanTag.toLowerCase();
+        if (changelogReleaseTitle) {
+          changelogReleaseTitle.hidden = !showTitle;
+          changelogReleaseTitle.textContent = showTitle ? relName : "";
+        }
+
+        changelogExpanded = false;
+        renderReleaseBodySafe(rel.body, changelogBody, relUrl);
+        updateChangelogClampState();
+      }
+
+      function renderGitHubChangelog(publicReleases, latestRelease) {
+        if (!Array.isArray(publicReleases) || publicReleases.length === 0) {
+          renderChangelogFallback();
+          return;
+        }
+
+        var historyList = publicReleases.slice(0, 5);
+        var activeRelease = latestRelease || historyList[0];
+
+        if (changelogVersionsBar) {
+          changelogVersionsBar.textContent = "";
+          if (historyList.length > 1) {
+            changelogVersionsBar.hidden = false;
+            historyList.forEach(function (rel) {
+              var tag = typeof rel.tag_name === "string" ? rel.tag_name.trim() : "";
+              var label = tag ? (tag.charAt(0).toLowerCase() === "v" ? tag : "v" + tag) : "Релиз";
+              var isLatestItem = rel === activeRelease;
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "changelog-ver-btn" + (isLatestItem ? " is-active" : "");
+              btn.setAttribute("role", "tab");
+              btn.setAttribute("aria-selected", String(isLatestItem));
+
+              var lblSpan = document.createElement("span");
+              lblSpan.textContent = label;
+              btn.appendChild(lblSpan);
+
+              if (isLatestItem) {
+                var newBadge = document.createElement("span");
+                newBadge.className = "changelog-ver-tag-new";
+                newBadge.textContent = "NEW";
+                btn.appendChild(newBadge);
+              }
+
+              btn.addEventListener("click", function () {
+                var allBtns = changelogVersionsBar.querySelectorAll(".changelog-ver-btn");
+                allBtns.forEach(function (b) {
+                  var active = b === btn;
+                  b.classList.toggle("is-active", active);
+                  b.setAttribute("aria-selected", String(active));
+                });
+                showSelectedReleaseInChangelog(rel, isLatestItem);
+              });
+
+              changelogVersionsBar.appendChild(btn);
+            });
+          } else {
+            changelogVersionsBar.hidden = true;
+          }
+        }
+
+        showSelectedReleaseInChangelog(activeRelease, true);
       }
 
       loadGitHubReleasesAndDownloads();
